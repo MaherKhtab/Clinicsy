@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: clinicsy
+      POSTGRES_PASSWORD: clinicsy
+      POSTGRES_DB: clinicsy
+      # Clinicsy requires UTF8 (Arabic/German content); the migrator refuses other encodings.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinicsy"]
+      interval: 5s
+      retries: 10
+volumes:
+  pgdata:
