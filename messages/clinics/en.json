@@ -1,0 +1,51 @@
+{
+  "sub": "Find a clinic, check its status, or open its file to manage it.",
+  "create": "Create clinic",
+  "noCreate": "You do not have permission to create a clinic.",
+  "search": { "label": "Search by name, email or ID", "clear": "Clear search", "submit": "Apply" },
+  "filters": { "label": "Clinic filters", "account": "Account status", "subscription": "Subscription", "plan": "Plan", "from": "Signed up from", "to": "To", "pick": "Choose a date", "sort": "Sort by", "any": "All", "reset": "Clear filters", "found": "Results: {v}" },
+  "sort": { "created": "Newest", "name": "Name", "activity": "Latest activity" },
+  "columns": { "clinic": "Clinic and ID", "contact": "Specialty and admin email", "subscription": "Subscription and plan", "site": "Website", "account": "Account", "created": "Created", "activity": "Last admin activity", "actions": "Actions" },
+  "row": { "menu": "Actions for {name}", "open": "Open file", "billing": "Review subscription", "state": "Manage account status" },
+  "empty": { "none": "No clinics yet. Create the first one or wait for a sign-up.", "filtered": "No clinic matches the search and filters. Loosen one of them or clear them." },
+  "pages": { "label": "Clinic pages", "prev": "Previous", "next": "Next", "at": "Page {page} of {pages}" },
+  "account": { "active": "Active", "suspended": "Suspended", "closed": "Closed", "deleted": "Data deleted" },
+  "site": { "draft": "Draft", "published": "Published" },
+  "specialty": { "dental": "Dentistry", "dermatology": "Dermatology", "ophthalmology": "Ophthalmology", "orthopedics": "Orthopedics", "gynecology": "Gynecology", "pediatrics": "Pediatrics", "ent": "Ear, nose and throat", "physio": "Physiotherapy", "general": "General medicine" },
+  "locale": { "ar": "Arabic", "en": "English", "de": "German" },
+  "interval": { "month": "per month", "year": "per year" },
+  "new": {
+    "title": "Create clinic", "sub": "The clinic starts on trial with a draft website. Its creation is recorded in the event log.",
+    "name": "Clinic name", "city": "City", "email": "Admin email", "emailHint": "For the clinic's administration, not a patient.", "specialty": "Specialty", "planId": "Plan", "localeLabel": "Clinic language",
+    "choose": "Choose", "submit": "Create clinic", "pending": "Creating clinic", "cancel": "Back to clinics", "created": "Clinic created. No invitation was emailed, because sending is not connected yet."
+  },
+  "errors": {
+    "name": "Enter a name of 2 to 80 characters.", "city": "Enter the city.", "email": "Enter a valid email, like name@clinic.com.", "emailTaken": "Another clinic already uses this email.",
+    "specialty": "Choose a specialty.", "plan": "Choose an available plan.", "locale": "Choose the clinic's language.", "reason": "Enter a reason of 10 to 500 characters.", "confirm": "The ID does not match. Type it as shown above the field.", "summary": "Check the marked fields."
+  },
+  "detail": {
+    "crumbs": "Breadcrumb", "tabs": "Clinic file sections", "accountNow": "Account", "subscriptionNow": "Subscription", "siteNow": "Website", "none": "Not set",
+    "privacy": "This is an administrative file. It shows no patients, appointments or medical details."
+  },
+  "tab": { "overview": "Overview", "data": "Clinic details", "users": "Users and roles", "billing": "Subscription and invoices", "site": "Website and domain", "usage": "Storage and resources", "log": "Event log", "support": "Support requests", "state": "Suspend or close" },
+  "overview": { "attention": "Needs attention", "calm": "Nothing needs attention in this clinic.", "lateInvoices": "Invoices to handle: {v}", "openTickets": "Open support requests: {v}", "domainFailed": "Domain connection failed", "domainPending": "Domain connection is not finished", "storageHigh": "Storage is {v}% full", "suspended": "Account is suspended", "facts": "Summary", "recent": "Latest events" },
+  "data": { "name": "Name", "code": "Internal ID", "specialty": "Specialty", "email": "Admin email", "city": "City", "language": "Language", "timeZone": "Time zone", "created": "Created", "activity": "Last admin activity" },
+  "users": { "name": "User", "role": "Role", "status": "Status", "seen": "Last sign-in", "never": "No sign-in recorded", "active": "Active", "disabled": "Disabled", "empty": "This clinic has no users yet.", "owner": "Clinic owner", "admin": "Administrator", "doctor": "Doctor", "receptionist": "Receptionist" },
+  "billing": { "subscription": "Subscription", "plan": "Plan", "price": "Price", "since": "First payment", "ended": "Ended", "notPaid": "Not paid yet", "due": "Invoices to handle", "noDue": "No invoices need handling.", "paid": "Completed payments", "noPaid": "No completed payments yet.", "more": "Showing the last {shown} of {total}.", "number": "Number", "date": "Date", "amount": "Amount", "noSub": "This clinic has no subscription." },
+  "site_tab": { "status": "Website status", "domain": "Domain", "noDomain": "No custom domain is connected.", "notInPlan": "This clinic's plan does not include a custom domain.", "verified": "Connected", "pending": "Awaiting verification", "failed": "Connection failed", "failedHint": "The clinic must check its DNS settings with the domain provider, then verify again.", "pendingHint": "The DNS records have not been verified yet." },
+  "usage": { "storage": "Storage", "doctors": "Doctors", "branches": "Branches", "of": "{used} of {limit}", "left": "Left: {v}", "full": "Reached the limit of its plan.", "assumed": "The storage limit is a sample value. Doctor and branch limits come from the project's plans." },
+  "log": { "create": "Clinic created manually", "suspend": "Account suspended", "reactivate": "Account reactivated", "cancel_subscription": "Subscription cancelled", "close": "Account closed", "delete_data": "Clinic data deleted", "signup": "Clinic signed up", "publish": "Clinic published its website", "renewal": "Subscription renewed", "cancel": "Subscription ended", "by": "By {actor}", "reason": "Reason: {reason}", "empty": "No events recorded yet." },
+  "support": { "urgent": "Urgent", "low": "Low priority", "solved": "Solved", "high": "High priority", "normal": "Normal priority", "open": "Open", "waiting": "Waiting for clinic", "since": "Opened {at}", "empty": "This clinic has no open support requests." },
+  "state": {
+    "now": "Current status: {v}", "note": "Every action here needs permission, a reason and confirmation, and is kept in the event log.",
+    "reasonLabel": "Reason", "reasonHint": "Shown in the event log. Do not include patient data.", "confirmLabel": "Type the ID {code} to confirm", "back": "Go back", "pending": "Working", "done": "Done: {v}",
+    "suspend": { "title": "Suspend account", "body": "Stops the clinic's users from signing in until it is reactivated. Subscription and data do not change.", "button": "Suspend account" },
+    "reactivate": { "title": "Reactivate account", "body": "Lets the clinic's users sign in again.", "button": "Reactivate account" },
+    "cancel_subscription": { "title": "Cancel subscription", "body": "Ends the subscription now and stops renewal. Nothing is refunded automatically.", "button": "Cancel subscription" },
+    "close": { "title": "Close account", "body": "Stops the account permanently and unpublishes its website. Data stays until it is deleted.", "button": "Close account" },
+    "delete_data": { "title": "Delete clinic data", "body": "Deletes the name, email, users, domain and support requests. This cannot be undone. Invoices and the event log stay.", "button": "Delete data" },
+    "block": { "permission": "You do not have permission for this action.", "notFound": "The clinic does not exist.", "already": "This has already been done.", "notSuspended": "The account is already active.", "cancelFirst": "Cancel the subscription first.", "closeFirst": "Close the account first.", "accountClosed": "The account is closed." }
+  },
+  "missing": { "title": "No clinic has this ID", "body": "The link may be old. Look for it in the clinic list." },
+  "error": { "title": "The clinics could not be loaded", "body": "The data source did not respond. Try again. If it keeps happening, check the server status.", "retry": "Try again" }
+}

@@ -1,0 +1,60 @@
+{
+  "meta": "Praxis-Dashboard",
+  "nav": {
+    "subsOf": "Unterbereiche von {name}",
+    "label": "Praxisbereiche", "day": "Tagesgeschäft", "clinic": "Praxis", "reach": "Kommunikation", "manage": "Verwaltung",
+    "dashboard": "Startseite", "appointments": "Termine", "patients": "Patienten", "staff": "Ärzte & Team", "services": "Leistungen", "hours": "Arbeitszeiten",
+    "notifications": "Benachrichtigungen", "website": "Website", "branches": "Standorte", "analytics": "Analysen", "settings": "Abrechnung & Setup"
+  },
+  "subs": {
+    "dashboard": {"today":"Heute auf einen Blick","upcoming":"Kommende Termine","calendar":"Kalender","activity":"Praxisaktivität","alerts":"Betriebshinweise","stats":"Statistik"},
+    "appointments": {"list":"Terminliste","calendar":"Terminkalender","new":"Neuer Termin","details":"Termindetails","requests":"Offene Anfragen"},
+    "patients": {"list":"Patientenliste","new":"Patient anlegen","files":"Patientenakten","visits":"Besuchsverlauf"},
+    "staff": {"doctors":"Ärzte","employees":"Mitarbeiter","roles":"Rollen & Rechte","invitations":"Einladungen"},
+    "services": {"list":"Leistungsliste","categories":"Kategorien","prices":"Preise & Dauer","assignment":"Arztzuordnung"},
+    "hours": {"clinic":"Praxiszeiten","doctors":"Arztzeiten","breaks":"Pausen","holidays":"Feiertage & Urlaub"},
+    "notifications": {"inbox":"Posteingang","reminders":"Erinnerungen","templates":"Nachrichtenvorlagen","log":"Versandprotokoll"},
+    "website": {"content":"Seiten & Inhalte","design":"Design","languages":"Sprachen","domain":"Domain","seo":"Auffindbarkeit","preview":"Website-Vorschau"},
+    "branches": {"list":"Standortliste","contact":"Kontaktdaten","team":"Standort-Teams"},
+    "analytics": {"overview":"Überblick","appointments":"Terminanalyse","doctors":"Arztleistung","services":"Leistungsanalyse","sources":"Buchungsquellen"},
+    "settings": {"general":"Allgemein","plan":"Tarif & Abo","invoices":"Rechnungen","payment":"Zahlungsart","security":"Sicherheit"}
+  },
+  "pending": "Dieser Bereich wurde noch nicht erstellt.",
+  "back": "Zurück zur Startseite",
+  "role": { "owner": "Inhaber", "admin": "Verwaltung", "doctor": "Arzt", "receptionist": "Empfang" },
+  "choose": {
+    "title": "Welche Praxis möchten Sie verwalten?", "body": "Sie gehören zu mehreren Praxen. Wählen Sie eine aus, wechseln können Sie später oben auf der Seite.", "open": "{name} öffnen", "current": "Jetzt geöffnet", "plan": "Tarif {name}",
+    "none": "Mit Ihrem Konto ist keine Praxis verknüpft", "noneBody": "Bitten Sie die Praxisverwaltung um eine Einladung an Ihre Anmelde-E-Mail."
+  },
+  "top": { "switch": "Praxis wechseln", "notices": "Braucht Aufmerksamkeit: {n}", "noticesTitle": "Braucht Aufmerksamkeit", "noNotices": "Gerade wartet nichts auf Sie.", "pendingToday": "Heute unbestätigt: {n}", "pendingLater": "Später unbestätigt: {n}", "site": "Website-Vorschau" },
+  "head": { "morning": "Guten Morgen, {name}", "day": "Guten Tag, {name}", "evening": "Guten Abend, {name}", "demo": "Beispieldaten", "asOf": "{day}, {time} Uhr" },
+  "range": { "label": "Zeitraum", "today": "Heute", "7d": "7 Tage", "30d": "30 Tage" },
+  "status": { "pending": "Unbestätigt", "confirmed": "Bestätigt", "completed": "Erledigt", "cancelled": "Abgesagt", "no_show": "Nicht erschienen" },
+  "source": { "website": "Website", "phone": "Telefon", "desk": "Empfang" },
+  "cards": {
+    "label": "Heute auf einen Blick", "total": "Termine heute", "confirmed": "Bestätigt", "pending": "Unbestätigt", "cancelled": "Absagen", "upcoming": "Heute noch offen", "website": "Neue Website-Buchungen",
+    "totalHint": "{n} erledigt", "confirmedHint": "Noch nicht beendet", "pendingHint": "Und {n} an späteren Tagen", "cancelledHint": "Von den heutigen Terminen", "upcomingHint": "Nach {time} Uhr", "websiteHint": "Heute eingegangen, für alle Tage", "open": "Anzeigen: {name}"
+  },
+  "next": { "title": "Nächster Termin", "left": "Beginnt in", "now": "Es ist so weit", "none": "Keine kommenden Termine in diesem Zeitraum.", "with": "{service} bei {doctor}" },
+  "upcoming": {
+    "title": "Kommende Termine", "all": "Alle Termine", "time": "Zeit", "doctor": "Arzt", "service": "Leistung", "patient": "Patient", "status": "Status", "actions": "Aktionen",
+    "shown": "{n} von {all} angezeigt", "empty": "Keine kommenden Termine in diesem Zeitraum. Wählen Sie einen längeren oder legen Sie einen Termin an."
+  },
+  "cal": {
+    "title": "Kalender", "view": "Ansicht", "day": "Tag", "week": "Woche", "month": "Monat", "prev": "Zurück", "next": "Weiter", "today": "Heute", "doctor": "Arzt", "branch": "Standort", "status": "Status", "anyDoctor": "Alle Ärzte", "anyBranch": "Alle Standorte", "anyStatus": "Alle Status",
+    "off": "Kein Dienst", "unset": "Keine Arbeitszeiten", "empty": "Kein Arzt passt zu diesen Filtern.", "clear": "Filter löschen", "count": "Termine: {n}", "dayLabel": "{day}, Termine: {n}, unbestätigt: {p}", "cell": "{doctor}, {day}: {n}", "scroll": "Terminplan, seitlich scrollbar", "block": "{time}, {service}, {patient}, {status}", "nowLine": "Jetzt {time}"
+  },
+  "act": {
+    "title": "Praxisaktivität", "booked": "Neue Buchung", "moved": "Verschoben", "cancelled": "Abgesagt", "service": "Leistung erstellt", "publish": "Website veröffentlicht", "bookedText": "{service} bei {doctor}", "movedText": "{service} bei {doctor} auf eine andere Zeit", "cancelledText": "{service} bei {doctor}", "serviceText": "{service}", "publishText": "Eine Website-Änderung ist online", "period": "{from} bis {to}", "empty": "Keine Aktivität in diesem Zeitraum. Wählen Sie einen längeren."
+  },
+  "alerts": {
+    "title": "Betriebshinweise", "hours": "{name}: keine Arbeitszeiten", "hoursFix": "Nicht buchbar. Zeiten festlegen", "service": "{name}: kein Arzt", "serviceFix": "Nicht buchbar. Arzt zuordnen", "reminder": "Nicht zugestellte Erinnerungen: {n}", "reminderFix": "Fehlgeschlagene Nachrichten prüfen", "site": "Auf der Website fehlt: {fields}", "siteFix": "Website-Einstellungen ergänzen", "domain": "{host}: Verbindung unvollständig", "domainFailed": "{host}: Verbindung fehlgeschlagen", "domainFix": "Domain fertig verbinden", "empty": "Alles eingerichtet. Keine Hinweise.",
+    "join": ", ", "fields": { "logo": "Logo", "about": "Praxisbeschreibung", "phone": "Telefonnummer", "imprint": "Impressum" }
+  },
+  "stats": {
+    "title": "Statistik", "note": "Zusammengefasste Zahlen ohne Patientendaten, {from} bis {to}.", "week": "Termine diese Woche", "weekHint": "Gefüllt bis heute, schraffiert bereits gebucht", "bar": "{day}: {n}", "rate": "Anwesenheitsquote", "rateHint": "{a} von {b} erschienen", "completed": "Erschienen", "noShow": "Nicht erschienen", "cancelled": "Abgesagt", "services": "Nach Leistung", "sources": "Buchungsquelle", "few": "weniger als 5", "empty": "Keine beendeten Termine in diesem Zeitraum.", "upgrade": "Leistungen und Buchungsquellen sind ab dem Tarif Professional verfügbar.", "plans": "Tarif verwalten"
+  },
+  "create": { "open": "Neuer Termin" },
+  "preview": { "title": "Website-Vorschau", "note": "So sehen Besucher die Angaben der Praxis. Die Website-Vorlage selbst entsteht im Bereich Website.", "draft": "Noch nicht veröffentlicht", "live": "Veröffentlicht", "services": "Leistungen", "doctors": "Ärzte", "branches": "Standorte", "minutes": "{n} Min." },
+  "error": { "title": "Das Praxis-Dashboard konnte nicht geladen werden", "body": "Der Server hat keine Daten geliefert. Es wurde nichts geändert. Versuchen Sie es erneut oder wenden Sie sich an den Support.", "retry": "Erneut versuchen" }
+}

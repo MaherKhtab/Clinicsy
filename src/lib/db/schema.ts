@@ -60,6 +60,8 @@ export const clinics = pgTable("clinics", {
   bookingLeadMinutes: integer("booking_lead_minutes").notNull().default(60),
   bookingHorizonDays: integer("booking_horizon_days").notNull().default(60),
   slotIntervalMinutes: integer("slot_interval_minutes").notNull().default(15),
+  /** patient self-service (cancel/move via e-mail link) closes this many hours before the visit */
+  cancelNoticeHours: integer("cancel_notice_hours").notNull().default(0),
   createdAt: ts("created_at").notNull().defaultNow(),
   updatedAt: ts("updated_at").notNull().defaultNow(),
 });
@@ -203,6 +205,10 @@ export const patients = pgTable("patients", {
 });
 
 export type AppointmentStatus = "pending" | "confirmed" | "cancelled" | "completed" | "no_show";
+/** public = clinic website; staff = legacy staff booking; phone / desk = front-desk channel */
+export type AppointmentSource = "public" | "staff" | "phone" | "desk";
+export const CANCEL_REASONS = ["patient", "clinic", "doctor", "other", "expired"] as const;
+export type CancelReason = (typeof CANCEL_REASONS)[number];
 
 export const appointments = pgTable("appointments", {
   id: uuid("id").primaryKey().defaultRandom(),
@@ -215,9 +221,14 @@ export const appointments = pgTable("appointments", {
   endsAt: ts("ends_at").notNull(),
   blockedUntil: ts("blocked_until").notNull(),
   status: text("status").$type<AppointmentStatus>().notNull().default("confirmed"),
-  source: text("source").$type<"public" | "staff">().notNull().default("staff"),
+  source: text("source").$type<AppointmentSource>().notNull().default("staff"),
   patientNote: text("patient_note"),
-  cancelReason: text("cancel_reason"),
+  cancelReason: text("cancel_reason").$type<CancelReason>(),
+  cancelNote: text("cancel_note"),
+  /** bumped on every change; callers may pass the version they saw to refuse stale writes */
+  version: integer("version").notNull().default(1),
+  /** client-generated id of the create request: a repeated submit returns the same appointment */
+  requestId: uuid("request_id"),
   createdByUserId: uuid("created_by_user_id"),
   createdAt: ts("created_at").notNull().defaultNow(),
   updatedAt: ts("updated_at").notNull().defaultNow(),

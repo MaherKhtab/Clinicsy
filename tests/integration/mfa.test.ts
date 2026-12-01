@@ -18,6 +18,9 @@ let recovery: string[] = [];
 
 /** A code for a future step (never replays the step consumed by a previous assertion). */
 const codeAt = (stepOffset: number) => totp(secret, (timeStep() + stepOffset) * STEP_SECONDS * 1000);
+/** A code for an absolute step. Replays must reuse the exact step, not "now + n": the clock may have ticked meanwhile. */
+const codeForStep = (step: number) => totp(secret, step * STEP_SECONDS * 1000);
+let usedStep = 0;
 
 beforeAll(async () => {
   C = await seedDemoClinic();
@@ -47,7 +50,8 @@ describe("P2-1 TOTP two-factor authentication", () => {
     expect(await resolveSession(login.token)).toBeNull(); // not signed in yet
     expect(await resolvePendingSession(login.token)).toMatchObject({ userId: C.userId });
     await expect(completeMfaLogin(login.token, "123456")).rejects.toMatchObject({ message: "invalid_code" });
-    await completeMfaLogin(login.token, codeAt(1));
+    usedStep = timeStep() + 1;
+    await completeMfaLogin(login.token, codeForStep(usedStep));
     expect((await resolveSession(login.token))?.id).toBe(C.userId);
     expect(await resolvePendingSession(login.token)).toBeNull();
   });
@@ -55,8 +59,8 @@ describe("P2-1 TOTP two-factor authentication", () => {
   it("rejects replay of an already used code (same or earlier step)", async () => {
     await resetRateLimits();
     const login = await signIn({ email: C.email, password: C.password });
-    await expect(completeMfaLogin(login.token, codeAt(1))).rejects.toMatchObject({ message: "invalid_code" }); // step +1 consumed above
-    await expect(completeMfaLogin(login.token, codeAt(0))).rejects.toMatchObject({ message: "invalid_code" }); // older step
+    await expect(completeMfaLogin(login.token, codeForStep(usedStep))).rejects.toMatchObject({ message: "invalid_code" }); // the step consumed above
+    await expect(completeMfaLogin(login.token, codeForStep(usedStep - 1))).rejects.toMatchObject({ message: "invalid_code" }); // older step
   });
 
   it("recovery codes work exactly once", async () => {

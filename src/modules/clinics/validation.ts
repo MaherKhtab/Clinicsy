@@ -4,6 +4,8 @@ import { isValidTimeZone, TIME_RE } from "@/lib/time";
 export const RESERVED_SLUGS = new Set([
   "www", "app", "api", "admin", "dashboard", "mail", "static", "assets", "help", "support", "billing",
   "status", "blog", "docs", "login", "signup", "clinicsy", "_sites", "site",
+  // top-level routes of the app, so a clinic address never looks like a page of the platform
+  "owner", "workspace", "account", "onboarding", "invite", "manage", "forgot-password", "reset-password", "verify-email",
 ]);
 
 export const slugSchema = z
@@ -34,6 +36,8 @@ export const clinicSettingsSchema = z.object({
   bookingLeadMinutes: z.coerce.number().int().min(0).max(7 * 24 * 60),
   bookingHorizonDays: z.coerce.number().int().min(1).max(365),
   slotIntervalMinutes: z.coerce.number().int().refine((n) => [5, 10, 15, 20, 30, 60].includes(n)),
+  /** patient self-service closes this many hours before the visit (0 = until it starts); optional for older forms */
+  cancelNoticeHours: z.coerce.number().int().min(0).max(168).optional(),
 });
 
 export const branchSchema = z.object({

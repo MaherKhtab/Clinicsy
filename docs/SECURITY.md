@@ -14,6 +14,9 @@
 | Manage links: random, single-appointment, revoked on cancel; forged tokens rejected | same |
 | Login: no user enumeration, per-account + per-IP rate limits; reset tokens single-use and revoke sessions | `tests/integration/auth-rbac.test.ts` |
 | RBAC: receptionist/doctor permissions and doctor-only-own-calendar scope | same + `tests/unit/policy-entitlements.test.ts` |
+| Doctor scope follows the linked doctor, not the role name (custom roles); doctors record outcomes only | `tests/integration/frontend-alignment.test.ts` |
+| Status changes lock the row and honour `version`; no outcome before the visit; no staff booking in the past | same |
+| `/owner` requires a platform admin with MFA in production (`src/modules/admin/guard.ts`) | manual check in the merge report |
 | Webhooks idempotent and atomic | `tests/integration/billing-website-worker.test.ts` |
 | Website drafts cannot contain HTML/JS, unsafe URLs or free CSS | `tests/unit/website-sections.test.ts` |
 | Shared rate limiter is atomic and stores no plaintext keys | `tests/integration/rate-limit.test.ts` |

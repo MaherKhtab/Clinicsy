@@ -8,25 +8,32 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx --conditions=react-server scripts/seed.ts",
-    "worker": "tsx --conditions=react-server scripts/worker.ts",
+    "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env.local --conditions=react-server scripts/seed.ts",
+    "worker": "tsx --env-file-if-exists=.env.local --conditions=react-server scripts/worker.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test -c playwright.ui.config.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
+    "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
     "date-fns-tz": "^3.2.0",
     "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.84.0",
+    "motion": "^14.14.0",
     "next": "^15.5.29",
+    "next-intl": "^4.16.2",
     "nodemailer": "^10.6.1",
     "pg": "^8.23.1",
+    "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
     "stripe": "^23.2.0",
+    "tailwind-merge": "^3.7.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -36,11 +43,11 @@
     "@types/react-dom": "^19.1.0",
     "@types/pg": "^8.15.0",
     "@types/nodemailer": "^7.0.0",
-    "tailwindcss": "^4.1.0",
-    "@tailwindcss/postcss": "^4.1.0",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
     "postcss": "^8.5.0",
     "vitest": "^3.2.0",
-    "@playwright/test": "^1.55.0",
+    "@playwright/test": "^1.65.1",
     "tsx": "^4.20.0"
   }
 }

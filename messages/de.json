@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Plattforminhaber"
+  },
+  "shell": {
+    "area": "Plattforminhaber",
+    "nav": "Hauptmenü",
+    "skip": "Zum Inhalt springen",
+    "collapse": "Menü einklappen",
+    "expand": "Menü ausklappen",
+    "language": "Sprache",
+    "theme": "Hellen oder dunklen Modus wählen",
+    "more": "Mehr",
+    "close": "Schließen",
+    "loading": "Wird geladen",
+    "allSections": "Alle Bereiche"
+  },
+  "nav": {
+    "overview": {
+      "label": "Übersicht",
+      "about": "Umsatz, Praxen, Abonnements, Wachstum und Warnungen."
+    },
+    "clinics": {
+      "label": "Praxen",
+      "short": "Praxen",
+      "about": "Praxisliste, Profile, Status, Tarife und Sperrung."
+    },
+    "billing": {
+      "label": "Abos & Abrechnung",
+      "short": "Abrechnung",
+      "about": "Tarife, Rechnungen, Verlängerungen, Zahlungsausfälle und Erstattungen."
+    },
+    "users": {
+      "label": "Benutzer & Zugriff",
+      "about": "Benutzerkonten, Rollen, Sitzungen und Anmeldeverlauf."
+    },
+    "templates": {
+      "label": "Vorlagen & Funktionen",
+      "about": "Vorlagen, Plattformfunktionen und verfügbare Versionen je Tarif."
+    },
+    "support": {
+      "label": "Support",
+      "about": "Kundentickets, Beschwerden und Störungsverfolgung."
+    },
+    "security": {
+      "label": "Sicherheit & Audit",
+      "about": "Audit-Protokolle, Sicherheitsereignisse und sensible Berechtigungen."
+    },
+    "settings": {
+      "label": "Plattformeinstellungen",
+      "about": "Systemeinstellungen, Sprachen, Benachrichtigungen und globale Funktionen."
+    }
+  }
+}

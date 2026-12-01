@@ -65,12 +65,12 @@ SELECT set_config('app.current_tenant_id', $clinic, true),     -- محصور ب�
 
 ### 3.4 المرضى (بيانات إدارية فقط)
 `patients`: full_name, email, phone, date_of_birth, preferred_locale, consent_privacy_at, consent_marketing, admin_note ≤ 500, deleted_at (إخفاء هوية GDPR).
-فهارس: `UNIQUE (clinic_id, lower(email)) WHERE email IS NOT NULL AND deleted_at IS NULL`, `(clinic_id, full_name)`. **لا توجد** حقول تشخيص أو وصفات أو سجلات طبية.
+فهارس: `(clinic_id, lower(email)) WHERE email IS NOT NULL AND deleted_at IS NULL` (غير فريد منذ 0008: أفراد العائلة قد يشتركون في بريد؛ المريض نفسه = البريد + الاسم)، `(clinic_id, full_name)`. **لا توجد** حقول تشخيص أو وصفات أو سجلات طبية.
 
 ### 3.5 المواعيد
 | الجدول | أهم الأعمدة | القيود والفهارس |
 |---|---|---|
-| `appointments` | branch_id, doctor_id, service_id, patient_id, **starts_at, ends_at, blocked_until** (UTC؛ blocked_until = ends_at + buffer), status ∈ {pending, confirmed, cancelled, completed, no_show}, source ∈ {public, staff}, patient_note, cancel_reason, `during tstzrange GENERATED` | 4 FKs مركبة؛ `CHECK starts_at<ends_at≤blocked_until`؛ **`EXCLUDE USING gist (clinic_id =, doctor_id =, during &&) WHERE status IN ('pending','confirmed')`**؛ `(clinic_id, starts_at)`, `(clinic_id, doctor_id, starts_at)`, `(clinic_id, patient_id)` |
+| `appointments` | branch_id, doctor_id, service_id, patient_id, **starts_at, ends_at, blocked_until** (UTC؛ blocked_until = ends_at + buffer), status ∈ {pending, confirmed, cancelled, completed, no_show}, source ∈ {public, staff, phone, desk}, patient_note, cancel_reason ∈ {patient, clinic, doctor, other, expired}, cancel_note ≤ 300, **version** (يزيد مع كل تغيير)، request_id (`UNIQUE (clinic_id, request_id)` لمنع تكرار الإنشاء)، `during tstzrange GENERATED` | 4 FKs مركبة؛ `CHECK starts_at<ends_at≤blocked_until`؛ **`EXCLUDE USING gist (clinic_id =, doctor_id =, during &&) WHERE status IN ('pending','confirmed')`**؛ `(clinic_id, starts_at)`, `(clinic_id, doctor_id, starts_at)`, `(clinic_id, patient_id)` |
 | `appointment_events` | appointment_id, type, actor_kind ∈ {staff, patient, system}, actor_user_id, data | `(clinic_id, appointment_id, created_at)` |
 | `appointment_access_tokens` | token_hash PK, appointment_id, expires_at (= الموعد + 24 س), revoked_at | `(clinic_id, appointment_id)` |
 

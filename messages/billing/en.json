@@ -1,0 +1,40 @@
+{
+  "nav": { "label": "Billing sections", "plans": "Plans", "subscriptions": "Subscriptions", "invoices": "Invoices", "payments": "Payments" },
+  "sub": { "plans": "Compare plan limits, features and sale status.", "subscriptions": "Follow each subscription's period, payment and cancellation.", "invoices": "Find an invoice and check its tax, payment and refunds.", "payments": "Check every payment attempt and whether the provider confirmed it." },
+  "filters": { "label": "Filters", "any": "All", "status": "Status", "plan": "Plan", "interval": "Billing cycle", "payment": "Payment", "from": "From", "to": "To", "empty": "Nothing matches the search and filters. Loosen one of them or clear them." },
+  "search": { "subscriptions": "Search by clinic name or ID", "invoices": "Search by invoice, customer or provider reference", "payments": "Search by reference, invoice or customer" },
+  "interval": { "month": "Monthly", "year": "Yearly" },
+  "plans": {
+    "compare": "Compare plans", "feature": "Feature", "price": "Price", "monthly": "Per month", "yearly": "Per year", "limits": "Limits", "staff": "Users", "branches": "Branches", "doctors": "Doctors", "storage": "Storage",
+    "booking": "Booking", "online": "Booking on the website", "reminders": "Email reminders", "team": "Staff management", "roles": "Custom roles", "support": "Support level", "email": "Email", "priority": "Priority email",
+    "website": "Website", "languages": "Website languages", "domains": "Custom domains", "sale": "Sale", "status": "Plan status", "selling": "On sale", "stopped": "No longer sold", "version": "Version", "updated": "Last changed", "clinics": "Subscribed clinics",
+    "yes": "Included", "no": "Not included", "history": "Plan version history", "v": "Version {v}", "created": "Plan created", "limitsChanged": "Limits changed", "stoppedChange": "Sale stopped",
+    "about": { "starter": "For a small clinic starting with a website and booking.", "professional": "For a clinic with a team and its own domain.", "multi_location": "For clinics with more than one branch.", "basic": "A former plan, not sold to new clinics." },
+    "note": "Prices include tax in this sample data. Storage, support level, versions and the Basic plan are sample values."
+  },
+  "subscriptions": {
+    "clinic": "Clinic", "plan": "Plan and cycle", "period": "Period", "trial": "Trial", "payment": "Payment", "cancel": "Cancellation", "history": "Changes and failures", "from": "From {at}", "until": "Until {at}", "ended": "Ended {at}", "late": "Ended {at}, unpaid",
+    "trialUntil": "Until {at}", "trialDone": "Ended {at}", "notCanceled": "Not cancelled", "canceledAt": "Cancelled {at}", "changes": "Plan changes: {v}", "failures": "Failed attempts: {v}", "clean": "None", "none": "No subscriptions yet. The first appears with the first clinic.",
+    "title": "Subscription of {name}", "details": "Subscription details", "current": "Current plan", "interval": "Billing cycle", "price": "Price", "start": "Subscription start", "end": "Period end", "endDone": "Subscription end", "trialPeriod": "Trial period", "range": "{from} to {to}",
+    "cancelState": "Cancellation", "canceledBy": "Cancelled by {actor} on {at}", "reason": "Reason: {reason}", "planLog": "Plan changes", "planChange": "From {from} to {to}", "noChanges": "This subscription's plan has not changed.", "attempts": "Failed collection attempts", "noAttempts": "No failed collection attempts.",
+    "invoices": "Invoices of this subscription", "noInvoices": "This subscription has no invoices yet.", "open": "Open clinic file", "more": "Last {shown} of {total}."
+  },
+  "payment": { "paid": "Paid", "awaiting": "Awaiting confirmation", "late": "Late", "none": "No payment yet" },
+  "invoiceStatus": { "paid": "Paid", "awaiting": "Awaiting confirmation", "overdue": "Overdue", "failed": "Payment failed", "refunded": "Refunded" },
+  "paymentState": { "confirmed": "Confirmed", "awaiting": "Awaiting confirmation", "failed": "Failed" },
+  "reason": { "card_declined": "Card declined", "insufficient_funds": "Insufficient funds" },
+  "tax": { "standard": "{rate}% tax", "reverse_charge": "Reverse charge", "undetermined": "Not determined yet" },
+  "invoices": {
+    "number": "Invoice and customer", "amount": "Amount and tax", "dates": "Issued and due", "status": "Status", "reference": "Provider reference", "file": "File", "issued": "Issued {at}", "due": "Due {at}", "noFile": "No file", "openFile": "Open file", "refunded": "Refunded {v}", "noRef": "No reference",
+    "none": "No invoices yet. The first appears with the first paid subscription.", "title": "Invoice {number}", "details": "Invoice details", "customer": "Customer", "net": "Net", "tax": "Tax", "total": "Total", "treatment": "Tax treatment", "issuedAt": "Issue date", "dueAt": "Due date", "fileLabel": "Invoice file",
+    "noFileLong": "The sample data has no file. Its link comes from the payment provider.", "taxNote": "The tax rate here is a sample. The server decides the real treatment from the customer's legal situation.", "payments": "Payment attempts", "refunds": "Refunds", "noRefunds": "This invoice has no refunds.", "log": "Change log", "subscription": "Open subscription"
+  },
+  "event": { "issued": "Invoice issued", "attempt_failed": "A collection attempt failed", "returned": "The customer returned from the payment page, no provider notification yet", "confirmed": "The provider confirmed the payment with a verified notification", "refunded": "Amount refunded" },
+  "payments": {
+    "attempt": "Reference and customer", "invoice": "Invoice", "amount": "Amount", "at": "Time", "state": "Status", "proof": "Provider notification", "verified": "Verified by the server {at}", "noProof": "Not received", "none": "No payment attempts yet.",
+    "waiting": "Awaiting the payment provider", "waitingBody": "The customer returned from the payment page, which does not prove payment. The subscription stays as it is until the server verifies the provider's notification.", "unchanged": "Subscription not activated", "refunds": "Refunded amounts"
+  },
+  "crumbs": "Breadcrumb",
+  "missing": { "title": "No record has this ID", "body": "The link may be old. Look for it in the list.", "back": "Back to subscriptions" },
+  "error": { "title": "The billing data could not be loaded", "body": "The data source did not respond. Try again. If it keeps happening, check the server status.", "retry": "Try again" }
+}

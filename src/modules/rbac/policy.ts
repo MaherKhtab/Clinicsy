@@ -27,10 +27,25 @@ export function assertBranchScope(ctx: ClinicContext, branchId: string): void {
   if (!inBranchScope(ctx, branchId)) throw forbidden("branch-scope");
 }
 
+/** Owner and admin manage the whole clinic, even when they also treat patients themselves. */
+export function isManager(ctx: ClinicContext): boolean {
+  return ctx.roleKey === "owner" || ctx.roleKey === "admin";
+}
+
+/**
+ * The doctor a member is limited to, or null. Any member linked to a doctor profile is limited to that
+ * calendar unless they are a manager, whatever the role is called: moving a doctor to a custom role must
+ * not open the other doctors' appointments (review point 1, Integration Report §6).
+ */
+export function scopedDoctorId(ctx: ClinicContext): string | null {
+  return ctx.doctorId && !isManager(ctx) ? ctx.doctorId : null;
+}
+
 /** Record-level rule for appointments: doctors only see/act on their own calendar. */
 export function canAccessAppointment(ctx: ClinicContext, appt: { branchId: string; doctorId: string }): boolean {
   if (!inBranchScope(ctx, appt.branchId)) return false;
-  if (ctx.doctorId && ctx.roleKey === "doctor" && appt.doctorId !== ctx.doctorId) return false;
+  const own = scopedDoctorId(ctx);
+  if (own && appt.doctorId !== own) return false;
   return true;
 }
 
@@ -43,6 +58,6 @@ export function assertAppointmentAccess(ctx: ClinicContext, perm: Permission, ap
 export function appointmentScope(ctx: ClinicContext): { branchIds: readonly string[] | null; doctorId: string | null } {
   return {
     branchIds: ctx.branchIds,
-    doctorId: ctx.roleKey === "doctor" ? ctx.doctorId : null,
+    doctorId: scopedDoctorId(ctx),
   };
 }

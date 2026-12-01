@@ -11,7 +11,7 @@ import { requireUserForAction } from "@/modules/auth/session";
 import { loadClinicContext } from "@/modules/rbac/context";
 import { advanceOnboarding, updateClinicSettings } from "@/modules/clinics/service";
 import {
-  createBranch, createException, deleteException, setBranchActive, setWeeklyHours, updateBranch,
+  createBranch, createExceptionLocal, deleteException, setBranchActive, setWeeklyHours, updateBranch,
 } from "@/modules/branches/service";
 import { createDoctor, setDoctorActive, updateDoctor } from "@/modules/doctors/service";
 import { createService, setServiceActive, updateService } from "@/modules/services/service";
@@ -22,7 +22,6 @@ import { createRole, deleteRole, setMemberRole, updateRole } from "@/modules/rba
 import { applyTemplate, publish, restoreVersion, saveDraft } from "@/modules/website/service";
 import { addDomain, removeDomain, verifyDomain } from "@/modules/domains/service";
 import { createCheckoutSession, createPortalSession } from "@/modules/billing/service";
-import { zonedToUtc } from "@/lib/time";
 import { AppError } from "@/lib/errors";
 import type { PlanKey } from "@/lib/db/schema";
 
@@ -140,14 +139,14 @@ export async function createExceptionAction(slug: string, _: ActionState, fd: Fo
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     const o = formToObject(fd);
-    const tz = ctx.clinic.timezone;
-    await createException(ctx, {
-      branchId: o.branchId || null,
-      doctorId: o.doctorId || null,
-      startsAt: zonedToUtc(String(o.fromDate), String(o.fromTime || "00:00"), tz),
-      endsAt: zonedToUtc(String(o.toDate), String(o.toTime || "23:59"), tz),
+    // Converted in the service with the branch's time zone; an empty end time closes the whole last day.
+    await createExceptionLocal(ctx, {
+      branchId: o.branchId ? String(o.branchId) : null,
+      doctorId: o.doctorId ? String(o.doctorId) : null,
+      fromDate: String(o.fromDate ?? ""), fromTime: o.fromTime ? String(o.fromTime) : null,
+      toDate: String(o.toDate ?? ""), toTime: o.toTime ? String(o.toTime) : null,
       kind: "closed",
-      reason: o.reason,
+      reason: o.reason ? String(o.reason) : null,
     });
     revalidatePath(`${base(slug)}/branches`);
   });

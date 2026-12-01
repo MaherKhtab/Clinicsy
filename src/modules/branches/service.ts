@@ -1,7 +1,8 @@
 import { and, asc, count, eq, isNull } from "drizzle-orm";
 import { withTenant } from "@/lib/db/tenant";
 import { availabilityExceptions, branches, workingHours } from "@/lib/db/schema";
-import { notFound } from "@/lib/errors";
+import { AppError, notFound } from "@/lib/errors";
+import { addDaysISO, DATE_RE, zonedToUtc } from "@/lib/time";
 import type { ClinicContext } from "@/modules/rbac/permissions";
 import { assertActive, assertBranchScope, assertCan } from "@/modules/rbac/policy";
 import { assertWithinLimit } from "@/modules/billing/entitlements";
@@ -118,6 +119,29 @@ export async function createException(ctx: ClinicContext, input: unknown) {
     await audit(tx, { clinicId: ctx.clinicId, actorUserId: ctx.userId, action: "exception.created", entityType: "availability_exception", entityId: row!.id });
     return row!;
   });
+}
+
+/**
+ * Create an exception from local wall-clock dates (forms work in local time). The time zone is the branch's when a
+ * branch is given, otherwise the clinic's; a missing end time means "until the end of that day" (next midnight), so
+ * the last minute of the day is closed too (review point 6, Integration Report §6).
+ */
+export async function createExceptionLocal(ctx: ClinicContext, input: {
+  branchId?: string | null; doctorId?: string | null; fromDate: string; fromTime?: string | null;
+  toDate: string; toTime?: string | null; kind?: "closed" | "open"; reason?: string | null;
+}) {
+  const branchId = input.branchId || null;
+  let tz = ctx.clinic.timezone;
+  if (branchId) {
+    const [b] = await withTenant(ctx, (tx) => tx.select({ timezone: branches.timezone }).from(branches)
+      .where(and(eq(branches.clinicId, ctx.clinicId), eq(branches.id, branchId))));
+    if (!b) throw notFound("branch");
+    tz = b.timezone;
+  }
+  if (!DATE_RE.test(input.fromDate) || !DATE_RE.test(input.toDate)) throw new AppError("VALIDATION", "invalid_date");
+  const startsAt = zonedToUtc(input.fromDate, input.fromTime || "00:00", tz);
+  const endsAt = input.toTime ? zonedToUtc(input.toDate, input.toTime, tz) : zonedToUtc(addDaysISO(input.toDate, 1), "00:00", tz);
+  return createException(ctx, { branchId, doctorId: input.doctorId || null, startsAt, endsAt, kind: input.kind ?? "closed", reason: input.reason ?? undefined });
 }
 
 export async function deleteException(ctx: ClinicContext, id: string) {

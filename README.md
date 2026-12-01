@@ -44,9 +44,15 @@ src/modules/<name>/   service (business rules) · validation (Zod) · policy (RB
   auth, rbac, memberships, clinics, branches, doctors, services, availability, appointments,
   patients, website, domains, billing, notifications, audit, admin
 src/app/              routes: (auth), onboarding, app/[clinic]/*, admin, site/[slug], d/[host], manage/[token], api/*
-tests/unit|integration|e2e
-docs/ARCHITECTURE.md, docs/SECURITY.md
+                      new UI (sample data for now): owner/* (platform console), workspace/* (clinic dashboard)
+src/features/         new UI by area: clinic-app, clinics, billing, overview, platform, owner-shell
+messages/             new UI texts (next-intl, ar/de/en)
+tests/unit|integration|e2e      tests/e2e-ui (new UI, playwright.ui.config.ts)
+docs/ARCHITECTURE.md, docs/SECURITY.md, docs/FRONTEND.md (new UI + how to connect it), docs/reports/
 ```
+
+The new UI (`/owner`, `/workspace`) is merged but not yet connected to the database: read
+[docs/FRONTEND.md](docs/FRONTEND.md) before working on it. In production it is hidden unless `ENABLE_DEMO_UI=1`.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for design decisions and [docs/SECURITY.md](docs/SECURITY.md)
 for the threat model, guarantees and known limitations.

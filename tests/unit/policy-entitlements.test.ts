@@ -58,6 +58,11 @@ describe("appointment status machine", () => {
   it("allows only valid transitions", () => {
     expect(canTransition("confirmed", "completed")).toBe(true);
     expect(canTransition("cancelled", "confirmed")).toBe(false);
-    expect(canTransition("completed", "no_show")).toBe(false);
+    // Correcting a recorded outcome is allowed, but only for managers (owner/admin), in both directions.
+    expect(canTransition("completed", "no_show", false)).toBe(false);
+    expect(canTransition("no_show", "completed", false)).toBe(false);
+    expect(canTransition("completed", "no_show", true)).toBe(true);
+    expect(canTransition("no_show", "completed", true)).toBe(true);
+    expect(canTransition("cancelled", "completed", true)).toBe(false);
   });
 });

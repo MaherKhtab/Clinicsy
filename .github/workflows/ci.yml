@@ -48,7 +48,7 @@ jobs:
           DATABASE_URL: postgres://clinicsy:clinicsy@localhost:5432/clinicsy
       - name: Production role isolation (real login roles, no emulation)
         run: |
-          psql "postgres://clinicsy:clinicsy@localhost:5432/clinicsy" -c "ALTER ROLE clinicsy_tenant_login PASSWORD ci-tenant; ALTER ROLE clinicsy_platform_login PASSWORD ci-platform;"
+          psql "postgres://clinicsy:clinicsy@localhost:5432/clinicsy" -c "ALTER ROLE clinicsy_tenant_login PASSWORD 'ci-tenant'; ALTER ROLE clinicsy_platform_login PASSWORD 'ci-platform';"
           npx tsx --conditions=react-server scripts/verify-db-roles.ts
         env:
           NODE_ENV: production

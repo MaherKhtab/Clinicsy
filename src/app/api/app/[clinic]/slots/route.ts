@@ -5,7 +5,7 @@ import { errorResponse } from "@/lib/http";
 import { DATE_RE } from "@/lib/time";
 import { getCurrentUser } from "@/modules/auth/session";
 import { loadClinicContext } from "@/modules/rbac/context";
-import { assertBranchScope, assertCan } from "@/modules/rbac/policy";
+import { assertBranchScope, assertCan, scopedDoctorId } from "@/modules/rbac/policy";
 import { computeAvailableSlots } from "@/modules/availability/service";
 
 export const dynamic = "force-dynamic";
@@ -31,7 +31,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ clinic: 
       clinicId: ctx.clinicId, branchId: input.branchId, serviceId: input.serviceId, doctorId: input.doctorId,
       date: input.date, enforceBookingWindow: false, excludeAppointmentId: input.exclude,
     }));
-    const doctorScoped = ctx.roleKey === "doctor" && ctx.doctorId ? slots.filter((s) => s.doctorId === ctx.doctorId) : slots;
+    const own = scopedDoctorId(ctx);
+    const doctorScoped = own ? slots.filter((s) => s.doctorId === own) : slots;
     return Response.json({ slots: doctorScoped.map((s) => ({ start: s.start.toISOString(), doctorId: s.doctorId })) });
   } catch (e) {
     return errorResponse(e, req);

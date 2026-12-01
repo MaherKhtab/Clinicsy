@@ -57,6 +57,11 @@ export async function createPatient(ctx: ClinicContext, input: unknown) {
   const data = patientSchema.parse(input);
   try {
     return await withTenant(ctx, async (tx) => {
+      // Family members may share an e-mail; the same e-mail AND name is the same person (0008_frontend_alignment.sql).
+      if (data.email) {
+        await lockIdentity(tx, ctx.clinicId, data.email);
+        if (await findSamePerson(tx, ctx.clinicId, data.email, data.fullName)) throw new AppError("CONFLICT", "patient_email_exists");
+      }
       const [p] = await tx.insert(patients).values({ ...data, clinicId: ctx.clinicId, consentPrivacyAt: new Date() }).returning();
       await audit(tx, { clinicId: ctx.clinicId, actorUserId: ctx.userId, action: "patient.created", entityType: "patient", entityId: p!.id });
       return p!;
@@ -102,21 +107,42 @@ export async function exportPatient(ctx: ClinicContext, patientId: string) {
   return { exportedAt: new Date().toISOString(), clinic: ctx.clinic.name, ...data };
 }
 
-/** Used by booking: re-use the clinic's patient with this e-mail, or create one. */
+/** Serialises creation of one identity, so two concurrent bookings of a new patient cannot create twins. */
+async function lockIdentity(tx: Tx, clinicId: string, email: string) {
+  await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${`patient:${clinicId}:${email.toLowerCase()}`}, 0))`);
+}
+
+/** Same person = same e-mail and same name (case and spacing ignored). A shared family e-mail is not enough. */
+async function findSamePerson(tx: Tx, clinicId: string, email: string, fullName: string) {
+  const [existing] = await tx.select().from(patients).where(and(
+    active(clinicId),
+    sql`lower(${patients.email}) = ${email.toLowerCase()}`,
+    sql`lower(regexp_replace(trim(${patients.fullName}), '\\s+', ' ', 'g')) = ${fullName.trim().replace(/\s+/g, " ").toLowerCase()}`,
+  )).limit(1);
+  return existing;
+}
+
+/**
+ * Used by booking: re-use the clinic's patient with this e-mail AND name, or create one.
+ * Staff bookings may have no e-mail (walk-in, phone): then a new patient is always created; staff pick an
+ * existing patient by id instead.
+ */
 export async function findOrCreatePatient(
   tx: Tx, clinicId: string,
-  data: { fullName: string; email: string; phone: string | null; preferredLocale: "ar" | "de" | "en"; consentMarketing?: boolean },
+  data: { fullName: string; email: string | null; phone: string | null; preferredLocale: "ar" | "de" | "en"; consentMarketing?: boolean },
 ) {
-  const [existing] = await tx.select().from(patients)
-    .where(and(active(clinicId), sql`lower(${patients.email}) = ${data.email.toLowerCase()}`)).limit(1);
-  if (existing) {
-    if (data.phone && !existing.phone) {
-      await tx.update(patients).set({ phone: data.phone, updatedAt: new Date() }).where(eq(patients.id, existing.id));
+  if (data.email) {
+    await lockIdentity(tx, clinicId, data.email);
+    const existing = await findSamePerson(tx, clinicId, data.email, data.fullName);
+    if (existing) {
+      if (data.phone && !existing.phone) {
+        await tx.update(patients).set({ phone: data.phone, updatedAt: new Date() }).where(eq(patients.id, existing.id));
+      }
+      return existing;
     }
-    return existing;
   }
   const [p] = await tx.insert(patients).values({
-    clinicId, fullName: data.fullName, email: data.email.toLowerCase(), phone: data.phone,
+    clinicId, fullName: data.fullName, email: data.email?.toLowerCase() ?? null, phone: data.phone,
     preferredLocale: data.preferredLocale, consentPrivacyAt: new Date(), consentMarketing: data.consentMarketing ?? false,
   }).returning();
   return p!;

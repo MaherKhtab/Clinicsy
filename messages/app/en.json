@@ -1,0 +1,60 @@
+{
+  "meta": "Clinic dashboard",
+  "nav": {
+    "subsOf": "Subsections of {name}",
+    "label": "Clinic sections", "day": "Daily work", "clinic": "Clinic", "reach": "Outreach", "manage": "Management",
+    "dashboard": "Dashboard", "appointments": "Appointments", "patients": "Patients", "staff": "Doctors & staff", "services": "Services", "hours": "Working hours",
+    "notifications": "Notifications", "website": "Website", "branches": "Branches", "analytics": "Analytics", "settings": "Billing & settings"
+  },
+  "subs": {
+    "dashboard": {"today":"Today at a glance","upcoming":"Upcoming appointments","calendar":"Calendar","activity":"Clinic activity","alerts":"Operational alerts","stats":"Statistics"},
+    "appointments": {"list":"Appointment list","calendar":"Appointment calendar","new":"New appointment","details":"Appointment details","requests":"Pending requests"},
+    "patients": {"list":"Patient list","new":"Add patient","files":"Patient files","visits":"Visit history"},
+    "staff": {"doctors":"Doctors","employees":"Employees","roles":"Roles & permissions","invitations":"Invitations"},
+    "services": {"list":"Service list","categories":"Categories","prices":"Prices & durations","assignment":"Doctor assignment"},
+    "hours": {"clinic":"Clinic hours","doctors":"Doctor hours","breaks":"Breaks","holidays":"Holidays & leave"},
+    "notifications": {"inbox":"Inbox","reminders":"Reminders","templates":"Message templates","log":"Delivery log"},
+    "website": {"content":"Pages & content","design":"Design","languages":"Languages","domain":"Domain","seo":"Search visibility","preview":"Preview website"},
+    "branches": {"list":"Branch list","contact":"Contact details","team":"Branch teams"},
+    "analytics": {"overview":"Overview","appointments":"Appointments","doctors":"Doctor performance","services":"Services","sources":"Booking sources"},
+    "settings": {"general":"General","plan":"Plan & subscription","invoices":"Invoices","payment":"Payment method","security":"Security"}
+  },
+  "pending": "This section has not been built yet.",
+  "back": "Back to the dashboard",
+  "role": { "owner": "Clinic owner", "admin": "Admin", "doctor": "Doctor", "receptionist": "Reception" },
+  "choose": {
+    "title": "Which clinic do you want to manage?", "body": "You belong to more than one clinic. Choose one, and switch later from the top of the page.", "open": "Open {name}", "current": "Open now", "plan": "{name} plan",
+    "none": "No clinic is linked to your account", "noneBody": "Ask the clinic admin to invite you with the email you signed up with."
+  },
+  "top": { "switch": "Switch clinic", "notices": "Needs your attention: {n}", "noticesTitle": "Needs your attention", "noNotices": "Nothing is waiting for you.", "pendingToday": "Waiting for confirmation today: {n}", "pendingLater": "Waiting for confirmation later: {n}", "site": "Preview website" },
+  "head": { "morning": "Good morning, {name}", "day": "Hello, {name}", "evening": "Good evening, {name}", "demo": "Sample data", "asOf": "{day}, {time}" },
+  "range": { "label": "Period", "today": "Today", "7d": "7 days", "30d": "30 days" },
+  "status": { "pending": "Awaiting confirmation", "confirmed": "Confirmed", "completed": "Completed", "cancelled": "Cancelled", "no_show": "No-show" },
+  "source": { "website": "Website", "phone": "Phone", "desk": "Reception" },
+  "cards": {
+    "label": "Today at a glance", "total": "Appointments today", "confirmed": "Confirmed", "pending": "Awaiting confirmation", "cancelled": "Cancellations", "upcoming": "Still to come today", "website": "New website bookings",
+    "totalHint": "{n} completed", "confirmedHint": "Not finished yet", "pendingHint": "And {n} on later days", "cancelledHint": "Out of today", "upcomingHint": "After {time}", "websiteHint": "Received today, for any day", "open": "Show: {name}"
+  },
+  "next": { "title": "Next appointment", "left": "Starts in", "now": "Starting now", "none": "No upcoming appointments in this period.", "with": "{service} with {doctor}" },
+  "upcoming": {
+    "title": "Upcoming appointments", "all": "All appointments", "time": "Time", "doctor": "Doctor", "service": "Service", "patient": "Patient", "status": "Status", "actions": "Actions",
+    "shown": "Showing {n} of {all}", "empty": "No upcoming appointments in this period. Choose a longer one or create an appointment."
+  },
+  "cal": {
+    "title": "Calendar", "view": "View", "day": "Day", "week": "Week", "month": "Month", "prev": "Previous", "next": "Next", "today": "Today", "doctor": "Doctor", "branch": "Branch", "status": "Status", "anyDoctor": "All doctors", "anyBranch": "All branches", "anyStatus": "All statuses",
+    "off": "Not working", "unset": "No working hours set", "empty": "No doctors match these filters.", "clear": "Clear filters", "count": "Appointments: {n}", "dayLabel": "{day}, appointments: {n}, awaiting confirmation: {p}", "cell": "{doctor}, {day}: {n}", "scroll": "Appointment schedule, scrolls sideways", "block": "{time}, {service}, {patient}, {status}", "nowLine": "Now {time}"
+  },
+  "act": {
+    "title": "Clinic activity", "booked": "New booking", "moved": "Rescheduled", "cancelled": "Cancelled", "service": "Service created", "publish": "Website published", "bookedText": "{service} with {doctor}", "movedText": "{service} with {doctor} to another time", "cancelledText": "{service} with {doctor}", "serviceText": "{service}", "publishText": "A website update went live", "period": "{from} to {to}", "empty": "No activity in this period. Choose a longer one."
+  },
+  "alerts": {
+    "title": "Operational alerts", "hours": "{name}: no working hours", "hoursFix": "Cannot be booked. Set the hours", "service": "{name}: no doctor", "serviceFix": "Cannot be booked. Assign a doctor", "reminder": "Reminders not delivered: {n}", "reminderFix": "Review the failed messages", "site": "Website is missing: {fields}", "siteFix": "Complete the website settings", "domain": "{host}: connection not finished", "domainFailed": "{host}: connection failed", "domainFix": "Finish connecting the domain", "empty": "Everything is set up. No alerts right now.",
+    "join": ", ", "fields": { "logo": "logo", "about": "clinic description", "phone": "phone number", "imprint": "imprint" }
+  },
+  "stats": {
+    "title": "Statistics", "note": "Aggregated numbers without patient data, {from} to {to}.", "week": "Appointments this week", "weekHint": "Solid up to today, hatched is booked ahead", "bar": "{day}: {n}", "rate": "Attendance rate", "rateHint": "{a} of {b} attended", "completed": "Attended", "noShow": "No-show", "cancelled": "Cancelled", "services": "By service", "sources": "Booking source", "few": "fewer than 5", "empty": "No finished appointments in this period.", "upgrade": "Service and source breakdowns are available from the Professional plan.", "plans": "Manage plan"
+  },
+  "create": { "open": "New appointment" },
+  "preview": { "title": "Website preview", "note": "This is how visitors see the clinic details. The website template itself is built in the Website section.", "draft": "Not published yet", "live": "Published", "services": "Services", "doctors": "Doctors", "branches": "Branches", "minutes": "{n} min" },
+  "error": { "title": "The clinic dashboard could not be loaded", "body": "The server did not return the data. Nothing was changed. Try again, and contact support if it keeps happening.", "retry": "Try again" }
+}

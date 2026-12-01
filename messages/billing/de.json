@@ -1,0 +1,40 @@
+{
+  "nav": { "label": "Abrechnungsbereiche", "plans": "Tarife", "subscriptions": "Abos", "invoices": "Rechnungen", "payments": "Zahlungen" },
+  "sub": { "plans": "Limits, Funktionen und Verkaufsstatus der Tarife vergleichen.", "subscriptions": "Zeitraum, Zahlung und Kündigung jedes Abos verfolgen.", "invoices": "Rechnung suchen und Steuer, Zahlung und Erstattung prüfen.", "payments": "Jeden Zahlungsversuch und seine Bestätigung durch den Anbieter prüfen." },
+  "filters": { "label": "Filter", "any": "Alle", "status": "Status", "plan": "Tarif", "interval": "Abrechnung", "payment": "Zahlung", "from": "Von", "to": "Bis", "empty": "Nichts passt zu Suche und Filtern. Lockern oder löschen Sie einen davon." },
+  "search": { "subscriptions": "Nach Praxis oder ID suchen", "invoices": "Nach Rechnung, Kunde oder Referenz suchen", "payments": "Nach Referenz, Rechnung oder Kunde suchen" },
+  "interval": { "month": "Monatlich", "year": "Jährlich" },
+  "plans": {
+    "compare": "Tarife vergleichen", "feature": "Funktion", "price": "Preis", "monthly": "Pro Monat", "yearly": "Pro Jahr", "limits": "Limits", "staff": "Benutzer", "branches": "Standorte", "doctors": "Ärzte", "storage": "Speicher",
+    "booking": "Buchung", "online": "Buchung über die Website", "reminders": "E-Mail-Erinnerungen", "team": "Personalverwaltung", "roles": "Eigene Rollen", "support": "Support", "email": "E-Mail", "priority": "E-Mail mit Priorität",
+    "website": "Website", "languages": "Website-Sprachen", "domains": "Eigene Domains", "sale": "Verkauf", "status": "Tarifstatus", "selling": "Im Verkauf", "stopped": "Verkauf beendet", "version": "Version", "updated": "Letzte Änderung", "clinics": "Praxen mit Abo",
+    "yes": "Enthalten", "no": "Nicht enthalten", "history": "Versionsverlauf der Tarife", "v": "Version {v}", "created": "Tarif angelegt", "limitsChanged": "Limits geändert", "stoppedChange": "Verkauf beendet",
+    "about": { "starter": "Für kleine Praxen mit Website und Buchung.", "professional": "Für Praxen mit Team und eigener Domain.", "multi_location": "Für Praxen mit mehreren Standorten.", "basic": "Früherer Tarif, nicht für neue Praxen." },
+    "note": "Preise in diesen Beispieldaten inklusive Steuer. Speicher, Support, Versionen und der Tarif Basic sind Beispielwerte."
+  },
+  "subscriptions": {
+    "clinic": "Praxis", "plan": "Tarif und Abrechnung", "period": "Zeitraum", "trial": "Testphase", "payment": "Zahlung", "cancel": "Kündigung", "history": "Änderungen und Fehler", "from": "Ab {at}", "until": "Bis {at}", "ended": "Beendet {at}", "late": "Beendet {at}, unbezahlt",
+    "trialUntil": "Bis {at}", "trialDone": "Beendet {at}", "notCanceled": "Nicht gekündigt", "canceledAt": "Gekündigt {at}", "changes": "Tarifwechsel: {v}", "failures": "Fehlversuche: {v}", "clean": "Keine", "none": "Noch keine Abos. Das erste erscheint mit der ersten Praxis.",
+    "title": "Abo von {name}", "details": "Abo-Details", "current": "Aktueller Tarif", "interval": "Abrechnung", "price": "Preis", "start": "Beginn des Abos", "end": "Ende des Zeitraums", "endDone": "Ende des Abos", "trialPeriod": "Testphase", "range": "{from} bis {to}",
+    "cancelState": "Kündigung", "canceledBy": "Gekündigt durch {actor} am {at}", "reason": "Grund: {reason}", "planLog": "Tarifwechsel", "planChange": "Von {from} zu {to}", "noChanges": "Der Tarif dieses Abos wurde nicht geändert.", "attempts": "Fehlgeschlagene Einzüge", "noAttempts": "Keine fehlgeschlagenen Einzüge.",
+    "invoices": "Rechnungen dieses Abos", "noInvoices": "Dieses Abo hat noch keine Rechnungen.", "open": "Praxisakte öffnen", "more": "Die letzten {shown} von {total}."
+  },
+  "payment": { "paid": "Bezahlt", "awaiting": "Bestätigung ausstehend", "late": "Verspätet", "none": "Noch keine Zahlung" },
+  "invoiceStatus": { "paid": "Bezahlt", "awaiting": "Bestätigung ausstehend", "overdue": "Überfällig", "failed": "Zahlung fehlgeschlagen", "refunded": "Erstattet" },
+  "paymentState": { "confirmed": "Bestätigt", "awaiting": "Bestätigung ausstehend", "failed": "Fehlgeschlagen" },
+  "reason": { "card_declined": "Karte abgelehnt", "insufficient_funds": "Keine Deckung" },
+  "tax": { "standard": "{rate} % Steuer", "reverse_charge": "Reverse Charge", "undetermined": "Noch nicht festgelegt" },
+  "invoices": {
+    "number": "Rechnung und Kunde", "amount": "Betrag und Steuer", "dates": "Ausgestellt und fällig", "status": "Status", "reference": "Anbieter-Referenz", "file": "Datei", "issued": "Ausgestellt {at}", "due": "Fällig {at}", "noFile": "Keine Datei", "openFile": "Datei öffnen", "refunded": "Erstattet: {v}", "noRef": "Keine Referenz",
+    "none": "Noch keine Rechnungen. Die erste erscheint mit dem ersten bezahlten Abo.", "title": "Rechnung {number}", "details": "Rechnungsdaten", "customer": "Kunde", "net": "Netto", "tax": "Steuer", "total": "Gesamt", "treatment": "Steuerliche Behandlung", "issuedAt": "Rechnungsdatum", "dueAt": "Fälligkeit", "fileLabel": "Rechnungsdatei",
+    "noFileLong": "Die Beispieldaten enthalten keine Datei. Der Link kommt vom Zahlungsanbieter.", "taxNote": "Der Steuersatz ist ein Beispiel. Die tatsächliche Behandlung bestimmt der Server nach der Rechtslage des Kunden.", "payments": "Zahlungsversuche", "refunds": "Erstattungen", "noRefunds": "Keine Erstattung zu dieser Rechnung.", "log": "Änderungsprotokoll", "subscription": "Abo öffnen"
+  },
+  "event": { "issued": "Rechnung ausgestellt", "attempt_failed": "Ein Einzug ist fehlgeschlagen", "returned": "Kunde kam von der Zahlungsseite zurück, noch keine Meldung des Anbieters", "confirmed": "Anbieter hat die Zahlung mit geprüfter Meldung bestätigt", "refunded": "Betrag erstattet" },
+  "payments": {
+    "attempt": "Referenz und Kunde", "invoice": "Rechnung", "amount": "Betrag", "at": "Zeit", "state": "Status", "proof": "Meldung des Anbieters", "verified": "Vom Server geprüft {at}", "noProof": "Nicht eingegangen", "none": "Noch keine Zahlungsversuche.",
+    "waiting": "Warten auf den Zahlungsanbieter", "waitingBody": "Der Kunde kam von der Zahlungsseite zurück, was keine Zahlung beweist. Das Abo bleibt unverändert, bis der Server die Meldung des Anbieters geprüft hat.", "unchanged": "Abo nicht aktiviert", "refunds": "Erstattete Beträge"
+  },
+  "crumbs": "Brotkrümelnavigation",
+  "missing": { "title": "Kein Datensatz mit dieser ID", "body": "Der Link ist möglicherweise veraltet. Suchen Sie den Datensatz in der Liste.", "back": "Zurück zu den Abos" },
+  "error": { "title": "Die Abrechnungsdaten konnten nicht geladen werden", "body": "Die Datenquelle hat nicht geantwortet. Versuchen Sie es erneut und prüfen Sie andernfalls den Serverstatus.", "retry": "Erneut versuchen" }
+}
