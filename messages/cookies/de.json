@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Cookie-Richtlinie | Clinicsy",
+    "description": "Die zwei Cookies, die die Clinicsy-Website setzt, wofür sie dienen und wie lange sie bleiben. Kein Tracking, keine Werbung."
+  },
+  "title": "Cookie-Richtlinie",
+  "lead": "Clinicsy setzt zwei Cookies, beide nötig, damit die Website funktioniert. Es gibt kein Tracking und keine Werbung, also nichts zu akzeptieren oder abzulehnen.",
+  "updated": "Zuletzt geändert am {date}",
+  "summary": {
+    "count": "Cookies, die wir setzen",
+    "tracking": "Tracking- oder Werbe-Cookies",
+    "banner": "Cookie-Banner nötig",
+    "none": "Keine",
+    "no": "Nein"
+  },
+  "table": {
+    "title": "Die Cookies, die wir setzen",
+    "name": "Name",
+    "purpose": "Wofür",
+    "duration": "Wie lange",
+    "days": "{n, plural, one {# Tag} other {# Tage}}",
+    "httpOnly": "Für Skripte der Seite nicht lesbar",
+    "set": "Gesetzt, wenn"
+  },
+  "rows": {
+    "session": {
+      "purpose": "Hält Sie angemeldet, damit Sie sich nicht auf jeder Seite neu anmelden müssen.",
+      "set": "Sie sich anmelden. Gelöscht beim Abmelden."
+    },
+    "locale": {
+      "purpose": "Merkt sich Ihre Sprache: Arabisch, Deutsch oder Englisch.",
+      "set": "Sie die Sprache wechseln oder ein Konto anlegen."
+    }
+  },
+  "blocks": [
+    {
+      "h": "Was ein Cookie ist",
+      "p": [
+        "Ein Cookie ist eine kleine Textdatei, die eine Website in Ihrem Browser speichert, um denselben Browser auf der nächsten Seite wiederzuerkennen."
+      ]
+    },
+    {
+      "h": "Warum keine Einwilligung nötig ist",
+      "p": [
+        "Beide Cookies sind unbedingt erforderlich, um zu liefern, worum Sie gebeten haben: angemeldet zu bleiben und die Website in Ihrer Sprache zu sehen. Solche Cookies dürfen ohne Einwilligung gesetzt werden (§ 25 Abs. 2 Nr. 2 TDDDG). Vor jedem anderen Cookie würden wir fragen."
+      ]
+    },
+    {
+      "h": "Was wir nicht verwenden",
+      "p": [
+        "Keine Analyse, keine Werbung, keine Social-Media-Plugins und keine Tracking-Pixel. Unsere Schriften kommen von unserem eigenen Server, das Laden einer Seite kontaktiert also nicht Google."
+      ]
+    },
+    {
+      "h": "Zahlung über Stripe",
+      "p": [
+        "Wenn Sie einen Tarif bezahlen, gelangen Sie auf die Zahlungsseite von Stripe. Stripe kann dort eigene Cookies setzen, um die Zahlung abzuwickeln und Betrug zu verhindern; dafür gilt die Datenschutzerklärung von Stripe."
+      ]
+    },
+    {
+      "h": "Praxis-Websites",
+      "p": [
+        "Mit Clinicsy erstellte Praxis-Websites setzen gar keine Cookies: Die Sprache steht in der Adresse der Seite, und der Link zum Verwalten eines Termins kommt per E-Mail."
+      ]
+    },
+    {
+      "h": "Cookies löschen",
+      "p": [
+        "Sie können Cookies jederzeit in den Einstellungen Ihres Browsers löschen oder blockieren. Ohne das Sitzungs-Cookie sind Sie abgemeldet; ohne das Sprach-Cookie richtet sich die Website nach der Sprache Ihres Browsers."
+      ]
+    }
+  ],
+  "privacy": "Wie wir mit personenbezogenen Daten umgehen, erklärt die Datenschutzerklärung."
+}

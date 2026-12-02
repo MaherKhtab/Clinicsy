@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "title": "Clinicsy: Praxis-Websites und Online-Terminbuchung",
+    "description": "Eine Praxis-Website auf Arabisch, Deutsch und Englisch, Online-Terminbuchung rund um die Uhr und die Kalender aller Ärzte an einem Ort. 14 Tage kostenlos."
+  },
+  "nav": {
+    "home": "Clinicsy Startseite",
+    "label": "Hauptmenü",
+    "features": "Funktionen",
+    "specialties": "Fachrichtungen",
+    "pricing": "Preise",
+    "signIn": "Anmelden",
+    "create": "Website erstellen",
+    "dashboard": "Zum Dashboard",
+    "menu": "Menü öffnen",
+    "close": "Menü schließen",
+    "skip": "Zum Inhalt springen"
+  },
+  "hero": {
+    "title": "Website und Online-Terminbuchung für Ihre Praxis",
+    "lead": "Clinicsy baut Ihrer Praxis eine Website auf Arabisch, Deutsch und Englisch, nimmt Termine Tag und Nacht entgegen und hält die Kalender aller Ärzte in Ordnung.",
+    "fact": "14 Tage kostenlos im Professional-Tarif. Keine Zahlungskarte nötig.",
+    "start": "Kostenlos testen",
+    "demo": "Live-Demo ansehen"
+  },
+  "sample": {
+    "clinic": "Zahnarztpraxis am Lindenplatz",
+    "doctor": "Dr. Sara Haddad",
+    "doctor2": "Dr. Jonas Weber",
+    "service": "Kontrolle und Reinigung",
+    "minutes": "{n} Min.",
+    "today": "Heute",
+    "tomorrow": "Morgen",
+    "book": "10:30 buchen",
+    "patients": [
+      "Lina K.",
+      "Omar S.",
+      "Julia M.",
+      "Ahmad R."
+    ],
+    "services": [
+      "Kontrolle",
+      "Reinigung",
+      "Füllung",
+      "Beratung"
+    ]
+  },
+  "preview": {
+    "title": "Clinicsy von innen",
+    "lead": "Wechseln Sie zwischen dem Dashboard Ihres Teams und der Website, über die Ihre Patienten buchen. Wählen Sie einen Termin, um seinen Status zu ändern.",
+    "tabs": "Produktansichten",
+    "dashboard": "Dashboard",
+    "site": "Praxis-Website",
+    "menu": [
+      "Heute",
+      "Termine",
+      "Patienten",
+      "Ärzte",
+      "Website"
+    ],
+    "today": "Termine heute",
+    "week": "Diese Woche",
+    "free": "Freie Zeiten heute",
+    "time": "Zeit",
+    "patient": "Patient",
+    "service": "Leistung",
+    "doctor": "Arzt",
+    "status": "Status",
+    "confirmed": "Bestätigt",
+    "pending": "Offen",
+    "completed": "Erledigt",
+    "confirm": "Bestätigen",
+    "complete": "Als erledigt markieren",
+    "details": "Termindetails",
+    "siteHero": "Gesunde Zähne für die ganze Familie",
+    "siteSub": "Kontrollen, Reinigungen und Behandlungen in der Innenstadt.",
+    "siteBook": "Termin buchen",
+    "siteServices": "Unsere Leistungen",
+    "siteHours": "Öffnungszeiten",
+    "siteHoursText": "Mo–Fr 08:00–18:00",
+    "siteNav": [
+      "Über uns",
+      "Leistungen",
+      "Team",
+      "Kontakt"
+    ]
+  },
+  "features": {
+    "title": "Was Clinicsy für Ihre Praxis übernimmt",
+    "items": {
+      "website": {
+        "name": "Praxis-Website",
+        "text": "Vorlage wählen, Leistungen und Ärzte eintragen und in drei Sprachen veröffentlichen."
+      },
+      "booking": {
+        "name": "Online-Terminbuchung",
+        "text": "Patienten wählen Leistung, Arzt und freie Zeit. Ein Termin kann nie doppelt gebucht werden."
+      },
+      "doctors": {
+        "name": "Ärzte und Team",
+        "text": "Jeder Arzt hat eigene Zeiten, Leistungen und einen eigenen Kalender. Der Empfang sieht alle."
+      },
+      "reminders": {
+        "name": "Erinnerungen",
+        "text": "Patienten erhalten Bestätigung und Erinnerung per E-Mail, mit Link zum Absagen oder Verschieben."
+      },
+      "stats": {
+        "name": "Statistiken",
+        "text": "Buchungen pro Tag, die kommende Woche und der Status jedes Besuchs auf einen Blick."
+      }
+    },
+    "art": {
+      "taken": "Belegt",
+      "cancel": "Absagen",
+      "move": "Verschieben",
+      "reminder": "Erinnerung: morgen um",
+      "week": [
+        "Mo",
+        "Di",
+        "Mi",
+        "Do",
+        "Fr",
+        "Sa"
+      ]
+    }
+  },
+  "how": {
+    "title": "So funktioniert es",
+    "steps": {
+      "signup": {
+        "name": "Konto erstellen",
+        "text": "Mit Ihrer E-Mail-Adresse registrieren und bestätigen. Ihre 14-tägige Testphase beginnt sofort."
+      },
+      "setup": {
+        "name": "Praxis einrichten",
+        "text": "Fünf kurze Schritte: Praxisname, erster Standort, erste Leistung, erster Arzt und eine Website-Vorlage."
+      },
+      "site": {
+        "name": "Website anpassen",
+        "text": "Texte bearbeiten, Farben wählen und Bereiche ein- oder ausblenden. Live geht nichts vor dem Veröffentlichen."
+      },
+      "publish": {
+        "name": "Veröffentlichen",
+        "text": "Ihre Seite ist unter your-clinic.clinicsy.com erreichbar, und Patienten können sofort buchen."
+      }
+    },
+    "art": {
+      "email": "E-Mail",
+      "password": "Passwort",
+      "create": "Konto erstellen",
+      "checklist": [
+        "Praxis",
+        "Erster Standort",
+        "Erste Leistung",
+        "Erster Arzt",
+        "Website-Vorlage"
+      ],
+      "colour": "Farbe",
+      "sections": [
+        "Startbereich",
+        "Leistungen",
+        "Team",
+        "Öffnungszeiten"
+      ],
+      "draft": "Entwurf",
+      "live": "Live",
+      "publish": "Veröffentlichen"
+    }
+  },
+  "specialties": {
+    "title": "Für Praxen, die mit Terminen arbeiten",
+    "lead": "Drei Fachrichtungen haben eine fertige Website-Vorlage. Jede andere Praxis startet mit einer der drei und passt sie an.",
+    "ready": "Fertige Vorlage",
+    "items": {
+      "dental": {
+        "name": "Zahnarztpraxen",
+        "text": "Halbjährliche Kontrollen, Reinigungen und längere Behandlungen in einem Kalender."
+      },
+      "derma": {
+        "name": "Dermatologie",
+        "text": "Kurze Beratungen und Kontrolltermine, online statt am Telefon gebucht."
+      },
+      "eye": {
+        "name": "Augenarztpraxen",
+        "text": "Sehtests und Kontrollen, jeder Arzt mit eigenen Zeiten."
+      },
+      "physio": {
+        "name": "Physiotherapie",
+        "text": "Regelmäßige Sitzungen beim selben Therapeuten, Woche für Woche."
+      },
+      "kids": {
+        "name": "Kinderheilkunde",
+        "text": "Eltern buchen Vorsorge und Impfungen online, zu jeder Tageszeit."
+      },
+      "general": {
+        "name": "Allgemeinmedizin",
+        "text": "Online-Termine und Buchungen am Empfang im selben Kalender."
+      }
+    }
+  },
+  "templates": {
+    "title": "Wählen Sie Ihr Website-Design",
+    "lead": "Jede Vorlage hat eigene Farben, Schrift und Bereiche. Sie können später im Dashboard zu einer anderen wechseln.",
+    "choose": "Website-Vorlagen",
+    "demo": "Live-Demo öffnen"
+  },
+  "pricing": {
+    "title": "Tarife vergleichen",
+    "lead": "Monatspreise in Euro. Jeder Tarif enthält Online-Terminbuchung, die Praxis-Website und E-Mail-Erinnerungen.",
+    "perMonth": "pro Monat",
+    "trial": "Ihre Testphase läuft in diesem Tarif",
+    "feature": "Enthalten",
+    "choose": "{plan} wählen",
+    "upTo": "bis zu {n}",
+    "unlimited": "Unbegrenzt",
+    "yes": "Enthalten",
+    "no": "Nicht enthalten",
+    "empty": "Die Preise sind gerade nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "rows": {
+      "branches": "Standorte",
+      "doctors": "Ärzte",
+      "staff": "Team-Konten",
+      "website_locales": "Website-Sprachen",
+      "custom_domain": "Eigene Domain",
+      "email_reminders": "E-Mail-Erinnerungen"
+    },
+    "plans": {
+      "starter": "Starter",
+      "professional": "Professional",
+      "multi_location": "Multi-location"
+    },
+    "details": "Tarifdetails ansehen"
+  },
+  "security": {
+    "title": "So schützen wir die Daten Ihrer Patienten",
+    "lead": "Das sind die Maßnahmen, die heute in Clinicsy eingebaut sind, so beschrieben, wie sie arbeiten.",
+    "items": {
+      "tenant": {
+        "name": "Jede Praxis getrennt",
+        "text": "Die Datenbank selbst prüft, dass eine Praxis nur ihre eigenen Daten lesen und ändern kann."
+      },
+      "mfa": {
+        "name": "Anmeldung in zwei Schritten",
+        "text": "Mitarbeitende können ihr Konto mit einem Code aus einer Authenticator-App schützen."
+      },
+      "passwords": {
+        "name": "Keine lesbaren Passwörter",
+        "text": "Passwörter werden nur als scrypt-Hash gespeichert, fehlgeschlagene Anmeldungen sind begrenzt."
+      },
+      "links": {
+        "name": "Private Patientenlinks",
+        "text": "Der Link in der Buchungs-E-Mail öffnet nur diesen Termin und funktioniert nach einer Absage nicht mehr."
+      },
+      "roles": {
+        "name": "Zugriff nach Rolle",
+        "text": "Ärzte sehen ihren eigenen Kalender. Empfang und Leitung erhalten nur die Rechte, die Sie vergeben."
+      },
+      "logs": {
+        "name": "Protokoll der Änderungen",
+        "text": "Wichtige Aktionen werden protokolliert, und Protokolle enthalten nie Passwörter oder Zugangstokens."
+      }
+    }
+  },
+  "faq": {
+    "title": "Häufige Fragen",
+    "items": {
+      "plan": {
+        "q": "Wie funktioniert das Abonnement?",
+        "a": "Sie starten mit 14 kostenlosen Tagen im Professional-Tarif. Danach wählen Sie einen Tarif und zahlen monatlich per Karte über Stripe."
+      },
+      "domain": {
+        "q": "Kann ich meine eigene Domain nutzen?",
+        "a": "Jede Praxis erhält eine Adresse wie your-clinic.clinicsy.com. In den Tarifen Professional und Multi-location verbinden Sie Ihre eigene Domain, sobald sie bestätigt ist."
+      },
+      "data": {
+        "q": "Kann ich meine Daten übertragen?",
+        "a": "Die Daten jedes Patienten können Sie jederzeit exportieren. Ein Import aus einem anderen System ist noch nicht eingebaut, daher tragen Sie Ärzte und Leistungen bei der Einrichtung ein."
+      },
+      "cancel": {
+        "q": "Wie kündige ich?",
+        "a": "Jederzeit über die Abrechnungsseite in Ihrem Dashboard. Sie öffnet Ihr Stripe-Kundenportal, in dem das Abonnement beendet wird."
+      }
+    }
+  },
+  "close": {
+    "title": "Richten Sie Ihre Praxis heute ein",
+    "text": "Konto erstellen, die fünf Einrichtungsschritte durchgehen und die Buchungsseite mit Ihren Patienten teilen.",
+    "start": "Kostenlos testen",
+    "signIn": "Anmelden",
+    "dashboard": "Zum Dashboard"
+  },
+  "footer": {
+    "about": "Praxis-Websites, Online-Terminbuchung und Terminplanung.",
+    "product": "Produkt",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "cookies": "Cookie-Richtlinie",
+    "follow": "Folgen Sie uns",
+    "language": "Sprache",
+    "rights": "© {year} Clinicsy. Alle Rechte vorbehalten.",
+    "faq": "Häufige Fragen",
+    "partners": "Partnerprogramm",
+    "testimonials": "Was Praxen sagen",
+    "company": "Unternehmen",
+    "contact": "Kontakt",
+    "solutions": "Lösungen nach Rolle",
+    "about_us": "Über uns",
+    "services": "Leistungen",
+    "support": "Support",
+    "resources": "Ressourcen",
+    "blog": "Blog"
+  }
+}

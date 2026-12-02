@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "title": "Rechtliches | Clinicsy",
+    "description": "Impressum, Datenschutzerklärung und Nutzungsbedingungen von Clinicsy."
+  },
+  "title": "Rechtliches",
+  "lead": "Wer Clinicsy betreibt, wie wir mit Ihren Daten und den Daten Ihrer Patienten umgehen und zu welchen Bedingungen Sie die Plattform nutzen.",
+  "updated": "Stand: {date}",
+  "toc": "Auf dieser Seite",
+  "missing": "Wird vor dem Start ergänzt",
+  "cookies": "Cookie-Richtlinie",
+  "imprint": {
+    "title": "Impressum",
+    "lead": "Der Anbieter dieser Website und der Plattform Clinicsy.",
+    "fields": {
+      "name": "Anbieter",
+      "address": "Anschrift",
+      "representative": "Vertreten durch",
+      "email": "E-Mail",
+      "register": "Handelsregister",
+      "vatId": "USt-IdNr.",
+      "content": "Verantwortlich für den Inhalt"
+    }
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "lead": "Was Clinicsy speichert, warum, wer es erhält und wie lange, so beschrieben, wie die Plattform heute arbeitet.",
+    "blocks": [
+      {
+        "h": "Wer verantwortlich ist",
+        "p": [
+          "Der im Impressum genannte Anbieter ist verantwortlich für die Daten auf dieser Website und in den Praxiskonten: Inhaber und die Teammitglieder, die sie einladen.",
+          "Bei Patientendaten ist es anders. Jede Praxis entscheidet, welche Patienten sie erfasst und wozu, daher ist die Praxis für diese Daten verantwortlich. Clinicsy verarbeitet sie im Auftrag der Praxis und nur nach ihren Weisungen. Patienten wenden sich zuerst an ihre Praxis."
+        ]
+      },
+      {
+        "h": "Was wir speichern",
+        "p": [
+          "Kontodaten: Name, E-Mail-Adresse und ein scrypt-Hash Ihres Passworts, nie das Passwort selbst. Wenn Sie die Anmeldung in zwei Schritten einschalten, auch deren Schlüssel.",
+          "Praxisdaten: Name, Standorte, Leistungen, Ärzte, Öffnungszeiten, Website-Texte und Ihr Abonnement.",
+          "Patientendaten, eingetragen von der Praxis oder von Patienten bei der Buchung: Name, Kontaktdaten, Geburtsdatum, bevorzugte Sprache, Einwilligungen, Termine und eine Verwaltungsnotiz mit bis zu 500 Zeichen. Clinicsy hat keine Felder für Diagnosen, Rezepte oder Krankenakten.",
+          "Partner-Bewerbungen: Name, Firma, E-Mail-Adresse, Website und Nachricht aus dem Formular des Partnerprogramms. Sie werden nur genutzt, um die Bewerbung zu beantworten.",
+          "Kontaktanfragen: Name, E-Mail-Adresse, Praxisname und Nachricht aus dem Kontakt-, Support-, Integrations- oder Einrichtungsformular, dazu das genannte System bei einer Integrationsanfrage sowie Teamgröße und bevorzugte Tageszeit bei einem Einrichtungsgespräch. Sie werden nur genutzt, um Ihnen zu antworten.",
+          "Blog-Newsletter: Ihre E-Mail-Adresse, Sprache, Zeitpunkt der Einwilligung und der Bestätigung. Aufgenommen werden Sie erst nach dem Klick auf den Link in der Bestätigungs-E-Mail; beim Abmelden wird die Adresse sofort gelöscht.",
+          "Technische Daten: der User-Agent des Browsers für jede Anmeldesitzung. Anmeldeversuche werden unter einem gehashten Schlüssel gezählt, IP-Adressen und E-Mail-Adressen werden also nicht lesbar gespeichert."
+        ]
+      },
+      {
+        "h": "Wozu und auf welcher Rechtsgrundlage",
+        "p": [
+          "Um den Dienst zu erbringen, für den Sie sich registriert haben (Art. 6 Abs. 1 lit. b DSGVO).",
+          "Um die Plattform und Ihr Konto zu schützen, etwa durch begrenzte Anmeldeversuche und ein Protokoll wichtiger Änderungen (Art. 6 Abs. 1 lit. f DSGVO).",
+          "Um gesetzliche Pflichten zu erfüllen, etwa die Aufbewahrung von Rechnungen (Art. 6 Abs. 1 lit. c DSGVO).",
+          "Um den Blog-Newsletter zu versenden, nur mit Ihrer Einwilligung, die Sie jederzeit durch Abmelden widerrufen können (Art. 6 Abs. 1 lit. a DSGVO).",
+          "Patienten bestätigen die Datenschutzhinweise der Praxis, bevor eine Buchung angenommen wird."
+        ]
+      },
+      {
+        "h": "Wer Daten erhält",
+        "p": [
+          "Stripe wickelt die Zahlungen für Abonnements ab. Clinicsy sieht und speichert keine Kartennummern.",
+          "Buchungsbestätigungen, Erinnerungen und Anmeldelinks werden über einen E-Mail-Dienstleister versendet.",
+          "Die Plattform läuft auf Servern eines Hosting-Anbieters.",
+          "Wir verkaufen keine Daten, und diese Website nutzt keine Werbe- oder Analyse-Tracker."
+        ]
+      },
+      {
+        "h": "Wie lange wir Daten speichern",
+        "p": [
+          "Konto- und Praxisdaten bleiben gespeichert, solange das Konto besteht. Patientendaten bleiben gespeichert, bis die Praxis sie löscht; das Löschen eines Patienten anonymisiert den Eintrag dauerhaft.",
+          "Manche Daten laufen ab oder werden automatisch entfernt:"
+        ]
+      },
+      {
+        "h": "Ihre Rechte",
+        "p": [
+          "Sie können Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und eine Kopie in einem übertragbaren Format verlangen und der Verarbeitung widersprechen (Art. 15–21 DSGVO). Schreiben Sie an die E-Mail-Adresse im Impressum.",
+          "Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren."
+        ]
+      },
+      {
+        "h": "Cookies",
+        "p": [
+          "Diese Website setzt nur Cookies, die sie zum Funktionieren braucht: Ihre Anmeldesitzung und Ihre Sprachwahl. Die Cookie-Richtlinie führt jedes einzeln auf."
+        ]
+      }
+    ],
+    "providers": {
+      "hosting": "Hosting-Anbieter",
+      "email": "E-Mail-Dienstleister"
+    },
+    "retention": {
+      "sessions": "Anmeldesitzungen enden nach",
+      "tokens": "Benutzte oder abgelaufene E-Mail-Links werden gelöscht nach",
+      "links": "Abgelaufene Terminlinks werden gelöscht nach",
+      "invites": "Abgeschlossene Team-Einladungen werden gelöscht nach",
+      "jobs": "Versendete E-Mails und ihr Zustellprotokoll werden gelöscht nach",
+      "webhooks": "Verarbeitete Zahlungsereignisse werden gelöscht nach",
+      "partners": "Abgelehnte Partner-Bewerbungen werden gelöscht nach",
+      "contact": "Beantwortete oder geschlossene Kontaktanfragen werden gelöscht nach",
+      "days": "{n, plural, one {# Tag} other {# Tagen}}",
+      "newsletter": "Nicht bestätigte Newsletter-Anmeldungen werden gelöscht nach"
+    }
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "lead": "Die Regeln für Praxen, die Clinicsy nutzen.",
+    "blocks": [
+      {
+        "h": "Für wen diese Bedingungen gelten",
+        "p": [
+          "Diese Bedingungen gelten, wenn eine Klinik oder Arztpraxis Clinicsy nutzt. Clinicsy richtet sich an Unternehmen, nicht an Verbraucher."
+        ]
+      },
+      {
+        "h": "Ihr Konto",
+        "p": [
+          "Sie registrieren sich mit einer E-Mail-Adresse und bestätigen sie. Bis dahin können Sie Ihre Praxis einrichten, aber Website veröffentlichen, Team einladen, Domain verbinden und einen bezahlten Tarif wählen bleiben gesperrt.",
+          "Halten Sie Ihr Passwort geheim. Sie sind verantwortlich für alles, was in Ihrem Konto und in den Konten geschieht, die Sie in Ihre Praxis einladen."
+        ]
+      },
+      {
+        "h": "Kostenlose Testphase",
+        "p": [
+          "Jede neue Praxis erhält {trialDays} Tage im Professional-Tarif kostenlos. Eine Zahlungskarte ist nicht nötig. Um Clinicsy danach weiter zu nutzen, wählen Sie einen bezahlten Tarif."
+        ]
+      },
+      {
+        "h": "Tarife und Zahlung",
+        "p": [
+          "Es gelten die Preise und Tarifgrenzen, die beim Abschluss auf der Preisseite stehen. Abonnements werden monatlich per Karte über Stripe bezahlt.",
+          "Schlägt eine Zahlung fehl, wird das Abonnement als überfällig markiert, während Stripe es erneut versucht."
+        ]
+      },
+      {
+        "h": "Kündigung",
+        "p": [
+          "Kündigen Sie jederzeit über die Abrechnungsseite in Ihrem Dashboard, die Ihr Stripe-Kundenportal öffnet. Das Abonnement endet mit Ablauf des bezahlten Zeitraums."
+        ]
+      },
+      {
+        "h": "Ihre Inhalte und Ihre Patienten",
+        "p": [
+          "Sie sind verantwortlich für die Texte, Bilder und Leistungen auf der Website Ihrer Praxis und dafür, dass Sie die Daten Ihrer Patienten rechtmäßig erfassen.",
+          "Die Website Ihrer Praxis braucht ein eigenes Impressum und eigene Datenschutzhinweise für Ihre Patienten.",
+          "Die Daten jedes Patienten können Sie jederzeit im Dashboard exportieren."
+        ]
+      },
+      {
+        "h": "Verfügbarkeit und Änderungen",
+        "p": [
+          "Wir arbeiten daran, dass Clinicsy erreichbar ist, können aber keine unterbrechungsfreie Verfügbarkeit zusagen. Funktionen können wir mit der Zeit verbessern oder ändern."
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "sub": "Praxis suchen, Status prüfen oder die Akte zur Verwaltung öffnen.",
+  "create": "Praxis anlegen",
+  "noCreate": "Ihnen fehlt die Berechtigung, eine Praxis anzulegen.",
+  "search": { "label": "Nach Name, E-Mail oder ID suchen", "clear": "Suche leeren", "submit": "Anwenden" },
+  "filters": { "label": "Praxisfilter", "account": "Kontostatus", "subscription": "Abo", "plan": "Tarif", "from": "Registriert ab", "to": "Bis", "pick": "Datum wählen", "sort": "Sortierung", "any": "Alle", "reset": "Filter löschen", "found": "Ergebnisse: {v}" },
+  "sort": { "created": "Neueste", "name": "Name", "activity": "Letzte Aktivität" },
+  "columns": { "clinic": "Praxis und ID", "contact": "Fachgebiet und E-Mail", "subscription": "Abo und Tarif", "site": "Website", "account": "Konto", "created": "Angelegt", "activity": "Letzte Aktivität", "actions": "Aktionen" },
+  "row": { "menu": "Aktionen für {name}", "open": "Akte öffnen", "billing": "Abo prüfen", "state": "Kontostatus verwalten" },
+  "empty": { "none": "Noch keine Praxen. Legen Sie die erste an oder warten Sie auf eine Registrierung.", "filtered": "Keine Praxis passt zu Suche und Filtern. Lockern oder löschen Sie einen davon." },
+  "pages": { "label": "Praxisseiten", "prev": "Zurück", "next": "Weiter", "at": "Seite {page} von {pages}" },
+  "account": { "active": "Aktiv", "suspended": "Gesperrt", "closed": "Geschlossen", "deleted": "Daten gelöscht" },
+  "site": { "draft": "Entwurf", "published": "Online" },
+  "specialty": { "dental": "Zahnmedizin", "dermatology": "Dermatologie", "ophthalmology": "Augenheilkunde", "orthopedics": "Orthopädie", "gynecology": "Gynäkologie", "pediatrics": "Kinderheilkunde", "ent": "HNO", "physio": "Physiotherapie", "general": "Allgemeinmedizin" },
+  "locale": { "ar": "Arabisch", "en": "Englisch", "de": "Deutsch" },
+  "interval": { "month": "pro Monat", "year": "pro Jahr" },
+  "new": {
+    "title": "Praxis anlegen", "sub": "Die Praxis beginnt in der Testphase mit einem Website-Entwurf. Das Anlegen wird im Protokoll festgehalten.",
+    "name": "Name der Praxis", "city": "Ort", "email": "Verwaltungs-E-Mail", "emailHint": "Für die Praxisverwaltung, nicht für Patienten.", "specialty": "Fachgebiet", "planId": "Tarif", "localeLabel": "Sprache der Praxis",
+    "choose": "Auswählen", "submit": "Praxis anlegen", "pending": "Praxis wird angelegt", "cancel": "Zurück zu den Praxen", "created": "Praxis angelegt. Es wurde keine Einladung versendet, da der Versand noch nicht angebunden ist."
+  },
+  "errors": {
+    "name": "Geben Sie einen Namen mit 2 bis 80 Zeichen ein.", "city": "Geben Sie den Ort ein.", "email": "Geben Sie eine gültige E-Mail ein, z. B. name@praxis.de.", "emailTaken": "Diese E-Mail gehört bereits zu einer anderen Praxis.",
+    "specialty": "Wählen Sie ein Fachgebiet.", "plan": "Wählen Sie einen verfügbaren Tarif.", "locale": "Wählen Sie die Sprache der Praxis.", "reason": "Geben Sie einen Grund mit 10 bis 500 Zeichen ein.", "confirm": "Die ID stimmt nicht überein. Geben Sie sie wie angezeigt ein.", "summary": "Prüfen Sie die markierten Felder."
+  },
+  "detail": {
+    "crumbs": "Brotkrümelnavigation", "tabs": "Bereiche der Praxisakte", "accountNow": "Konto", "subscriptionNow": "Abo", "siteNow": "Website", "none": "Nicht angegeben",
+    "privacy": "Dies ist eine Verwaltungsakte. Sie zeigt keine Patienten, Termine oder medizinischen Angaben."
+  },
+  "tab": { "overview": "Übersicht", "data": "Praxisdaten", "users": "Benutzer und Rollen", "billing": "Abo und Rechnungen", "site": "Website und Domain", "usage": "Speicher und Ressourcen", "log": "Protokoll", "support": "Supportanfragen", "state": "Sperren oder schließen" },
+  "overview": { "attention": "Handlungsbedarf", "calm": "In dieser Praxis besteht kein Handlungsbedarf.", "lateInvoices": "Offene Rechnungen: {v}", "openTickets": "Offene Supportanfragen: {v}", "domainFailed": "Domain-Verbindung fehlgeschlagen", "domainPending": "Domain-Verbindung nicht abgeschlossen", "storageHigh": "Speicher zu {v} % belegt", "suspended": "Konto ist gesperrt", "facts": "Zusammenfassung", "recent": "Letzte Ereignisse" },
+  "data": { "name": "Name", "code": "Interne ID", "specialty": "Fachgebiet", "email": "Verwaltungs-E-Mail", "city": "Ort", "language": "Sprache", "timeZone": "Zeitzone", "created": "Angelegt", "activity": "Letzte Aktivität" },
+  "users": { "name": "Benutzer", "role": "Rolle", "status": "Status", "seen": "Letzte Anmeldung", "never": "Keine Anmeldung erfasst", "active": "Aktiv", "disabled": "Deaktiviert", "empty": "Diese Praxis hat noch keine Benutzer.", "owner": "Praxisinhaber", "admin": "Administrator", "doctor": "Arzt", "receptionist": "Empfang" },
+  "billing": { "subscription": "Abo", "plan": "Tarif", "price": "Preis", "since": "Erste Zahlung", "ended": "Beendet am", "notPaid": "Noch nicht bezahlt", "due": "Offene Rechnungen", "noDue": "Keine Rechnung erfordert Bearbeitung.", "paid": "Abgeschlossene Zahlungen", "noPaid": "Noch keine abgeschlossenen Zahlungen.", "more": "Die letzten {shown} von {total}.", "number": "Nummer", "date": "Datum", "amount": "Betrag", "noSub": "Diese Praxis hat kein Abo." },
+  "site_tab": { "status": "Website-Status", "domain": "Domain", "noDomain": "Keine eigene Domain verbunden.", "notInPlan": "Der Tarif dieser Praxis enthält keine eigene Domain.", "verified": "Verbunden", "pending": "Prüfung ausstehend", "failed": "Verbindung fehlgeschlagen", "failedHint": "Die Praxis muss ihre DNS-Einstellungen beim Anbieter prüfen und erneut bestätigen.", "pendingHint": "Die DNS-Einträge sind noch nicht bestätigt." },
+  "usage": { "storage": "Speicher", "doctors": "Ärzte", "branches": "Standorte", "of": "{used} von {limit}", "left": "Frei: {v}", "full": "Das Limit des Tarifs ist erreicht.", "assumed": "Das Speicherlimit ist ein Beispielwert. Die Limits für Ärzte und Standorte stammen aus den Tarifen des Projekts." },
+  "log": { "create": "Praxis manuell angelegt", "suspend": "Konto gesperrt", "reactivate": "Konto reaktiviert", "cancel_subscription": "Abo gekündigt", "close": "Konto geschlossen", "delete_data": "Praxisdaten gelöscht", "signup": "Praxis hat sich registriert", "publish": "Praxis hat die Website veröffentlicht", "renewal": "Abo verlängert", "cancel": "Abo beendet", "by": "Durch {actor}", "reason": "Grund: {reason}", "empty": "Noch keine Ereignisse erfasst." },
+  "support": { "urgent": "Dringend", "low": "Niedrige Priorität", "solved": "Gelöst", "high": "Hohe Priorität", "normal": "Normale Priorität", "open": "Offen", "waiting": "Wartet auf Praxis", "since": "Eröffnet am {at}", "empty": "Diese Praxis hat keine offenen Supportanfragen." },
+  "state": {
+    "now": "Aktueller Status: {v}", "note": "Jede Aktion erfordert Berechtigung, Grund und Bestätigung und wird protokolliert.",
+    "reasonLabel": "Grund", "reasonHint": "Erscheint im Protokoll. Keine Patientendaten eingeben.", "confirmLabel": "Zur Bestätigung die ID {code} eingeben", "back": "Abbrechen", "pending": "Wird ausgeführt", "done": "Erledigt: {v}",
+    "suspend": { "title": "Konto sperren", "body": "Benutzer der Praxis können sich bis zur Reaktivierung nicht anmelden. Abo und Daten bleiben unverändert.", "button": "Konto sperren" },
+    "reactivate": { "title": "Konto reaktivieren", "body": "Benutzer der Praxis können sich wieder anmelden.", "button": "Konto reaktivieren" },
+    "cancel_subscription": { "title": "Abo kündigen", "body": "Beendet das Abo sofort und stoppt die Verlängerung. Es wird nichts automatisch erstattet.", "button": "Abo kündigen" },
+    "close": { "title": "Konto schließen", "body": "Beendet das Konto dauerhaft und nimmt die Website offline. Daten bleiben bis zur Löschung erhalten.", "button": "Konto schließen" },
+    "delete_data": { "title": "Praxisdaten löschen", "body": "Löscht Name, E-Mail, Benutzer, Domain und Supportanfragen. Dies ist endgültig. Rechnungen und Protokoll bleiben.", "button": "Daten löschen" },
+    "block": { "permission": "Ihnen fehlt die Berechtigung für diese Aktion.", "notFound": "Die Praxis existiert nicht.", "already": "Diese Aktion wurde bereits ausgeführt.", "notSuspended": "Das Konto ist bereits aktiv.", "cancelFirst": "Kündigen Sie zuerst das Abo.", "closeFirst": "Schließen Sie zuerst das Konto.", "accountClosed": "Das Konto ist geschlossen." }
+  },
+  "missing": { "title": "Keine Praxis mit dieser ID", "body": "Der Link ist möglicherweise veraltet. Suchen Sie die Praxis in der Liste." },
+  "error": { "title": "Die Praxen konnten nicht geladen werden", "body": "Die Datenquelle hat nicht geantwortet. Versuchen Sie es erneut und prüfen Sie andernfalls den Serverstatus.", "retry": "Erneut versuchen" }
+}

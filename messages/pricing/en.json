@@ -1,0 +1,26 @@
+{
+  "meta": { "title": "Plans and prices | Clinicsy", "description": "Clinicsy plans for clinics: prices per month, limits for locations, doctors and team, and what every plan includes. {trialDays} days free." },
+  "title": "Plans and prices",
+  "lead": "Monthly prices in euros, paid by card through Stripe. Cancel at any time from your dashboard.",
+  "trial": "Every new clinic starts with {trialDays} days of Professional for free, without a payment card. You choose your plan from the dashboard when you're ready, so every button below starts the same free trial.",
+  "fit": {
+    "starter": "For one practice with a small team",
+    "professional": "For a growing practice with its own domain",
+    "multi_location": "For clinics with several locations"
+  },
+  "every": {
+    "title": "Included in every plan",
+    "items": {
+      "site": { "name": "Clinic website", "text": "Templates, your texts and colours, published at your-clinic.clinicsy.com." },
+      "booking": { "name": "Online booking", "text": "Patients choose service, doctor and time. A slot can't be booked twice." },
+      "emails": { "name": "Confirmations and reminders", "text": "By email, with a private link to cancel or move the appointment." },
+      "calendar": { "name": "One calendar for all bookings", "text": "Online, phone and front-desk bookings in the same calendar." },
+      "roles": { "name": "Roles and access", "text": "Owner, admin, reception and doctor, plus your own roles." },
+      "security": { "name": "Two-step sign-in", "text": "With a code from an authenticator app, for every team member." },
+      "export": { "name": "Patient data export", "text": "Export or anonymise a patient's data at any time." },
+      "languages": { "name": "Three languages", "text": "Dashboard in Arabic, German and English." }
+    }
+  },
+  "faq": { "title": "Questions about billing", "all": "All questions" },
+  "close": { "title": "Start with the free trial", "text": "Set up your clinic first, then choose the plan that fits." }
+}

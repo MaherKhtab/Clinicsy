@@ -1,0 +1,109 @@
+/*
+ * Clinicsy Care: the theme of the new UI (/owner and /workspace).
+ * Imported by src/app/globals.css so Tailwind generates its utilities (bg-paper, text-ink, ...).
+ * Everything that changes the page itself is scoped to :root:has(.care), i.e. only while a page wrapped
+ * in <CareRoot> is shown, so the backend pages (/app, /admin, /site, ...) keep their own look.
+ */
+@import "../features/clinic-app/clinic-app.css";
+
+/* Colour tokens: unique names, harmless on other pages. light-dark() follows the color-scheme set below. */
+:root {
+  --ink: light-dark(#1D3557, #F1FAEE);
+  --muted: light-dark(#42607A, #A8DADC);
+  --primary: light-dark(#0077B6, #90E0EF);
+  --on-primary: light-dark(#FFFFFF, #0E1C2F);
+  --sky: light-dark(#CAF0F8, #1F4568);
+  --line: light-dark(#A8DADC, #355A7C);
+  --field: light-dark(#457B9D, #7FA9C4);
+  --ground: light-dark(#F4FBF9, #0E1C2F);
+  --paper: light-dark(#FFFFFF, #16294A);
+  --chart: light-dark(#0077B6, #3E97CC);
+  --danger: light-dark(#DC2626, #FFC9C9);
+  --good: light-dark(#CDEDE6, #1B4A45);
+  --good-ink: light-dark(#0F5A38, #B5EBCF);
+  --warn: light-dark(#FDF0D3, #4A3D1C);
+  --warn-ink: light-dark(#1D3557, #FBE3AE);
+  --bad: light-dark(#FDE7E7, #54222B);
+  --bad-ink: light-dark(#A31515, #FFC9C9);
+}
+
+@theme inline {
+  --font-sans: var(--font-app), "Segoe UI", Tahoma, sans-serif;
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-sky: var(--sky);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-ground: var(--ground);
+  --color-paper: var(--paper);
+  --color-chart: var(--chart);
+  --color-danger: var(--danger);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --ease-calm: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Unlayered on purpose: must win over the backend's body utilities (bg-slate-50 text-slate-900). */
+:root:has(.care) { color-scheme: light dark; }
+:root:has(.care)[data-theme="light"] { color-scheme: light; }
+:root:has(.care)[data-theme="dark"] { color-scheme: dark; }
+:root:has(.care) body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); accent-color: var(--primary); caret-color: var(--primary); scrollbar-color: var(--field) transparent; -webkit-font-smoothing: antialiased; }
+:root:has(.care) ::selection { background: var(--sky); color: var(--ink); }
+:root:has(.care) :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+:root:has(.care) select option { background: var(--paper); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.care) *, :root:has(.care) ::before, :root:has(.care) ::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* المصمت = مدفوع ومؤكد. المخطط = لم يُدفع بعد. */
+@utility hatch {
+  background: repeating-linear-gradient(-45deg, var(--chart) 0 2px, transparent 2px 6px);
+  box-shadow: inset 0 0 0 1px var(--chart);
+}
+
+@utility select-arrow {
+  appearance: none;
+  padding-inline-end: 2.25rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-size: .375rem .375rem;
+  background-position: right 1.125rem center, right .75rem center;
+  background-repeat: no-repeat;
+  &:dir(rtl) { background-position: left .75rem center, left 1.125rem center; }
+}
+
+@utility sheet-motion {
+  &[data-state="open"] { animation: sheet-in .2s var(--ease-calm); }
+  &[data-state="closed"] { animation: sheet-out .14s ease-in forwards; }
+}
+@keyframes sheet-in { from { opacity: 0; translate: 0 1rem; } }
+@keyframes sheet-out { to { opacity: 0; translate: 0 1rem; } }
+
+@utility date-native {
+  &:not(:focus)::-webkit-datetime-edit { opacity: 0; }
+  &::-webkit-calendar-picker-indicator { position: absolute; inset-block: 0; right: 0; width: 2.5rem; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+  [dir="rtl"] &::-webkit-calendar-picker-indicator { right: auto; left: 0; }
+}
+
+@utility switch {
+  appearance: none;
+  position: relative;
+  width: 3rem;
+  height: 1.75rem;
+  flex: none;
+  border: 1px solid var(--field);
+  border-radius: 99px;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .18s;
+  &::before { content: ""; position: absolute; inset-block: .1875rem; inset-inline-start: .1875rem; width: 1.25rem; border-radius: 99px; background: var(--field); transition: translate .18s var(--ease-calm), background-color .18s; }
+  &:checked { background: var(--primary); border-color: var(--primary); }
+  &:checked::before { translate: 1.25rem 0; background: var(--on-primary); }
+  &:checked:dir(rtl)::before { translate: -1.25rem 0; }
+  &:disabled { opacity: .5; cursor: not-allowed; }
+}

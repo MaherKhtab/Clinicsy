@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Lösungen für jede Rolle in der Praxis | Clinicsy",
+    "description": "Was Clinicsy für Praxisinhaber, Empfang, Ärzte und Patienten übernimmt."
+  },
+  "title": "Ein System, vier Menschen, die damit arbeiten",
+  "lead": "Der Inhaber leitet die Praxis, der Empfang hält den Tag in Gang, Ärzte behandeln und Patienten buchen. Jeder sieht in Clinicsy nur, was seine Arbeit braucht.",
+  "jump": "Rolle wählen",
+  "roles": {
+    "owner": {
+      "tab": "Inhaber und Leitung",
+      "title": "Für Inhaber: die Praxis eingerichtet und im Griff",
+      "lead": "Sie entscheiden, was die Praxis anbietet, wer darin arbeitet und was Patienten sehen.",
+      "points": [
+        "Standorte, Leistungen, Ärzte und Öffnungszeiten anlegen und jederzeit ändern.",
+        "Texte und Farben der Website bearbeiten und veröffentlichen, wenn sie fertig ist.",
+        "Ihr Team einladen und jeder Person eine Rolle geben oder eigene Rollen anlegen.",
+        "Tarif wählen und Zahlung verwalten; eingeladene Administratoren sehen die Abrechnung nicht."
+      ]
+    },
+    "reception": {
+      "tab": "Empfang",
+      "title": "Für den Empfang: jede Buchung in einem Kalender",
+      "lead": "Online-Buchungen, Anrufe und Laufkundschaft landen am selben Ort, so stimmen die freien Zeiten immer.",
+      "points": [
+        "Den Tag aller Ärzte nebeneinander sehen und Patienten nach Namen finden.",
+        "Telefon- und Empfangsbuchungen eintragen; Clinicsy lehnt eine bereits belegte Zeit ab.",
+        "Termine verschieben oder mit Grund absagen, der Patient erfährt es per E-Mail. Offene Buchungen mit einem Klick bestätigen.",
+        "Hat eine Kollegin denselben Termin gerade geändert, sehen Sie ihre Änderung, statt sie zu überschreiben."
+      ]
+    },
+    "doctor": {
+      "tab": "Ärzte",
+      "title": "Für Ärzte: Ihr eigener Kalender, sonst nichts",
+      "lead": "Ein Arzt sieht nur seine eigenen Termine, mit dem, was er für den Besuch braucht.",
+      "points": [
+        "Den Tag öffnen und sehen, wer kommt, für welche Leistung und wann.",
+        "Einen Besuch danach als erledigt oder als nicht erschienen markieren.",
+        "Die kurze Verwaltungsnotiz lesen, die der Empfang zum Patienten notiert hat.",
+        "Termine anderer Ärzte bleiben verschlossen, auch wenn Ihre Rolle umbenannt wird."
+      ]
+    },
+    "patient": {
+      "tab": "Patienten",
+      "title": "Für Patienten: in einer Minute buchen, jederzeit",
+      "lead": "Ihre Patienten buchen auf Ihrer Website in ihrer Sprache, ohne anzurufen.",
+      "points": [
+        "Leistung, Arzt und freie Zeit wählen, auf Arabisch, Deutsch oder Englisch.",
+        "Sofort eine Bestätigung und {reminderHours} Stunden vor dem Besuch eine Erinnerung erhalten.",
+        "Den Termin über einen privaten Link in der E-Mail absagen oder verschieben.",
+        "Familienmitglieder können mit einer gemeinsamen E-Mail-Adresse buchen."
+      ]
+    }
+  },
+  "mock": {
+    "website": "Website",
+    "draft": "Entwurf",
+    "publish": "Veröffentlichen",
+    "team": "Team",
+    "billing": "Abrechnung",
+    "online": "Online",
+    "phone": "Telefon",
+    "desk": "Empfang",
+    "taken": "Diese Zeit ist bereits belegt",
+    "my": "Meine Termine heute",
+    "done": "Erledigt",
+    "noShow": "Nicht erschienen",
+    "note": "Notiz",
+    "noteText": "Bevorzugt Termine am Vormittag",
+    "mail": "Ihr Termin ist bestätigt",
+    "manage": "Termin verwalten"
+  },
+  "close": {
+    "title": "Erleben Sie es mit Ihrem eigenen Team",
+    "text": "Starten Sie die kostenlose Testphase und laden Sie Empfang und Ärzte ein."
+  }
+}

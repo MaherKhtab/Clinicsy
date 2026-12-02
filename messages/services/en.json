@@ -1,0 +1,141 @@
+{
+  "nav": { "label": "Services", "hub": "Overview", "consultations": "Setup call", "integration": "Integration", "support": "Support" },
+  "hub": {
+    "meta": { "title": "Services | Clinicsy", "description": "Clinicsy's clinic software, a free setup call, integration with the tools you use, and support by email." },
+    "title": "Clinic software, and help getting it running",
+    "lead": "Clinicsy is your clinic's website, booking and calendar. Around it, we help you set it up, connect it to what you already use, and answer your questions along the way.",
+    "start": "Start free trial",
+    "dashboard": "Open dashboard",
+    "call": "Request a setup call",
+    "help": {
+      "title": "Three ways we help",
+      "items": {
+        "consultations": { "name": "Free setup call", "text": "We go through your locations, services, doctors and website with you, so the clinic is ready for its first booking.", "link": "Request a setup call" },
+        "integration": { "name": "Integration", "text": "Use your own domain, put booking on the website you already have, and tell us which system you need connected next.", "link": "See what connects" },
+        "support": { "name": "Support", "text": "Questions about your account, bookings, website or billing, answered by email.", "link": "Get support" }
+      }
+    },
+    "categories": {
+      "title": "What the software covers",
+      "lead": "Six parts that work as one system, so a change in one shows up everywhere.",
+      "items": {
+        "website": { "name": "Clinic website", "text": "Templates for dental, dermatology and eye clinics. Your texts and colours, published when you're ready." },
+        "booking": { "name": "Online booking", "text": "Patients choose a service, a doctor and a free time. The same time can't be booked twice." },
+        "calendar": { "name": "Calendar and reception", "text": "Website, phone and desk bookings in one calendar, with every doctor's day side by side." },
+        "team": { "name": "Team and roles", "text": "Owner, admin, reception and doctor, or roles you define. Each person sees what their work needs." },
+        "emails": { "name": "Emails and reminders", "text": "A confirmation when the patient books and a reminder {reminderHours} hours before the visit." },
+        "address": { "name": "Address and languages", "text": "Your clinic's own address or domain, and a website in Arabic, German and English." }
+      }
+    },
+    "plan": {
+      "title": "Find the plan that fits your clinic",
+      "lead": "Enter the size of your clinic. The answer uses the same limits the product enforces.",
+      "locations": "Locations",
+      "doctors": "Doctors",
+      "staff": "Team accounts",
+      "domain": "Our own domain",
+      "less": "Fewer",
+      "more": "More",
+      "result": "Fits your clinic",
+      "perMonth": "per month",
+      "none": "Your clinic is larger than our biggest plan's limits. Write to us so we can talk about it.",
+      "contact": "Contact us",
+      "compare": "Compare all plans",
+      "empty": "Plans can't be loaded right now. Please try again later."
+    },
+    "highlights": {
+      "title": "See a clinic website made with Clinicsy",
+      "lead": "The demo clinic is a real website from the product: the same pages, services and booking a patient would use.",
+      "open": "Open the demo clinic",
+      "book": "Book",
+      "free": "Free times"
+    }
+  },
+  "consultations": {
+    "meta": { "title": "Free setup call | Clinicsy", "description": "Request a free call with the Clinicsy team to set up your clinic's locations, services, doctors and website." },
+    "title": "A free setup call for your clinic",
+    "lead": "We go through Clinicsy with you and set up your clinic together. It costs nothing and doesn't commit you to a plan.",
+    "how": {
+      "title": "How the setup call works",
+      "steps": {
+        "request": { "name": "You send a request", "text": "Tell us about your clinic and which part of the day suits you." },
+        "time": { "name": "We agree on a time", "text": "We reply by email with a time for the call." },
+        "call": { "name": "We set it up together", "text": "Locations, services and their length, doctors, opening hours and your website template." },
+        "after": { "name": "You carry on", "text": "Your clinic is ready for bookings. You can change everything later yourself." }
+      }
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": {
+        "free": { "q": "Does the setup call cost anything?", "a": "No. It is free and doesn't commit you to a plan." },
+        "account": { "q": "Do I need an account first?", "a": "No, you can ask before you sign up. If you've already started your trial, send the request while signed in, so we know which clinic it's about." },
+        "prepare": { "q": "What should I have ready?", "a": "Your locations, the services you offer and how long each takes, your doctors and your opening hours. That's what the setup asks for." },
+        "not": { "q": "What isn't part of the call?", "a": "Medical records, because Clinicsy doesn't store them, and moving data from another system, because importing isn't built in yet." }
+      }
+    },
+    "request": {
+      "title": "Request a setup call",
+      "covers": "What we go through",
+      "list": ["Locations and opening hours", "Services and how long they take", "Doctors and who does what", "Your website and its languages", "Team accounts and roles"]
+    }
+  },
+  "integration": {
+    "meta": { "title": "Integration | Clinicsy", "description": "What Clinicsy connects with today: payment through Stripe, your own domain, your existing website and patient data export." },
+    "title": "Clinicsy and the tools you already use",
+    "lead": "Today Clinicsy connects with your domain, your existing website and Stripe, and exports patient data as a file. If you need it connected to another system, tell us which one.",
+    "benefits": {
+      "title": "What connecting gives you",
+      "items": {
+        "one": { "name": "Every booking in one calendar", "text": "Bookings from your current website land next to phone and desk bookings, so free times stay right." },
+        "brand": { "name": "Your own address", "text": "Patients see your clinic's domain, not ours." },
+        "data": { "name": "Your data stays movable", "text": "Each patient's data can be downloaded as a file whenever you or the patient need it." },
+        "pay": { "name": "Payment you can manage yourself", "text": "Your subscription runs through Stripe, where you change your card or cancel." }
+      }
+    },
+    "supported": {
+      "title": "What Clinicsy works with today",
+      "items": {
+        "domain": { "name": "Your domain", "kind": "Any domain provider", "text": "Add a TXT record named _clinicsy-verify and a CNAME to your Clinicsy address at your provider, and your website runs on your own domain. Professional and Multi-location plans." },
+        "website": { "name": "Your existing website", "kind": "Any website builder", "text": "Link a button on your current website to your Clinicsy booking page. Bookings go straight into your calendar." },
+        "stripe": { "name": "Stripe", "kind": "Subscription payment", "text": "Your Clinicsy subscription is paid by card through Stripe. Changing your card and cancelling happen in your Stripe customer portal." },
+        "export": { "name": "Patient data export", "kind": "JSON file", "text": "Download everything stored about a patient from their page, for a data request or another system." }
+      },
+      "notYet": "Not built yet",
+      "notYetText": "Calendar sync and importing from another practice system. Tell us what you use, so we know what clinics need.",
+      "bookingUrl": "Your booking page"
+    },
+    "contact": {
+      "title": "Tell us what you'd like connected",
+      "text": "Name the system and what it should do with Clinicsy. We reply by email and tell you honestly whether and when it's possible."
+    }
+  },
+  "support": {
+    "meta": { "title": "Support | Clinicsy", "description": "Help with your Clinicsy account, bookings, website or billing, answered by email." },
+    "title": "Support for clinics using Clinicsy",
+    "lead": "Ask about your account, bookings, website or billing. We answer by email, and every request goes through the same steps.",
+    "features": {
+      "title": "What support covers",
+      "items": {
+        "setup": { "name": "Getting set up", "text": "Locations, services, doctors, opening hours and your website." },
+        "daily": { "name": "Daily work", "text": "Bookings, the calendar, team accounts and roles." },
+        "billing": { "name": "Billing", "text": "Plans, limits, invoices and cancelling." },
+        "privacy": { "name": "Data requests", "text": "Patient exports, deletion and privacy questions." }
+      },
+      "patients": "Are you a patient? Please contact your clinic directly. Clinicsy doesn't manage your appointment."
+    },
+    "faq": { "title": "Questions we're often asked", "all": "See all questions" },
+    "contact": {
+      "title": "Contact support",
+      "text": "Describe what you were doing and what happened. If you're signed in, your message is linked to your account."
+    },
+    "timeline": {
+      "title": "What happens to your request",
+      "steps": {
+        "sent": { "name": "Received", "text": "Your message is saved and shows as new in our inbox." },
+        "answered": { "name": "Answered", "text": "We reply by email to the address you gave." },
+        "closed": { "name": "Closed", "text": "When the question is solved, we close the request." },
+        "deleted": { "name": "Deleted", "text": "{days} days after closing, the message is deleted for good." }
+      }
+    }
+  }
+}

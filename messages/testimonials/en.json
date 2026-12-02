@@ -1,0 +1,24 @@
+{
+  "meta": { "title": "What clinics say | Clinicsy", "description": "Reviews from clinics that use Clinicsy for their website and online booking, published with their permission." },
+  "title": "What clinics say about Clinicsy",
+  "lead": "Reviews from clinics that use Clinicsy every day, in their own words and published with their permission.",
+  "emptyTitle": "The first reviews are on their way",
+  "emptyText": "Clinicsy is new. We publish reviews here only from real clinics that use it, so there are none to show yet. Until then, try it on your own clinic or open the demo clinic's website.",
+  "start": "Start free trial",
+  "demo": "View live demo",
+  "dashboard": "Open your dashboard",
+  "since": "Using Clinicsy since {date}",
+  "rules": {
+    "title": "How we publish reviews",
+    "items": [
+      "Every review comes from a clinic that really uses Clinicsy.",
+      "We publish names, roles and words only with written permission.",
+      "We may shorten a review, but we never reword it.",
+      "Reviews appear in the language they were written in.",
+      "We don't pay for reviews or offer anything in return."
+    ]
+  },
+  "specialties": { "dental": "Dental clinic", "derma": "Dermatology", "eye": "Eye clinic", "physio": "Physiotherapy", "kids": "Paediatrics", "general": "General practice" },
+  "language": { "ar": "Written in Arabic", "de": "Written in German", "en": "Written in English" },
+  "close": { "title": "Set up your own clinic", "text": "{trialDays} days free on the Professional plan, no payment card needed." }
+}

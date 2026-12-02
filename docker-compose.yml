@@ -1,0 +1,78 @@
+# Local stack:  docker compose up -d --build   →  http://localhost:3000  ·  e-mails: http://localhost:8025
+# DB only (for `npm run dev` on the host):  docker compose up -d db
+x-app-env: &app-env
+  NODE_ENV: production
+  # Request traffic uses the RLS-bound login; admin/webhooks/worker use the platform login (P0-1).
+  DATABASE_URL: postgres://clinicsy_tenant_login:${TENANT_DB_PASSWORD:-local-tenant-pw}@db:5432/clinicsy
+  DATABASE_URL_PLATFORM: postgres://clinicsy_platform_login:${PLATFORM_DB_PASSWORD:-local-platform-pw}@db:5432/clinicsy
+  APP_URL: http://localhost:3000
+  ROOT_DOMAIN: localhost
+  SESSION_SECRET: ${SESSION_SECRET:-local-docker-session-secret-change-me-0123456789}
+  CRON_SECRET: ${CRON_SECRET:-local-cron-secret}
+  EMAIL_PROVIDER: smtp
+  SMTP_URL: smtp://mailpit:1025
+  EMAIL_FROM: "Clinicsy <no-reply@clinicsy.local>"
+  PLATFORM_ADMIN_EMAILS: ${PLATFORM_ADMIN_EMAILS:-owner@clinicsy.com}
+  STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+  STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: clinicsy
+      POSTGRES_PASSWORD: clinicsy
+      POSTGRES_DB: clinicsy
+      # Clinicsy requires UTF8 (Arabic/German content); the migrator refuses other encodings.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinicsy"]
+      interval: 5s
+      retries: 10
+
+  # Migrations + login-role passwords + demo data (idempotent), then exits.
+  init:
+    build: { context: ., args: { APP_URL: "http://localhost:3000", ROOT_DOMAIN: localhost } }
+    image: clinicsy:local
+    command: ["npx", "tsx", "--conditions=react-server", "scripts/docker-init.ts"]
+    environment:
+      <<: *app-env
+      MIGRATION_DATABASE_URL: postgres://clinicsy:clinicsy@db:5432/clinicsy
+      TENANT_DB_PASSWORD: ${TENANT_DB_PASSWORD:-local-tenant-pw}
+      PLATFORM_DB_PASSWORD: ${PLATFORM_DB_PASSWORD:-local-platform-pw}
+      SEED_DEMO: ${SEED_DEMO:-1}
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  app:
+    image: clinicsy:local
+    environment: *app-env
+    ports: ["3000:3000"]
+    depends_on:
+      init: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      retries: 12
+    restart: unless-stopped
+
+  worker:
+    image: clinicsy:local
+    command: ["npx", "tsx", "--conditions=react-server", "scripts/worker.ts"]
+    environment: *app-env
+    depends_on:
+      init: { condition: service_completed_successfully }
+      mailpit: { condition: service_started }
+    restart: unless-stopped
+
+  # Catches all outgoing e-mail (verification, booking confirmations): http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.27
+    ports: ["8025:8025"]
+
+volumes:
+  pgdata:

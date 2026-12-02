@@ -1,0 +1,141 @@
+{
+  "nav": { "label": "Leistungen", "hub": "Überblick", "consultations": "Einrichtungsgespräch", "integration": "Integration", "support": "Support" },
+  "hub": {
+    "meta": { "title": "Leistungen | Clinicsy", "description": "Die Praxissoftware von Clinicsy, ein kostenloses Einrichtungsgespräch, Integration mit Ihren Werkzeugen und Support per E-Mail." },
+    "title": "Praxissoftware, und Hilfe beim Start",
+    "lead": "Clinicsy ist Website, Buchung und Kalender Ihrer Praxis. Dazu helfen wir Ihnen beim Einrichten, verbinden es mit dem, was Sie schon nutzen, und beantworten Ihre Fragen unterwegs.",
+    "start": "Kostenlos testen",
+    "dashboard": "Zum Dashboard",
+    "call": "Einrichtungsgespräch anfragen",
+    "help": {
+      "title": "Drei Arten, wie wir helfen",
+      "items": {
+        "consultations": { "name": "Kostenloses Einrichtungsgespräch", "text": "Wir gehen Standorte, Leistungen, Ärzte und Website mit Ihnen durch, bis die Praxis für die erste Buchung bereit ist.", "link": "Gespräch anfragen" },
+        "integration": { "name": "Integration", "text": "Ihre eigene Domain nutzen, Buchung auf Ihre bestehende Website bringen und uns sagen, welches System Sie als Nächstes brauchen.", "link": "Was sich verbinden lässt" },
+        "support": { "name": "Support", "text": "Fragen zu Konto, Buchungen, Website oder Abrechnung, per E-Mail beantwortet.", "link": "Support erhalten" }
+      }
+    },
+    "categories": {
+      "title": "Was die Software abdeckt",
+      "lead": "Sechs Teile, die als ein System arbeiten: Eine Änderung an einer Stelle zeigt sich überall.",
+      "items": {
+        "website": { "name": "Praxis-Website", "text": "Vorlagen für Zahnarzt-, Haut- und Augenarztpraxen. Ihre Texte und Farben, veröffentlicht, wenn Sie bereit sind." },
+        "booking": { "name": "Online-Buchung", "text": "Patienten wählen Leistung, Arzt und freie Zeit. Dieselbe Zeit kann nicht doppelt vergeben werden." },
+        "calendar": { "name": "Kalender und Empfang", "text": "Website-, Telefon- und Empfangsbuchungen in einem Kalender, die Tage aller Ärzte nebeneinander." },
+        "team": { "name": "Team und Rollen", "text": "Inhaber, Administrator, Empfang und Arzt, oder eigene Rollen. Jeder sieht, was seine Arbeit braucht." },
+        "emails": { "name": "E-Mails und Erinnerungen", "text": "Eine Bestätigung bei der Buchung und eine Erinnerung {reminderHours} Stunden vor dem Besuch." },
+        "address": { "name": "Adresse und Sprachen", "text": "Eine eigene Adresse oder Domain für Ihre Praxis und eine Website auf Arabisch, Deutsch und Englisch." }
+      }
+    },
+    "plan": {
+      "title": "Finden Sie den passenden Tarif",
+      "lead": "Geben Sie die Größe Ihrer Praxis an. Die Antwort nutzt dieselben Grenzen, die das Produkt durchsetzt.",
+      "locations": "Standorte",
+      "doctors": "Ärzte",
+      "staff": "Teamkonten",
+      "domain": "Eigene Domain",
+      "less": "Weniger",
+      "more": "Mehr",
+      "result": "Passt zu Ihrer Praxis",
+      "perMonth": "pro Monat",
+      "none": "Ihre Praxis ist größer als die Grenzen unseres größten Tarifs. Schreiben Sie uns, damit wir darüber sprechen können.",
+      "contact": "Kontakt aufnehmen",
+      "compare": "Alle Tarife vergleichen",
+      "empty": "Die Tarife können gerade nicht geladen werden. Bitte versuchen Sie es später erneut."
+    },
+    "highlights": {
+      "title": "Eine mit Clinicsy erstellte Praxis-Website",
+      "lead": "Die Demo-Praxis ist eine echte Website aus dem Produkt: dieselben Seiten, Leistungen und Buchung, die ein Patient nutzen würde.",
+      "open": "Demo-Praxis öffnen",
+      "book": "Buchen",
+      "free": "Freie Zeiten"
+    }
+  },
+  "consultations": {
+    "meta": { "title": "Kostenloses Einrichtungsgespräch | Clinicsy", "description": "Fragen Sie ein kostenloses Gespräch mit dem Clinicsy-Team an, um Standorte, Leistungen, Ärzte und Website Ihrer Praxis einzurichten." },
+    "title": "Ein kostenloses Einrichtungsgespräch für Ihre Praxis",
+    "lead": "Wir gehen Clinicsy mit Ihnen durch und richten Ihre Praxis gemeinsam ein. Es kostet nichts und verpflichtet Sie zu keinem Tarif.",
+    "how": {
+      "title": "So läuft das Gespräch ab",
+      "steps": {
+        "request": { "name": "Sie senden eine Anfrage", "text": "Erzählen Sie uns von Ihrer Praxis und welche Tageszeit Ihnen passt." },
+        "time": { "name": "Wir vereinbaren einen Termin", "text": "Wir antworten per E-Mail mit einer Zeit für das Gespräch." },
+        "call": { "name": "Wir richten gemeinsam ein", "text": "Standorte, Leistungen und ihre Dauer, Ärzte, Öffnungszeiten und Ihre Website-Vorlage." },
+        "after": { "name": "Sie machen weiter", "text": "Ihre Praxis ist bereit für Buchungen. Alles lässt sich später selbst ändern." }
+      }
+    },
+    "faq": {
+      "title": "Häufige Fragen",
+      "items": {
+        "free": { "q": "Kostet das Gespräch etwas?", "a": "Nein. Es ist kostenlos und verpflichtet Sie zu keinem Tarif." },
+        "account": { "q": "Brauche ich vorher ein Konto?", "a": "Nein, Sie können vor der Registrierung fragen. Wenn Ihre Testphase schon läuft, senden Sie die Anfrage angemeldet, damit wir wissen, um welche Praxis es geht." },
+        "prepare": { "q": "Was sollte ich bereithalten?", "a": "Ihre Standorte, Ihre Leistungen und wie lange jede dauert, Ihre Ärzte und Ihre Öffnungszeiten. Genau das fragt die Einrichtung ab." },
+        "not": { "q": "Was gehört nicht zum Gespräch?", "a": "Patientenakten, weil Clinicsy sie nicht speichert, und der Umzug von Daten aus einem anderen System, weil ein Import noch nicht eingebaut ist." }
+      }
+    },
+    "request": {
+      "title": "Einrichtungsgespräch anfragen",
+      "covers": "Was wir durchgehen",
+      "list": ["Standorte und Öffnungszeiten", "Leistungen und ihre Dauer", "Ärzte und wer was macht", "Ihre Website und ihre Sprachen", "Teamkonten und Rollen"]
+    }
+  },
+  "integration": {
+    "meta": { "title": "Integration | Clinicsy", "description": "Womit Clinicsy heute verbunden ist: Zahlung über Stripe, Ihre eigene Domain, Ihre bestehende Website und der Export von Patientendaten." },
+    "title": "Clinicsy und die Werkzeuge, die Sie schon nutzen",
+    "lead": "Heute verbindet sich Clinicsy mit Ihrer Domain, Ihrer bestehenden Website und Stripe und exportiert Patientendaten als Datei. Brauchen Sie eine Verbindung zu einem anderen System, sagen Sie uns, zu welchem.",
+    "benefits": {
+      "title": "Was Ihnen die Verbindung bringt",
+      "items": {
+        "one": { "name": "Jede Buchung in einem Kalender", "text": "Buchungen von Ihrer bisherigen Website landen neben Telefon- und Empfangsbuchungen, so stimmen die freien Zeiten." },
+        "brand": { "name": "Ihre eigene Adresse", "text": "Patienten sehen die Domain Ihrer Praxis, nicht unsere." },
+        "data": { "name": "Ihre Daten bleiben beweglich", "text": "Die Daten jedes Patienten lassen sich jederzeit als Datei herunterladen, wenn Sie oder der Patient sie brauchen." },
+        "pay": { "name": "Zahlung, die Sie selbst verwalten", "text": "Ihr Abonnement läuft über Stripe, wo Sie Ihre Karte ändern oder kündigen." }
+      }
+    },
+    "supported": {
+      "title": "Womit Clinicsy heute arbeitet",
+      "items": {
+        "domain": { "name": "Ihre Domain", "kind": "Jeder Domain-Anbieter", "text": "Legen Sie bei Ihrem Anbieter einen TXT-Eintrag namens _clinicsy-verify und einen CNAME auf Ihre Clinicsy-Adresse an, und Ihre Website läuft unter Ihrer eigenen Domain. Tarife Professional und Multi-location." },
+        "website": { "name": "Ihre bestehende Website", "kind": "Jeder Website-Baukasten", "text": "Verlinken Sie einen Button auf Ihrer bisherigen Website mit Ihrer Clinicsy-Buchungsseite. Buchungen landen direkt in Ihrem Kalender." },
+        "stripe": { "name": "Stripe", "kind": "Zahlung des Abonnements", "text": "Ihr Clinicsy-Abonnement wird per Karte über Stripe bezahlt. Karte ändern und kündigen erledigen Sie im Stripe-Kundenportal." },
+        "export": { "name": "Export von Patientendaten", "kind": "JSON-Datei", "text": "Laden Sie alles, was zu einem Patienten gespeichert ist, auf seiner Seite herunter, für eine Auskunft oder ein anderes System." }
+      },
+      "notYet": "Noch nicht eingebaut",
+      "notYetText": "Kalender-Synchronisierung und Import aus einem anderen Praxissystem. Sagen Sie uns, was Sie nutzen, damit wir wissen, was Praxen brauchen.",
+      "bookingUrl": "Ihre Buchungsseite"
+    },
+    "contact": {
+      "title": "Sagen Sie uns, was verbunden werden soll",
+      "text": "Nennen Sie das System und was es mit Clinicsy tun soll. Wir antworten per E-Mail und sagen Ihnen ehrlich, ob und wann das möglich ist."
+    }
+  },
+  "support": {
+    "meta": { "title": "Support | Clinicsy", "description": "Hilfe zu Ihrem Clinicsy-Konto, zu Buchungen, Website oder Abrechnung, per E-Mail beantwortet." },
+    "title": "Support für Praxen, die Clinicsy nutzen",
+    "lead": "Fragen Sie zu Konto, Buchungen, Website oder Abrechnung. Wir antworten per E-Mail, und jede Anfrage durchläuft dieselben Schritte.",
+    "features": {
+      "title": "Wobei der Support hilft",
+      "items": {
+        "setup": { "name": "Einrichtung", "text": "Standorte, Leistungen, Ärzte, Öffnungszeiten und Ihre Website." },
+        "daily": { "name": "Alltag", "text": "Buchungen, Kalender, Teamkonten und Rollen." },
+        "billing": { "name": "Abrechnung", "text": "Tarife, Grenzen, Rechnungen und Kündigung." },
+        "privacy": { "name": "Datenanfragen", "text": "Exporte von Patientendaten, Löschung und Datenschutzfragen." }
+      },
+      "patients": "Sie sind Patient? Bitte wenden Sie sich direkt an Ihre Praxis. Clinicsy verwaltet Ihren Termin nicht."
+    },
+    "faq": { "title": "Fragen, die wir oft hören", "all": "Alle Fragen ansehen" },
+    "contact": {
+      "title": "Support kontaktieren",
+      "text": "Beschreiben Sie, was Sie gerade getan haben und was passiert ist. Wenn Sie angemeldet sind, wird Ihre Nachricht mit Ihrem Konto verknüpft."
+    },
+    "timeline": {
+      "title": "Was mit Ihrer Anfrage passiert",
+      "steps": {
+        "sent": { "name": "Eingegangen", "text": "Ihre Nachricht wird gespeichert und erscheint bei uns als neu." },
+        "answered": { "name": "Beantwortet", "text": "Wir antworten per E-Mail an die angegebene Adresse." },
+        "closed": { "name": "Geschlossen", "text": "Ist die Frage gelöst, schließen wir die Anfrage." },
+        "deleted": { "name": "Gelöscht", "text": "{days} Tage nach dem Schließen wird die Nachricht endgültig gelöscht." }
+      }
+    }
+  }
+}

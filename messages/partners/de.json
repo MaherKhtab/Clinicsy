@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Partnerprogramm | Clinicsy",
+    "description": "Für Webagenturen, IT-Dienstleister und Praxisberater, die Websites und Online-Terminbuchung für Praxen einrichten."
+  },
+  "hero": {
+    "title": "Richten Sie Clinicsy für die Praxen ein, mit denen Sie schon arbeiten",
+    "lead": "Für Webagenturen, IT-Dienstleister und Praxisberater. Sie bauen Website und Online-Terminbuchung der Praxis mit Clinicsy; die Praxis behält ihr Konto, ihre Daten und ihr Abonnement.",
+    "apply": "Als Partner bewerben",
+    "how": "So funktioniert es"
+  },
+  "who": {
+    "title": "Für wen das Programm gedacht ist",
+    "items": {
+      "agency": {
+        "name": "Webagenturen",
+        "text": "Sie bauen Websites für Praxen und möchten Online-Terminbuchung einbinden, ohne ein eigenes Buchungssystem zu schreiben."
+      },
+      "it": {
+        "name": "IT-Dienstleister für Praxen",
+        "text": "Sie betreuen Rechner und Konten einer Praxis und möchten ein Buchungssystem anbieten, das Sie für sie einrichten."
+      },
+      "consultant": {
+        "name": "Praxisberater",
+        "text": "Sie helfen Praxen, Terminplanung und Empfang zu organisieren, und suchen ein Werkzeug, um das umzusetzen."
+      }
+    }
+  },
+  "work": {
+    "title": "So arbeiten Sie mit einer Praxis",
+    "lead": "So funktioniert Clinicsy heute. Ein besonderes Partnerkonto brauchen Sie nicht.",
+    "steps": {
+      "apply": {
+        "name": "Bewerben",
+        "text": "Senden Sie das Formular unten. Wir lesen jede Bewerbung und antworten per E-Mail."
+      },
+      "signup": {
+        "name": "Die Praxis registriert sich",
+        "text": "Ihr Kunde legt ein eigenes Konto an, so bleiben Abonnement und Patientendaten auf den Namen der Praxis."
+      },
+      "invite": {
+        "name": "Die Praxis lädt Sie ein",
+        "text": "Der Inhaber nimmt Sie als Administrator ins Team auf. Sie erhalten nur Zugriff auf diese Praxis, die Abrechnung bleibt beim Inhaber."
+      },
+      "build": {
+        "name": "Sie richten ein und veröffentlichen",
+        "text": "Standorte, Leistungen, Ärzte und Öffnungszeiten anlegen, die Website anpassen und in den Sprachen veröffentlichen, die der Tarif der Praxis enthält."
+      }
+    },
+    "access": "Was ein Administrator darf",
+    "can": [
+      "Termine und Patienten",
+      "Ärzte, Leistungen und Standorte",
+      "Website bearbeiten und veröffentlichen",
+      "Teammitglieder einladen",
+      "Praxiseinstellungen"
+    ],
+    "cannot": "Abonnement und Zahlung",
+    "note": "Was eine Partnerschaft darüber hinaus umfasst, vereinbaren wir direkt mit Ihnen, nachdem wir Ihre Bewerbung geprüft haben."
+  },
+  "form": {
+    "title": "Als Partner bewerben",
+    "lead": "Sagen Sie uns, wer Sie sind und mit welchen Praxen Sie arbeiten. Das dauert etwa zwei Minuten.",
+    "fullName": "Ihr Name",
+    "company": "Firma",
+    "email": "Geschäftliche E-Mail",
+    "website": "Website",
+    "optional": "optional",
+    "kind": "Was beschreibt Sie am besten?",
+    "kinds": {
+      "agency": "Webagentur",
+      "it": "IT-Dienstleister",
+      "consultant": "Praxisberater",
+      "other": "Etwas anderes"
+    },
+    "clinics": "Mit wie vielen Praxen arbeiten Sie?",
+    "clinicCounts": {
+      "none": "Noch keine",
+      "1_5": "1–5",
+      "6_20": "6–20",
+      "20_plus": "Mehr als 20"
+    },
+    "message": "Möchten Sie uns noch etwas mitteilen?",
+    "messageHint": "Bis zu 1000 Zeichen.",
+    "consent": "Ich bin einverstanden, dass Clinicsy diese Angaben speichert, um meine Bewerbung zu beantworten, wie in der",
+    "privacy": "Datenschutzerklärung beschrieben",
+    "submit": "Bewerbung senden",
+    "sending": "Wird gesendet…",
+    "doneTitle": "Bewerbung gesendet",
+    "doneText": "Vielen Dank. Wir antworten Ihnen per E-Mail.",
+    "again": "Weitere Bewerbung senden",
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "url": "Bitte geben Sie eine gültige Webadresse ein, zum Beispiel praxis-web.example.",
+      "consent": "Bitte stimmen Sie zu, damit wir Ihre Bewerbung beantworten können.",
+      "rate": "Zu viele Bewerbungen von dieser Verbindung. Bitte versuchen Sie es in einer Stunde erneut.",
+      "generic": "Die Bewerbung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "check": "Bitte prüfen Sie die markierten Felder."
+    }
+  },
+  "team": "Team",
+  "you": "Sie (Partner)",
+  "roleOwner": "Inhaber",
+  "roleAdmin": "Administrator",
+  "roleDoctor": "Arzt"
+}

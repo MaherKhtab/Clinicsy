@@ -1,0 +1,110 @@
+{
+  "range": {
+    "label": "Period",
+    "30d": "30 days",
+    "90d": "90 days",
+    "12m": "12 months"
+  },
+  "source": {
+    "demo": "Sample data",
+    "asOf": "Updated {at}",
+    "period": "{from} to {to}"
+  },
+  "quick": {
+    "label": "Quick actions",
+    "clinic": "Open a clinic",
+    "subscription": "Review a subscription",
+    "ticket": "View a support ticket",
+    "findClinic": "Search by clinic or city",
+    "findTicket": "Search by subject or clinic",
+    "none": "No matches. Try another word."
+  },
+  "clinics": {
+    "title": "Clinics",
+    "total": "Total clinics",
+    "active": "Active",
+    "trial": "On trial",
+    "late": "Payment late",
+    "ended": "Cancelled: {v}",
+    "activeHint": "Paid and current",
+    "trialHint": "Not paid yet",
+    "lateHint": "A payment is missing",
+    "empty": "No clinics yet. Indicators appear here when the first clinic signs up."
+  },
+  "revenue": {
+    "title": "Revenue",
+    "mrr": "Monthly recurring revenue (MRR)",
+    "arr": "Annual recurring revenue (ARR)",
+    "refunded": "Refunded",
+    "now": "Paid subscriptions as of {at}",
+    "arrBasis": "Current month × 12",
+    "unconfirmed": "Not counted: {v} a month from late subscriptions"
+  },
+  "growth": {
+    "title": "Subscription growth",
+    "up": "Paid subscriptions rose by {v} over this period",
+    "down": "Paid subscriptions fell by {v} over this period",
+    "flat": "Paid subscriptions did not change over this period",
+    "paid": "Paid",
+    "trial": "On trial",
+    "until": "As of {at}",
+    "table": "Show the numbers in a table",
+    "date": "Date",
+    "chart": "Subscriptions in each period",
+    "empty": "No subscriptions in this period. The chart starts with the first sign-up."
+  },
+  "plans": {
+    "title": "Clinics by plan",
+    "detail": "{paid} paid, {trial} on trial",
+    "empty": "No subscribed clinics yet. Plan distribution appears with the first subscription."
+  },
+  "activity": {
+    "title": "Platform activity",
+    "signup": "Sign-ups",
+    "publish": "Published",
+    "renewal": "Renewals",
+    "cancel": "Cancellations",
+    "signupEvent": "signed up",
+    "publishEvent": "published its website",
+    "renewalEvent": "renewed its subscription",
+    "cancelEvent": "cancelled its subscription",
+    "empty": "No activity in this period. Choose a longer one."
+  },
+  "latest": {
+    "title": "Latest clinics",
+    "all": "All clinics",
+    "name": "Clinic",
+    "plan": "Plan",
+    "status": "Subscription",
+    "created": "Signed up",
+    "empty": "No clinic has signed up yet."
+  },
+  "status": {
+    "active": "Active",
+    "trialing": "On trial",
+    "past_due": "Late",
+    "canceled": "Cancelled", "incomplete": "Awaiting payment", "unpaid": "Unpaid",
+    "none": "No subscription"
+  },
+  "invoices": {
+    "title": "Invoices to handle",
+    "failed": "Payment failed",
+    "overdue": "Overdue",
+    "due": "Due {at}",
+    "review": "Review invoice {number}",
+    "empty": "No invoices need handling."
+  },
+  "alerts": {
+    "title": "Alerts",
+    "jobs_failed": "{v} jobs did not finish",
+    "error_rate": "Errors rose to {v}%",
+    "usual": "Usually {v}%",
+    "since": "Since {at}",
+    "empty": "No failed jobs and no rise in errors."
+  },
+  "error": {
+    "title": "The overview data could not be loaded",
+    "body": "The data source did not respond. Try again. If it keeps happening, check the server status.",
+    "retry": "Try again"
+  }
+}

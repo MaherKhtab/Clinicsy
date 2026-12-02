@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "title": "Frequently asked questions | Clinicsy",
+    "description": "Answers about the free trial, plans, your clinic website and domain, online booking, your team and your data."
+  },
+  "title": "Frequently asked questions",
+  "lead": "Answers about the trial, plans, your website, booking, your team and your data, as Clinicsy works today.",
+  "search": "Search the questions",
+  "searchHint": "For example: domain, reminder, cancel",
+  "topics": "Topics",
+  "empty": "No question matches “{q}”. Try a shorter or different word.",
+  "results": "{n, plural, =0 {No results} one {# question found} other {# questions found}}",
+  "clear": "Clear search",
+  "permalink": "Link to this answer",
+  "all": "See all questions",
+  "close": {
+    "title": "Try it with your own clinic",
+    "text": "{trialDays} days free on the Professional plan, no payment card needed.",
+    "start": "Start free trial",
+    "demo": "View live demo",
+    "dashboard": "Open your dashboard"
+  },
+  "groups": {
+    "start": {
+      "title": "Getting started",
+      "items": {
+        "need": {
+          "q": "What do I need to start?",
+          "a": "An email address. You sign up, confirm your email and your {trialDays}-day free trial on the Professional plan starts right away. No payment card is needed."
+        },
+        "after": {
+          "q": "What happens after I sign up?",
+          "a": "A short setup with five steps: clinic name, first location, first service, first doctor and a website template. After that you can edit your website and publish it."
+        },
+        "who": {
+          "q": "Which clinics is Clinicsy for?",
+          "a": "Any clinic that works by appointment. Dental, dermatology and eye clinics have a ready-made website template; every other clinic starts from one of the three and adapts the texts and colours."
+        },
+        "languages": {
+          "q": "Which languages does Clinicsy support?",
+          "a": "Arabic, German and English, for both your dashboard and your clinic website. How many languages your website shows at once depends on your plan.",
+          "link": {
+            "href": "/#pricing",
+            "label": "Compare plans"
+          }
+        }
+      }
+    },
+    "site": {
+      "title": "Website and domain",
+      "items": {
+        "address": {
+          "q": "What address will my website have?",
+          "a": "Every clinic gets an address like your-clinic.clinicsy.com as soon as the website is published."
+        },
+        "domain": {
+          "q": "Can I use my own domain?",
+          "a": "Yes, on the Professional and Multi-location plans. You add your domain in the dashboard, create a TXT record named _clinicsy-verify with the code we show you, and Clinicsy checks it. The domain is used once it is verified."
+        },
+        "design": {
+          "q": "Can I change the design later?",
+          "a": "Yes. You can switch to another template, change colours and texts, and turn sections on or off at any time. Nothing goes live before you publish."
+        },
+        "booking": {
+          "q": "Can patients book directly on my website?",
+          "a": "Yes. Patients choose a service, a doctor and a free time on your website, without calling the clinic."
+        }
+      }
+    },
+    "booking": {
+      "title": "Booking and patients",
+      "items": {
+        "double": {
+          "q": "Can the same time be booked twice?",
+          "a": "No. When two people try to book the same time with the same doctor, only the first booking is accepted."
+        },
+        "change": {
+          "q": "Can patients cancel or move their appointment?",
+          "a": "Yes. The confirmation email contains a private link that opens only that appointment. From there the patient can cancel it or pick another time."
+        },
+        "reminders": {
+          "q": "Do patients get reminders?",
+          "a": "Patients get a confirmation by email when they book and a reminder {reminderHours} hours before the appointment."
+        },
+        "desk": {
+          "q": "Can reception add appointments taken by phone?",
+          "a": "Yes. Appointments taken by phone or at the front desk go into the same calendar as online bookings, so free times are always correct."
+        },
+        "medical": {
+          "q": "Does Clinicsy store medical records?",
+          "a": "No. Clinicsy stores administrative data only: name, contact details, date of birth, language, consents, appointments and a short note. There are no fields for diagnoses or prescriptions."
+        }
+      }
+    },
+    "team": {
+      "title": "Team and access",
+      "items": {
+        "roles": {
+          "q": "Who in my team can see what?",
+          "a": "Each person gets a role: owner, admin, reception or doctor. Doctors see their own calendar; reception and managers get the rights you give them. Owners and admins can also create their own roles."
+        },
+        "limits": {
+          "q": "How many doctors and team members can I add?",
+          "a": "That depends on your plan. The plan comparison shows the limits for locations, doctors and team accounts.",
+          "link": {
+            "href": "/#pricing",
+            "label": "Compare plans"
+          }
+        },
+        "mfa": {
+          "q": "Can we protect our accounts better?",
+          "a": "Yes. Each team member can turn on two-step sign-in with a code from an authenticator app."
+        }
+      }
+    },
+    "billing": {
+      "title": "Plans and payment",
+      "items": {
+        "plan": {
+          "q": "How does the subscription work?",
+          "a": "You start with {trialDays} days of the Professional plan for free. After that you choose a plan and pay monthly by card through Stripe."
+        },
+        "trialEnd": {
+          "q": "What happens when the trial ends?",
+          "a": "Nothing is deleted: your setup, website and appointments stay as they are. To add locations, doctors, team members, domains or website languages again, choose a paid plan from the billing page in your dashboard."
+        },
+        "switch": {
+          "q": "Can I change my plan later?",
+          "a": "Yes, from the billing page in your dashboard. The new plan's limits apply as soon as the change goes through."
+        },
+        "cancel": {
+          "q": "How do I cancel?",
+          "a": "Cancel at any time from the billing page in your dashboard. It opens your Stripe customer portal, where the subscription is ended at the end of the period you have paid for."
+        }
+      }
+    },
+    "data": {
+      "title": "Your data",
+      "items": {
+        "move": {
+          "q": "Can I move my data?",
+          "a": "You can export each patient's data at any time. Importing from another system is not built in yet, so you add doctors and services during setup."
+        },
+        "erase": {
+          "q": "Can a patient's data be deleted?",
+          "a": "Yes. Deleting a patient anonymises the record for good. The appointments stay in your calendar history without the patient's details."
+        },
+        "privacy": {
+          "q": "Who can see my clinic's data?",
+          "a": "Only your team, with the rights you give them. The database itself keeps each clinic's records apart. The privacy policy explains what is stored and for how long.",
+          "link": {
+            "href": "/legal#privacy",
+            "label": "Read the privacy policy"
+          }
+        }
+      }
+    }
+  }
+}

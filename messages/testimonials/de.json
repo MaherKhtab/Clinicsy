@@ -1,0 +1,24 @@
+{
+  "meta": { "title": "Was Praxen sagen | Clinicsy", "description": "Erfahrungen von Praxen, die Clinicsy für Website und Online-Terminbuchung nutzen, veröffentlicht mit ihrer Erlaubnis." },
+  "title": "Was Praxen über Clinicsy sagen",
+  "lead": "Erfahrungen von Praxen, die Clinicsy jeden Tag nutzen, in ihren eigenen Worten und mit ihrer Erlaubnis veröffentlicht.",
+  "emptyTitle": "Die ersten Erfahrungsberichte sind unterwegs",
+  "emptyText": "Clinicsy ist neu. Wir veröffentlichen hier nur Berichte von echten Praxen, die es nutzen, deshalb gibt es noch keine. Bis dahin testen Sie es mit Ihrer eigenen Praxis oder öffnen die Website der Demo-Praxis.",
+  "start": "Kostenlos testen",
+  "demo": "Live-Demo ansehen",
+  "dashboard": "Zum Dashboard",
+  "since": "Nutzt Clinicsy seit {date}",
+  "rules": {
+    "title": "So veröffentlichen wir Erfahrungsberichte",
+    "items": [
+      "Jeder Bericht stammt von einer Praxis, die Clinicsy wirklich nutzt.",
+      "Namen, Rollen und Worte veröffentlichen wir nur mit schriftlicher Erlaubnis.",
+      "Wir dürfen einen Bericht kürzen, formulieren ihn aber nie um.",
+      "Berichte erscheinen in der Sprache, in der sie geschrieben wurden.",
+      "Wir bezahlen nicht für Berichte und bieten nichts dafür an."
+    ]
+  },
+  "specialties": { "dental": "Zahnarztpraxis", "derma": "Dermatologie", "eye": "Augenarztpraxis", "physio": "Physiotherapie", "kids": "Kinderheilkunde", "general": "Allgemeinmedizin" },
+  "language": { "ar": "Auf Arabisch geschrieben", "de": "Auf Deutsch geschrieben", "en": "Auf Englisch geschrieben" },
+  "close": { "title": "Richten Sie Ihre eigene Praxis ein", "text": "{trialDays} Tage kostenlos im Professional-Tarif, keine Zahlungskarte nötig." }
+}

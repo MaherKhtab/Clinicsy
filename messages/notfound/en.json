@@ -1,0 +1,14 @@
+{
+  "meta": "Page not found | Clinicsy",
+  "title": "This page doesn't exist",
+  "text": "The address may be mistyped, or the page has moved. Here are the places people usually look for.",
+  "home": "Go to the home page",
+  "contact": "Contact us",
+  "links": {
+    "services": "Services",
+    "pricing": "Pricing",
+    "resources": "Resources",
+    "faq": "FAQ"
+  },
+  "patient": "Looking for a clinic's website? Check the address the clinic gave you, or contact the clinic directly."
+}

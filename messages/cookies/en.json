@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Cookie policy | Clinicsy",
+    "description": "The two cookies the Clinicsy website sets, what each is for and how long it lasts. No tracking, no advertising."
+  },
+  "title": "Cookie policy",
+  "lead": "Clinicsy sets two cookies, both needed for the site to work. There's no tracking and no advertising, so there's nothing to accept or decline.",
+  "updated": "Last updated {date}",
+  "summary": {
+    "count": "Cookies we set",
+    "tracking": "Tracking or advertising cookies",
+    "banner": "Cookie banner needed",
+    "none": "None",
+    "no": "No"
+  },
+  "table": {
+    "title": "The cookies we set",
+    "name": "Name",
+    "purpose": "What it's for",
+    "duration": "How long",
+    "days": "{n, plural, one {# day} other {# days}}",
+    "httpOnly": "Not readable by page scripts",
+    "set": "Set when"
+  },
+  "rows": {
+    "session": {
+      "purpose": "Keeps you signed in, so you don't have to sign in on every page.",
+      "set": "You sign in. Deleted when you sign out."
+    },
+    "locale": {
+      "purpose": "Remembers your language: Arabic, German or English.",
+      "set": "You switch the language or create an account."
+    }
+  },
+  "blocks": [
+    {
+      "h": "What a cookie is",
+      "p": [
+        "A cookie is a small text file a website stores in your browser, so it can recognise the same browser on the next page."
+      ]
+    },
+    {
+      "h": "Why no consent is needed",
+      "p": [
+        "Both cookies are strictly necessary to provide what you asked for: staying signed in, and seeing the site in your language. Cookies like these may be set without consent (§ 25(2) no. 2 TDDDG). We would ask before setting any other cookie."
+      ]
+    },
+    {
+      "h": "What we don't use",
+      "p": [
+        "No analytics, no advertising, no social media plugins and no tracking pixels. Our fonts are served from our own server, so loading a page doesn't contact Google."
+      ]
+    },
+    {
+      "h": "Payment through Stripe",
+      "p": [
+        "When you pay for a plan, you go to Stripe's own payment page. Stripe may set its own cookies there to process the payment and prevent fraud; its privacy policy applies to them."
+      ]
+    },
+    {
+      "h": "Clinic websites",
+      "p": [
+        "Clinic websites made with Clinicsy set no cookies at all: the language is part of the page address, and the link to manage an appointment comes by email."
+      ]
+    },
+    {
+      "h": "Deleting cookies",
+      "p": [
+        "You can delete or block cookies in your browser's settings at any time. Without the session cookie you are signed out; without the language cookie the site follows your browser's language."
+      ]
+    }
+  ],
+  "privacy": "How we handle personal data is explained in the privacy policy."
+}

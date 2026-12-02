@@ -1,0 +1,110 @@
+{
+  "range": {
+    "label": "Zeitraum",
+    "30d": "30 Tage",
+    "90d": "90 Tage",
+    "12m": "12 Monate"
+  },
+  "source": {
+    "demo": "Beispieldaten",
+    "asOf": "Stand {at}",
+    "period": "{from} bis {to}"
+  },
+  "quick": {
+    "label": "Schnellaktionen",
+    "clinic": "Praxis öffnen",
+    "subscription": "Abo prüfen",
+    "ticket": "Support-Ticket ansehen",
+    "findClinic": "Nach Praxis oder Ort suchen",
+    "findTicket": "Nach Betreff oder Praxis suchen",
+    "none": "Keine Treffer. Versuchen Sie einen anderen Begriff."
+  },
+  "clinics": {
+    "title": "Praxen",
+    "total": "Praxen gesamt",
+    "active": "Aktiv",
+    "trial": "In Testphase",
+    "late": "Zahlung verspätet",
+    "ended": "Gekündigt: {v}",
+    "activeHint": "Bezahlt und laufend",
+    "trialHint": "Noch nicht bezahlt",
+    "lateHint": "Eine Zahlung fehlt",
+    "empty": "Noch keine Praxen. Die Kennzahlen erscheinen mit der ersten Registrierung."
+  },
+  "revenue": {
+    "title": "Umsatz",
+    "mrr": "Monatlich wiederkehrend (MRR)",
+    "arr": "Jährlich wiederkehrend (ARR)",
+    "refunded": "Erstattet",
+    "now": "Bezahlte Abos, Stand {at}",
+    "arrBasis": "Aktueller Monat × 12",
+    "unconfirmed": "Nicht enthalten: {v} im Monat aus verspäteten Abos"
+  },
+  "growth": {
+    "title": "Abo-Wachstum",
+    "up": "{v} bezahlte Abos mehr in diesem Zeitraum",
+    "down": "{v} bezahlte Abos weniger in diesem Zeitraum",
+    "flat": "Keine Änderung der bezahlten Abos in diesem Zeitraum",
+    "paid": "Bezahlt",
+    "trial": "Testphase",
+    "until": "Stand {at}",
+    "table": "Zahlen als Tabelle anzeigen",
+    "date": "Datum",
+    "chart": "Abos je Abschnitt",
+    "empty": "Keine Abos in diesem Zeitraum. Das Diagramm beginnt mit der ersten Registrierung."
+  },
+  "plans": {
+    "title": "Praxen nach Tarif",
+    "detail": "{paid} bezahlt, {trial} in Testphase",
+    "empty": "Noch keine Abos. Die Verteilung erscheint mit dem ersten Abo."
+  },
+  "activity": {
+    "title": "Plattformaktivität",
+    "signup": "Registrierungen",
+    "publish": "Veröffentlicht",
+    "renewal": "Verlängerungen",
+    "cancel": "Kündigungen",
+    "signupEvent": "hat sich registriert",
+    "publishEvent": "hat die Website veröffentlicht",
+    "renewalEvent": "hat das Abo verlängert",
+    "cancelEvent": "hat das Abo gekündigt",
+    "empty": "Keine Aktivität in diesem Zeitraum. Wählen Sie einen längeren."
+  },
+  "latest": {
+    "title": "Neueste Praxen",
+    "all": "Alle Praxen",
+    "name": "Praxis",
+    "plan": "Tarif",
+    "status": "Abo",
+    "created": "Registriert",
+    "empty": "Noch keine Praxis registriert."
+  },
+  "status": {
+    "active": "Aktiv",
+    "trialing": "Testphase",
+    "past_due": "Verspätet",
+    "canceled": "Gekündigt", "incomplete": "Zahlung ausstehend", "unpaid": "Unbezahlt",
+    "none": "Kein Abo"
+  },
+  "invoices": {
+    "title": "Offene Rechnungen",
+    "failed": "Zahlung fehlgeschlagen",
+    "overdue": "Überfällig",
+    "due": "Fällig am {at}",
+    "review": "Rechnung {number} prüfen",
+    "empty": "Keine Rechnung erfordert Bearbeitung."
+  },
+  "alerts": {
+    "title": "Warnungen",
+    "jobs_failed": "{v} Aufgaben nicht abgeschlossen",
+    "error_rate": "Fehlerquote auf {v} % gestiegen",
+    "usual": "Üblich sind {v} %",
+    "since": "Seit {at}",
+    "empty": "Keine fehlgeschlagenen Aufgaben, keine erhöhte Fehlerquote."
+  },
+  "error": {
+    "title": "Die Übersicht konnte nicht geladen werden",
+    "body": "Die Datenquelle hat nicht geantwortet. Versuchen Sie es erneut und prüfen Sie andernfalls den Serverstatus.",
+    "retry": "Erneut versuchen"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "meta": {
+    "title": "Häufige Fragen | Clinicsy",
+    "description": "Antworten zur Testphase, zu Tarifen, Praxis-Website und Domain, Online-Terminbuchung, Ihrem Team und Ihren Daten."
+  },
+  "title": "Häufige Fragen",
+  "lead": "Antworten zu Testphase, Tarifen, Website, Terminbuchung, Team und Daten, so wie Clinicsy heute arbeitet.",
+  "search": "Fragen durchsuchen",
+  "searchHint": "Zum Beispiel: Domain, Erinnerung, Kündigung",
+  "topics": "Themen",
+  "empty": "Keine Frage passt zu „{q}“. Versuchen Sie ein kürzeres oder anderes Wort.",
+  "results": "{n, plural, =0 {Keine Treffer} one {# Frage gefunden} other {# Fragen gefunden}}",
+  "clear": "Suche löschen",
+  "permalink": "Link zu dieser Antwort",
+  "all": "Alle Fragen ansehen",
+  "close": {
+    "title": "Testen Sie es mit Ihrer eigenen Praxis",
+    "text": "{trialDays} Tage kostenlos im Professional-Tarif, keine Zahlungskarte nötig.",
+    "start": "Kostenlos testen",
+    "demo": "Live-Demo ansehen",
+    "dashboard": "Zum Dashboard"
+  },
+  "groups": {
+    "start": {
+      "title": "Erste Schritte",
+      "items": {
+        "need": {
+          "q": "Was brauche ich für den Start?",
+          "a": "Eine E-Mail-Adresse. Sie registrieren sich, bestätigen Ihre E-Mail, und Ihre {trialDays}-tägige Testphase im Professional-Tarif beginnt sofort. Eine Zahlungskarte ist nicht nötig."
+        },
+        "after": {
+          "q": "Was passiert nach der Registrierung?",
+          "a": "Eine kurze Einrichtung in fünf Schritten: Praxisname, erster Standort, erste Leistung, erster Arzt und eine Website-Vorlage. Danach bearbeiten Sie Ihre Website und veröffentlichen sie."
+        },
+        "who": {
+          "q": "Für welche Praxen ist Clinicsy gedacht?",
+          "a": "Für jede Praxis, die mit Terminen arbeitet. Zahnarzt-, Dermatologie- und Augenarztpraxen haben eine fertige Website-Vorlage; jede andere Praxis startet mit einer der drei und passt Texte und Farben an."
+        },
+        "languages": {
+          "q": "Welche Sprachen unterstützt Clinicsy?",
+          "a": "Arabisch, Deutsch und Englisch, im Dashboard und auf Ihrer Praxis-Website. Wie viele Sprachen Ihre Website gleichzeitig zeigt, hängt von Ihrem Tarif ab.",
+          "link": {
+            "href": "/#pricing",
+            "label": "Tarife vergleichen"
+          }
+        }
+      }
+    },
+    "site": {
+      "title": "Website und Domain",
+      "items": {
+        "address": {
+          "q": "Unter welcher Adresse ist meine Website erreichbar?",
+          "a": "Jede Praxis erhält eine Adresse wie your-clinic.clinicsy.com, sobald die Website veröffentlicht ist."
+        },
+        "domain": {
+          "q": "Kann ich meine eigene Domain nutzen?",
+          "a": "Ja, in den Tarifen Professional und Multi-location. Sie tragen Ihre Domain im Dashboard ein, legen einen TXT-Eintrag namens _clinicsy-verify mit dem angezeigten Code an, und Clinicsy prüft ihn. Die Domain wird genutzt, sobald sie bestätigt ist."
+        },
+        "design": {
+          "q": "Kann ich das Design später ändern?",
+          "a": "Ja. Sie können jederzeit zu einer anderen Vorlage wechseln, Farben und Texte ändern und Bereiche ein- oder ausblenden. Live geht nichts vor dem Veröffentlichen."
+        },
+        "booking": {
+          "q": "Können Patienten direkt auf meiner Website buchen?",
+          "a": "Ja. Patienten wählen auf Ihrer Website Leistung, Arzt und freie Zeit, ohne in der Praxis anzurufen."
+        }
+      }
+    },
+    "booking": {
+      "title": "Termine und Patienten",
+      "items": {
+        "double": {
+          "q": "Kann dieselbe Zeit doppelt gebucht werden?",
+          "a": "Nein. Wenn zwei Personen dieselbe Zeit beim selben Arzt buchen wollen, wird nur die erste Buchung angenommen."
+        },
+        "change": {
+          "q": "Können Patienten ihren Termin absagen oder verschieben?",
+          "a": "Ja. Die Bestätigungs-E-Mail enthält einen privaten Link, der nur diesen Termin öffnet. Dort kann der Patient absagen oder eine andere Zeit wählen."
+        },
+        "reminders": {
+          "q": "Bekommen Patienten Erinnerungen?",
+          "a": "Patienten erhalten bei der Buchung eine Bestätigung per E-Mail und {reminderHours} Stunden vor dem Termin eine Erinnerung."
+        },
+        "desk": {
+          "q": "Kann der Empfang telefonische Termine eintragen?",
+          "a": "Ja. Termine per Telefon oder am Empfang landen im selben Kalender wie Online-Buchungen, so stimmen die freien Zeiten immer."
+        },
+        "medical": {
+          "q": "Speichert Clinicsy Krankenakten?",
+          "a": "Nein. Clinicsy speichert nur Verwaltungsdaten: Name, Kontaktdaten, Geburtsdatum, Sprache, Einwilligungen, Termine und eine kurze Notiz. Felder für Diagnosen oder Rezepte gibt es nicht."
+        }
+      }
+    },
+    "team": {
+      "title": "Team und Zugriff",
+      "items": {
+        "roles": {
+          "q": "Wer in meinem Team sieht was?",
+          "a": "Jede Person erhält eine Rolle: Inhaber, Admin, Empfang oder Arzt. Ärzte sehen ihren eigenen Kalender; Empfang und Leitung erhalten die Rechte, die Sie vergeben. Inhaber und Admins können auch eigene Rollen anlegen."
+        },
+        "limits": {
+          "q": "Wie viele Ärzte und Teammitglieder kann ich anlegen?",
+          "a": "Das hängt von Ihrem Tarif ab. Der Tarifvergleich zeigt die Grenzen für Standorte, Ärzte und Team-Konten.",
+          "link": {
+            "href": "/#pricing",
+            "label": "Tarife vergleichen"
+          }
+        },
+        "mfa": {
+          "q": "Können wir unsere Konten besser schützen?",
+          "a": "Ja. Jedes Teammitglied kann die Anmeldung in zwei Schritten mit einem Code aus einer Authenticator-App einschalten."
+        }
+      }
+    },
+    "billing": {
+      "title": "Tarife und Zahlung",
+      "items": {
+        "plan": {
+          "q": "Wie funktioniert das Abonnement?",
+          "a": "Sie starten mit {trialDays} kostenlosen Tagen im Professional-Tarif. Danach wählen Sie einen Tarif und zahlen monatlich per Karte über Stripe."
+        },
+        "trialEnd": {
+          "q": "Was passiert am Ende der Testphase?",
+          "a": "Nichts wird gelöscht: Einrichtung, Website und Termine bleiben, wie sie sind. Um wieder Standorte, Ärzte, Teammitglieder, Domains oder Website-Sprachen hinzuzufügen, wählen Sie auf der Abrechnungsseite im Dashboard einen bezahlten Tarif."
+        },
+        "switch": {
+          "q": "Kann ich meinen Tarif später ändern?",
+          "a": "Ja, über die Abrechnungsseite in Ihrem Dashboard. Die Grenzen des neuen Tarifs gelten, sobald die Änderung durch ist."
+        },
+        "cancel": {
+          "q": "Wie kündige ich?",
+          "a": "Jederzeit über die Abrechnungsseite in Ihrem Dashboard. Sie öffnet Ihr Stripe-Kundenportal, in dem das Abonnement zum Ende des bezahlten Zeitraums beendet wird."
+        }
+      }
+    },
+    "data": {
+      "title": "Ihre Daten",
+      "items": {
+        "move": {
+          "q": "Kann ich meine Daten übertragen?",
+          "a": "Die Daten jedes Patienten können Sie jederzeit exportieren. Ein Import aus einem anderen System ist noch nicht eingebaut, daher tragen Sie Ärzte und Leistungen bei der Einrichtung ein."
+        },
+        "erase": {
+          "q": "Können die Daten eines Patienten gelöscht werden?",
+          "a": "Ja. Das Löschen eines Patienten anonymisiert den Eintrag dauerhaft. Die Termine bleiben ohne die Angaben des Patienten in Ihrem Kalenderverlauf."
+        },
+        "privacy": {
+          "q": "Wer kann die Daten meiner Praxis sehen?",
+          "a": "Nur Ihr Team, mit den Rechten, die Sie vergeben. Die Datenbank selbst hält die Daten jeder Praxis getrennt. Die Datenschutzerklärung erklärt, was wie lange gespeichert wird.",
+          "link": {
+            "href": "/legal#privacy",
+            "label": "Datenschutzerklärung lesen"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Data
+.data/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing
+test-results/
+playwright-report/
+
+# Build files
+out/
+build/
+dist/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

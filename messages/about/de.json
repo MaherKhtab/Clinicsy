@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "Über Clinicsy",
+    "description": "Was Clinicsy für Praxen baut, was es bewusst weglässt und wie es mit den Daten Ihrer Praxis umgeht."
+  },
+  "title": "Software für die Menschen, die den Praxisalltag tragen",
+  "lead": "Clinicsy bündelt Website, Online-Buchung und Kalender einer Praxis an einem Ort, auf Arabisch, Deutsch und Englisch. Hier steht, was wir bauen, was wir bewusst weglassen und wie wir mit den Daten Ihrer Praxis umgehen.",
+  "problem": {
+    "title": "Warum es Clinicsy gibt",
+    "paragraphs": [
+      "In vielen Praxen steht eine Buchung an drei Orten: im Heft neben dem Telefon, im Formular auf der Website und im Kopf des Arztes. Zeiten werden doppelt vergeben, Patienten hängen in der Warteschleife, und eine einsprachige Website schickt einen Teil der Nachbarschaft weg.",
+      "Clinicsy bringt Website, Buchungen aus jedem Kanal und den Kalender jedes Arztes in ein System. Eine Zeit, die ein Patient als frei sieht, ist wirklich frei, und jeder in der Praxis sieht nur den Teil, den seine Arbeit braucht."
+    ],
+    "before": "Vorher",
+    "after": "Mit Clinicsy",
+    "beforeItems": ["Heft neben dem Telefon", "Website-Formular", "Der Kopf des Arztes"],
+    "afterItem": "Ein Kalender"
+  },
+  "principles": {
+    "title": "Woran wir uns halten",
+    "lead": "Jeder Punkt beschreibt, wie das Produkt heute arbeitet, kein Versprechen für später.",
+    "items": {
+      "data": { "title": "Die Daten jeder Praxis bleiben getrennt", "text": "Die Datenbank trennt Praxen Zeile für Zeile. Eine Anfrage einer Praxis kann die Patienten einer anderen nicht lesen, selbst wenn die Anwendung einen Fehler macht." },
+      "languages": { "title": "Drei Sprachen, richtig umgesetzt", "text": "Arabisch, Deutsch und Englisch, auch von rechts nach links, für Ihr Team und Ihre Patienten. Patienten erhalten ihre E-Mails in ihrer eigenen Sprache." },
+      "scope": { "title": "Keine Patientenakte", "text": "Clinicsy verwaltet Termine und Kontaktdaten. Ärzte sehen eine kurze Verwaltungsnotiz, nie eine Diagnose: Patientenakten gehören in ein System, das dafür gebaut ist." },
+      "rights": { "title": "Patientenrechte eingebaut", "text": "Alles, was zu einem Patienten gespeichert ist, mit wenigen Klicks auf seiner Seite exportieren oder löschen." },
+      "security": { "title": "Sichere Anmeldung, Änderungen protokolliert", "text": "Die Zwei-Faktor-Anmeldung steht jedem Konto offen, und wichtige Änderungen landen im Audit-Protokoll." },
+      "honest": { "title": "Klare Preise, echte Bewertungen", "text": "Jeder Tarif und seine Grenzen stehen auf der Preisseite, und nach der Testphase wird nichts gelöscht. Eine Bewertung veröffentlichen wir nur mit schriftlicher Zustimmung einer echten Praxis." }
+    }
+  },
+  "story": { "title": "Wie es anfing" },
+  "team": { "title": "Das Team" },
+  "place": { "title": "Wo wir arbeiten", "founded": "Gegründet {year}" },
+  "close": {
+    "title": "Fragen zu Clinicsy?",
+    "text": "Schreiben Sie uns, oder werden Sie Partner, wenn Sie Praxen für andere einrichten.",
+    "contact": "Kontakt aufnehmen",
+    "partners": "Partnerprogramm"
+  }
+}

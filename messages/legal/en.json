@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "title": "Legal information | Clinicsy",
+    "description": "Imprint, privacy policy and terms of service for Clinicsy."
+  },
+  "title": "Legal information",
+  "lead": "Who runs Clinicsy, how we handle your data and your patients' data, and the terms for using the platform.",
+  "updated": "Last updated: {date}",
+  "toc": "On this page",
+  "missing": "Added before launch",
+  "cookies": "Cookie policy",
+  "imprint": {
+    "title": "Imprint",
+    "lead": "The provider of this website and of the Clinicsy platform.",
+    "fields": {
+      "name": "Provider",
+      "address": "Address",
+      "representative": "Represented by",
+      "email": "Email",
+      "register": "Commercial register",
+      "vatId": "VAT ID",
+      "content": "Responsible for content"
+    }
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "lead": "What Clinicsy stores, why, who receives it and for how long, described as the platform works today.",
+    "blocks": [
+      {
+        "h": "Who is responsible",
+        "p": [
+          "The provider named in the imprint is responsible for the data on this website and in clinic accounts: owners and the team members they invite.",
+          "Patient data is different. Each clinic decides which patients it records and why, so the clinic is responsible for that data. Clinicsy processes it on the clinic's behalf and only on its instructions. Patients should contact their clinic first."
+        ]
+      },
+      {
+        "h": "What we store",
+        "p": [
+          "Account data: name, email address and a scrypt hash of your password, never the password itself. If you turn on two-step sign-in, also its secret.",
+          "Clinic data: name, locations, services, doctors, opening hours, website texts and your subscription.",
+          "Patient data, entered by the clinic or by patients when they book: name, contact details, date of birth, preferred language, consents, appointments and an administrative note of up to 500 characters. Clinicsy has no fields for diagnoses, prescriptions or medical records.",
+          "Partner applications: name, company, email address, website and message, sent through the partner programme form. They are used only to answer the application.",
+          "Contact messages: name, email address, clinic name and message sent through the contact, support, integration or setup call forms, plus the system you name for an integration and your team size and preferred time of day for a setup call. They are used only to answer you.",
+          "Blog newsletter: your email address, language, when you agreed and when you confirmed. You're only added after clicking the link in the confirmation email; unsubscribing deletes the address at once.",
+          "Technical data: the browser's user agent for each sign-in session. Sign-in attempts are counted under a hashed key, so IP addresses and email addresses are not stored in readable form."
+        ]
+      },
+      {
+        "h": "Why, and on what legal basis",
+        "p": [
+          "To provide the service you signed up for (Art. 6(1)(b) GDPR).",
+          "To keep the platform and your account secure, for example by limiting sign-in attempts and recording important changes (Art. 6(1)(f) GDPR).",
+          "To meet legal duties such as keeping invoices (Art. 6(1)(c) GDPR).",
+          "To send the blog newsletter, only with your consent, which you can withdraw at any time by unsubscribing (Art. 6(1)(a) GDPR).",
+          "Patients accept the clinic's privacy notice before a booking is accepted."
+        ]
+      },
+      {
+        "h": "Who receives data",
+        "p": [
+          "Stripe handles subscription payments. Clinicsy never sees or stores card numbers.",
+          "Booking confirmations, reminders and sign-in links are sent through an email service provider.",
+          "The platform runs on servers of a hosting provider.",
+          "We do not sell data, and this website uses no advertising or analytics trackers."
+        ]
+      },
+      {
+        "h": "How long we keep it",
+        "p": [
+          "Account and clinic data are kept while the account exists. Patient data is kept until the clinic deletes it, and deleting a patient anonymises the record for good.",
+          "Some data expires or is removed automatically:"
+        ]
+      },
+      {
+        "h": "Your rights",
+        "p": [
+          "You can ask for access to your data, correction, deletion, restricted processing and a copy in a portable format, and you can object to processing (Art. 15–21 GDPR). Write to the email address in the imprint.",
+          "You also have the right to complain to a data protection supervisory authority."
+        ]
+      },
+      {
+        "h": "Cookies",
+        "p": [
+          "This website sets only the cookies it needs to work: your sign-in session and your language choice. The cookie policy lists each one."
+        ]
+      }
+    ],
+    "providers": {
+      "hosting": "Hosting provider",
+      "email": "Email service provider"
+    },
+    "retention": {
+      "sessions": "Sign-in sessions end after",
+      "tokens": "Used or expired email links are deleted after",
+      "links": "Expired appointment links are deleted after",
+      "invites": "Closed team invitations are deleted after",
+      "jobs": "Sent emails and their delivery log are deleted after",
+      "webhooks": "Processed payment events are deleted after",
+      "partners": "Declined partner applications are deleted after",
+      "contact": "Answered or closed contact messages are deleted after",
+      "days": "{n, plural, one {# day} other {# days}}",
+      "newsletter": "Newsletter sign-ups never confirmed are deleted after"
+    }
+  },
+  "terms": {
+    "title": "Terms of service",
+    "lead": "The rules for clinics that use Clinicsy.",
+    "blocks": [
+      {
+        "h": "Who these terms are for",
+        "p": [
+          "These terms apply when a clinic or medical practice uses Clinicsy. Clinicsy is offered to businesses, not to consumers."
+        ]
+      },
+      {
+        "h": "Your account",
+        "p": [
+          "You sign up with an email address and confirm it. Until it is confirmed you can set up your clinic, but publishing the website, inviting your team, connecting a domain and choosing a paid plan stay locked.",
+          "Keep your password private. You are responsible for what happens in your account and in the accounts you invite to your clinic."
+        ]
+      },
+      {
+        "h": "Free trial",
+        "p": [
+          "Every new clinic gets {trialDays} days on the Professional plan for free. No payment card is needed. To keep using Clinicsy after the trial, choose a paid plan."
+        ]
+      },
+      {
+        "h": "Plans and payment",
+        "p": [
+          "Prices and plan limits are those shown on the pricing page when you subscribe. Subscriptions are paid monthly by card through Stripe.",
+          "If a payment fails, the subscription is marked as overdue while Stripe tries again."
+        ]
+      },
+      {
+        "h": "Cancelling",
+        "p": [
+          "Cancel at any time from the billing page in your dashboard, which opens the Stripe customer portal. The subscription ends at the end of the period you have paid for."
+        ]
+      },
+      {
+        "h": "Your content and your patients",
+        "p": [
+          "You are responsible for the texts, images and services on your clinic's website, and for having a legal basis to record your patients' data.",
+          "Your clinic's website needs its own imprint and privacy notice for your patients.",
+          "You can export each patient's data from the dashboard at any time."
+        ]
+      },
+      {
+        "h": "Availability and changes",
+        "p": [
+          "We work to keep Clinicsy available but cannot promise it is never interrupted. We may improve or change features over time."
+        ]
+      }
+    ]
+  }
+}

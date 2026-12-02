@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "Kontakt | Clinicsy",
+    "description": "Schreiben Sie dem Clinicsy-Team: Fragen vor der Registrierung, Hilfe zum Konto, Abrechnung oder eine Datenschutzanfrage."
+  },
+  "title": "Kontakt zum Clinicsy-Team",
+  "lead": "Fragen vor der Registrierung, Hilfe zu Ihrem Konto, Abrechnung oder eine Datenschutzanfrage: Schreiben Sie uns, wir antworten per E-Mail.",
+  "before": {
+    "faq": {
+      "name": "Viele Antworten gibt es schon",
+      "text": "Testphase, Tarife, Domains, Terminbuchung und Daten erklären die häufigen Fragen.",
+      "link": "Häufige Fragen lesen"
+    },
+    "partners": {
+      "name": "Agentur oder IT-Dienstleister?",
+      "text": "Wenn Sie Clinicsy für Praxen einrichten, bewerben Sie sich lieber beim Partnerprogramm.",
+      "link": "Partnerprogramm"
+    },
+    "patients": {
+      "name": "Sind Sie Patient?",
+      "text": "Clinicsy verwaltet weder Ihren Termin noch Ihre Behandlung. Bitte wenden Sie sich direkt an Ihre Praxis; deren Kontaktdaten stehen auf ihrer Website."
+    }
+  },
+  "email": "Oder schreiben Sie an",
+  "form": {
+    "title": "Nachricht senden",
+    "fullName": "Ihr Name",
+    "email": "E-Mail",
+    "clinic": "Praxis",
+    "optional": "optional",
+    "topic": "Worum geht es?",
+    "topics": {
+      "sales": "Eine Frage vor der Registrierung",
+      "support": "Hilfe zu meinem Konto",
+      "billing": "Abrechnung und Zahlung",
+      "privacy": "Datenschutz- oder Datenanfrage",
+      "other": "Etwas anderes"
+    },
+    "message": "Ihre Nachricht",
+    "messageHint": "Zwischen 10 und 2000 Zeichen.",
+    "signedIn": "Sie sind angemeldet, daher haben wir Name und E-Mail eingetragen.",
+    "consent": "Ich bin einverstanden, dass Clinicsy diese Angaben speichert, um meine Nachricht zu beantworten, wie in der",
+    "privacy": "Datenschutzerklärung beschrieben",
+    "submit": "Nachricht senden",
+    "sending": "Wird gesendet…",
+    "doneTitle": "Nachricht gesendet",
+    "doneText": "Vielen Dank. Wir antworten Ihnen per E-Mail.",
+    "again": "Weitere Nachricht senden",
+    "errors": {
+      "required": "Bitte füllen Sie dieses Feld aus.",
+      "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+      "message": "Bitte schreiben Sie mindestens 10 Zeichen.",
+      "consent": "Bitte stimmen Sie zu, damit wir Ihre Nachricht beantworten können.",
+      "rate": "Zu viele Nachrichten von dieser Verbindung. Bitte versuchen Sie es in einer Stunde erneut.",
+      "generic": "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "check": "Bitte prüfen Sie die markierten Felder.",
+      "choose": "Bitte wählen Sie eine Option."
+    },
+    "software": "Mit welchem System soll Clinicsy verbunden werden?",
+    "softwareHint": "Zum Beispiel der Name Ihrer Praxissoftware oder Ihres Kalenders.",
+    "teamSize": "Wie viele Menschen arbeiten in Ihrer Praxis?",
+    "teamSizes": {
+      "1": "Nur ich",
+      "2-5": "2 bis 5",
+      "6-15": "6 bis 15",
+      "16+": "16 oder mehr"
+    },
+    "callTime": "Welche Tageszeit passt Ihnen für das Gespräch?",
+    "callTimeHint": "Wir antworten per E-Mail, um die genaue Uhrzeit zu vereinbaren.",
+    "callTimes": {
+      "morning": "Vormittag",
+      "midday": "Mittag",
+      "afternoon": "Nachmittag"
+    },
+    "variants": {
+      "support": {
+        "title": "Ihre Anfrage",
+        "message": "Wobei brauchen Sie Hilfe?",
+        "messageHint": "Was haben Sie getan, und was ist passiert? Zwischen 10 und 2000 Zeichen.",
+        "submit": "An den Support senden",
+        "doneTitle": "Anfrage eingegangen",
+        "doneText": "Danke. Wir antworten per E-Mail."
+      },
+      "integration": {
+        "title": "Ihre Anfrage",
+        "message": "Was soll die Verbindung tun?",
+        "messageHint": "Zum Beispiel: Buchungen aus Clinicsy sollen in unserer Praxissoftware erscheinen. Zwischen 10 und 2000 Zeichen.",
+        "submit": "Anfrage senden",
+        "doneTitle": "Anfrage eingegangen",
+        "doneText": "Danke. Wir antworten per E-Mail und sagen Ihnen, ob und wann das möglich ist."
+      },
+      "consultation": {
+        "title": "Einrichtungsgespräch anfragen",
+        "message": "Erzählen Sie uns von Ihrer Praxis",
+        "messageHint": "Fachrichtung, Standorte und was Sie zuerst einrichten möchten. Zwischen 10 und 2000 Zeichen.",
+        "submit": "Gespräch anfragen",
+        "doneTitle": "Anfrage eingegangen",
+        "doneText": "Danke. Wir antworten per E-Mail, um einen Termin für das Gespräch zu vereinbaren."
+      }
+    }
+  }
+}

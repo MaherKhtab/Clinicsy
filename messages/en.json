@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "Platform owner"
+  },
+  "shell": {
+    "area": "Platform owner",
+    "nav": "Main menu",
+    "skip": "Skip to content",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "language": "Language",
+    "theme": "Toggle light and dark mode",
+    "more": "More",
+    "close": "Close",
+    "loading": "Loading",
+    "allSections": "All sections"
+  },
+  "nav": {
+    "overview": {
+      "label": "Overview",
+      "about": "Revenue, clinics, subscriptions, growth and alerts."
+    },
+    "clinics": {
+      "label": "Clinics",
+      "short": "Clinics",
+      "about": "Clinic list, profiles, status, plans and suspension."
+    },
+    "billing": {
+      "label": "Subscriptions & Billing",
+      "short": "Billing",
+      "about": "Plans, invoices, renewals, failed payments and refunds."
+    },
+    "users": {
+      "label": "Users & Access",
+      "about": "User accounts, roles, sessions and sign-in history."
+    },
+    "templates": {
+      "label": "Templates & Features",
+      "about": "Templates, platform features and the versions each plan includes."
+    },
+    "support": {
+      "label": "Support",
+      "about": "Customer tickets, complaints and incident follow-up."
+    },
+    "security": {
+      "label": "Security & Audit",
+      "about": "Audit logs, security events and sensitive permissions."
+    },
+    "settings": {
+      "label": "Platform Settings",
+      "about": "System settings, languages, notifications and global features."
+    }
+  }
+}

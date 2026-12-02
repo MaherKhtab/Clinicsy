@@ -1,0 +1,27 @@
+/* لوحة العيادة: أسلوب Fernly بألوان Clinicsy. التدرج داكن في الوضعين لأن نصه فاتح دائماً. */
+:root {
+  --deep-a: light-dark(#0077B6, #1B5E8C);
+  --deep-b: light-dark(#1D3557, #143252);
+}
+@utility fy-hero {
+  color: #F1FAEE;
+  background: radial-gradient(90% 80% at 100% 100%, rgb(144 224 239 / .18), transparent 60%), linear-gradient(135deg, var(--deep-a), var(--deep-b));
+}
+@utility fy-swirl {
+  color: #F1FAEE;
+  background: repeating-radial-gradient(circle at 78% 110%, transparent 0 14px, rgb(144 224 239 / .14) 15px 16px), radial-gradient(70% 70% at 85% 100%, var(--deep-a), transparent 75%), var(--deep-b);
+}
+@utility fy-enter { animation: fy-enter .7s var(--ease-calm) calc(var(--i, 0) * 45ms) backwards; }
+@keyframes fy-enter { from { translate: 0 1.5rem; } }
+@utility fy-rise { animation: fy-rise .8s var(--ease-calm) calc(var(--i, 0) * 60ms) backwards; }
+@keyframes fy-rise { from { translate: 0 120%; } }
+@utility fy-bar { transform-origin: bottom; animation: fy-bar .8s var(--ease-calm) calc(var(--i, 0) * 60ms) backwards; }
+@keyframes fy-bar { from { scale: 1 0; } }
+/* إجازة أو عطلة: تظليل هادئ فوق خلفية خارج الدوام. */
+@utility hatch-soft { background-image: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--field) 22%, transparent) 0 1px, transparent 1px 8px); }
+@utility fy-drawer {
+  animation: fy-drawer .22s var(--ease-calm);
+  --from: -100%;
+  &:dir(rtl) { --from: 100%; }
+}
+@keyframes fy-drawer { from { translate: var(--from) 0; } }

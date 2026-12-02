@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "Partner programme | Clinicsy",
+    "description": "For web agencies, IT providers and practice consultants who set up websites and online booking for clinics."
+  },
+  "hero": {
+    "title": "Set up Clinicsy for the clinics you already work with",
+    "lead": "For web agencies, IT providers and practice consultants. You build the clinic's website and online booking on Clinicsy; the clinic keeps its account, its data and its subscription.",
+    "apply": "Apply as a partner",
+    "how": "See how it works"
+  },
+  "who": {
+    "title": "Who the programme is for",
+    "items": {
+      "agency": {
+        "name": "Web agencies",
+        "text": "You build websites for clinics and want online booking in them without writing your own booking system."
+      },
+      "it": {
+        "name": "IT providers for practices",
+        "text": "You look after a practice's computers and accounts and want to offer a booking system you can set up for them."
+      },
+      "consultant": {
+        "name": "Practice consultants",
+        "text": "You help clinics organise their schedule and front desk and want a tool to put that into practice."
+      }
+    }
+  },
+  "work": {
+    "title": "How you work with a clinic",
+    "lead": "This is how Clinicsy works today. You don't need a special partner account.",
+    "steps": {
+      "apply": {
+        "name": "Apply",
+        "text": "Send the form below. We read every application and answer by email."
+      },
+      "signup": {
+        "name": "The clinic signs up",
+        "text": "Your client creates its own account, so the subscription and the patient data stay in the clinic's name."
+      },
+      "invite": {
+        "name": "The clinic invites you",
+        "text": "The owner adds you to the team as an administrator. You get access to that clinic only, and billing stays with the owner."
+      },
+      "build": {
+        "name": "You set it up and publish",
+        "text": "Add locations, services, doctors and opening hours, adapt the website and publish it in the languages the clinic's plan includes."
+      }
+    },
+    "access": "What an administrator can do",
+    "can": [
+      "Appointments and patients",
+      "Doctors, services and locations",
+      "Edit and publish the website",
+      "Invite team members",
+      "Clinic settings"
+    ],
+    "cannot": "Subscription and payment",
+    "note": "Anything a partnership includes beyond this is agreed with you directly after we review your application."
+  },
+  "form": {
+    "title": "Apply as a partner",
+    "lead": "Tell us who you are and which clinics you work with. It takes about two minutes.",
+    "fullName": "Your name",
+    "company": "Company",
+    "email": "Work email",
+    "website": "Website",
+    "optional": "optional",
+    "kind": "What describes you best?",
+    "kinds": {
+      "agency": "Web agency",
+      "it": "IT provider",
+      "consultant": "Practice consultant",
+      "other": "Something else"
+    },
+    "clinics": "How many clinics do you work with?",
+    "clinicCounts": {
+      "none": "None yet",
+      "1_5": "1–5",
+      "6_20": "6–20",
+      "20_plus": "More than 20"
+    },
+    "message": "Anything we should know?",
+    "messageHint": "Up to 1000 characters.",
+    "consent": "I agree that Clinicsy stores these details to answer my application, as described in the",
+    "privacy": "privacy policy",
+    "submit": "Send application",
+    "sending": "Sending…",
+    "doneTitle": "Application sent",
+    "doneText": "Thank you. We'll answer by email.",
+    "again": "Send another application",
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Enter a valid email address.",
+      "url": "Enter a valid web address, for example clinic-web.example.",
+      "consent": "Please agree so we can answer your application.",
+      "rate": "Too many applications from this connection. Please try again in an hour.",
+      "generic": "The application could not be sent. Please try again.",
+      "check": "Please check the highlighted fields."
+    }
+  },
+  "team": "Team",
+  "you": "You (partner)",
+  "roleOwner": "Owner",
+  "roleAdmin": "Administrator",
+  "roleDoctor": "Doctor"
+}

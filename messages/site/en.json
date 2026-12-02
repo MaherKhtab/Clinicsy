@@ -1,0 +1,315 @@
+{
+  "meta": {
+    "title": "Clinicsy: clinic websites and online booking",
+    "description": "A clinic website in Arabic, German and English, online booking around the clock and every doctor's calendar in one place. 14 days free."
+  },
+  "nav": {
+    "home": "Clinicsy home",
+    "label": "Main menu",
+    "features": "Features",
+    "specialties": "Specialties",
+    "pricing": "Pricing",
+    "signIn": "Sign in",
+    "create": "Create your website",
+    "dashboard": "Open your dashboard",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "title": "Your clinic's website and online booking",
+    "lead": "Clinicsy builds your clinic a website in Arabic, German and English, takes patient bookings day and night, and keeps every doctor's calendar in order.",
+    "fact": "14 days free on the Professional plan. No payment card needed.",
+    "start": "Start free trial",
+    "demo": "View live demo"
+  },
+  "sample": {
+    "clinic": "Riverside Dental",
+    "doctor": "Dr. Sara Haddad",
+    "doctor2": "Dr. Jonas Weber",
+    "service": "Check-up and cleaning",
+    "minutes": "{n} min",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "book": "Book 10:30",
+    "patients": [
+      "Lina K.",
+      "Omar S.",
+      "Julia M.",
+      "Ahmad R."
+    ],
+    "services": [
+      "Check-up",
+      "Cleaning",
+      "Filling",
+      "Consultation"
+    ]
+  },
+  "preview": {
+    "title": "See Clinicsy from the inside",
+    "lead": "Switch between the dashboard your team works in and the website your patients book from. Select an appointment to change its status.",
+    "tabs": "Product views",
+    "dashboard": "Dashboard",
+    "site": "Clinic website",
+    "menu": [
+      "Today",
+      "Appointments",
+      "Patients",
+      "Doctors",
+      "Website"
+    ],
+    "today": "Appointments today",
+    "week": "This week",
+    "free": "Free slots today",
+    "time": "Time",
+    "patient": "Patient",
+    "service": "Service",
+    "doctor": "Doctor",
+    "status": "Status",
+    "confirmed": "Confirmed",
+    "pending": "Waiting",
+    "completed": "Done",
+    "confirm": "Confirm",
+    "complete": "Mark as done",
+    "details": "Appointment details",
+    "siteHero": "Healthy teeth for the whole family",
+    "siteSub": "Check-ups, cleanings and treatments in the city centre.",
+    "siteBook": "Book an appointment",
+    "siteServices": "Our services",
+    "siteHours": "Opening hours",
+    "siteHoursText": "Mon–Fri 08:00–18:00",
+    "siteNav": [
+      "About",
+      "Services",
+      "Team",
+      "Contact"
+    ]
+  },
+  "features": {
+    "title": "What Clinicsy does for your clinic",
+    "items": {
+      "website": {
+        "name": "Clinic website",
+        "text": "Pick a template, add your services and doctors, and publish in three languages."
+      },
+      "booking": {
+        "name": "Online booking",
+        "text": "Patients choose a service, a doctor and a free time. One slot can never be booked twice."
+      },
+      "doctors": {
+        "name": "Doctors and staff",
+        "text": "Each doctor has their own hours, services and calendar. Reception sees them all."
+      },
+      "reminders": {
+        "name": "Reminders",
+        "text": "Patients get a confirmation and a reminder by email, with a link to cancel or move."
+      },
+      "stats": {
+        "name": "Statistics",
+        "text": "Bookings per day, the week ahead and each visit's status at a glance."
+      }
+    },
+    "art": {
+      "taken": "Taken",
+      "cancel": "Cancel",
+      "move": "Change time",
+      "reminder": "Reminder: tomorrow at",
+      "week": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ]
+    }
+  },
+  "how": {
+    "title": "How it works",
+    "steps": {
+      "signup": {
+        "name": "Create your account",
+        "text": "Sign up with your email address and confirm it. Your 14-day trial starts right away."
+      },
+      "setup": {
+        "name": "Set up your clinic",
+        "text": "Five short steps: clinic name, first location, first service, first doctor and a website template."
+      },
+      "site": {
+        "name": "Customise your website",
+        "text": "Edit texts, pick colours and turn sections on or off. Nothing goes live before you publish."
+      },
+      "publish": {
+        "name": "Publish",
+        "text": "Your site goes live at your-clinic.clinicsy.com, and patients can book straight away."
+      }
+    },
+    "art": {
+      "email": "Email",
+      "password": "Password",
+      "create": "Create account",
+      "checklist": [
+        "Clinic",
+        "First location",
+        "First service",
+        "First doctor",
+        "Website template"
+      ],
+      "colour": "Colour",
+      "sections": [
+        "Hero",
+        "Services",
+        "Team",
+        "Opening hours"
+      ],
+      "draft": "Draft",
+      "live": "Live",
+      "publish": "Publish"
+    }
+  },
+  "specialties": {
+    "title": "Made for clinics that book by appointment",
+    "lead": "Three specialties come with a ready-made website template. Every other clinic starts from any of the three and adapts it.",
+    "ready": "Ready-made template",
+    "items": {
+      "dental": {
+        "name": "Dental clinics",
+        "text": "Check-ups every six months, cleanings and longer treatments in one calendar."
+      },
+      "derma": {
+        "name": "Dermatology",
+        "text": "Short consultations and follow-up visits, booked online instead of by phone."
+      },
+      "eye": {
+        "name": "Eye clinics",
+        "text": "Eye exams and check-ups, each doctor with their own hours."
+      },
+      "physio": {
+        "name": "Physiotherapy",
+        "text": "Regular sessions with the same therapist, week after week."
+      },
+      "kids": {
+        "name": "Paediatrics",
+        "text": "Parents book check-ups and vaccinations online at any time of day."
+      },
+      "general": {
+        "name": "General practice",
+        "text": "Online slots and bookings taken at the front desk in the same calendar."
+      }
+    }
+  },
+  "templates": {
+    "title": "Choose your website design",
+    "lead": "Each template has its own colours, font and sections. You can switch to another one later from your dashboard.",
+    "choose": "Website templates",
+    "demo": "Open the live demo"
+  },
+  "pricing": {
+    "title": "Compare plans",
+    "lead": "Monthly prices in euros. Every plan includes online booking, the clinic website and email reminders.",
+    "perMonth": "per month",
+    "trial": "Your free trial runs on this plan",
+    "feature": "Included",
+    "choose": "Choose {plan}",
+    "upTo": "up to {n}",
+    "unlimited": "Unlimited",
+    "yes": "Included",
+    "no": "Not included",
+    "empty": "Prices are not available right now. Please try again later.",
+    "rows": {
+      "branches": "Locations",
+      "doctors": "Doctors",
+      "staff": "Team accounts",
+      "website_locales": "Website languages",
+      "custom_domain": "Your own domain",
+      "email_reminders": "Email reminders"
+    },
+    "plans": {
+      "starter": "Starter",
+      "professional": "Professional",
+      "multi_location": "Multi-location"
+    },
+    "details": "See plan details"
+  },
+  "security": {
+    "title": "How we protect your patients' data",
+    "lead": "These are the measures built into Clinicsy today, described as they work.",
+    "items": {
+      "tenant": {
+        "name": "Each clinic kept apart",
+        "text": "The database itself checks that a clinic can only read and change its own records."
+      },
+      "mfa": {
+        "name": "Two-step sign-in",
+        "text": "Staff can protect their account with a code from an authenticator app."
+      },
+      "passwords": {
+        "name": "No readable passwords",
+        "text": "Passwords are stored only as a scrypt hash, and failed sign-ins are limited."
+      },
+      "links": {
+        "name": "Private patient links",
+        "text": "The link in a booking email opens only that appointment and stops working once it is cancelled."
+      },
+      "roles": {
+        "name": "Access by role",
+        "text": "Doctors see their own calendar. Reception and managers get only the rights you give them."
+      },
+      "logs": {
+        "name": "A record of changes",
+        "text": "Important actions are logged, and logs never contain passwords or access tokens."
+      }
+    }
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "plan": {
+        "q": "How does the subscription work?",
+        "a": "You start with 14 days of the Professional plan for free. After that you choose a plan and pay monthly by card through Stripe."
+      },
+      "domain": {
+        "q": "Can I use my own domain?",
+        "a": "Every clinic gets an address like your-clinic.clinicsy.com. On the Professional and Multi-location plans you can connect your own domain once it is verified."
+      },
+      "data": {
+        "q": "Can I move my data?",
+        "a": "You can export each patient's data at any time. Importing from another system is not built in yet, so you add doctors and services during setup."
+      },
+      "cancel": {
+        "q": "How do I cancel?",
+        "a": "Cancel at any time from the billing page in your dashboard. It opens your Stripe customer portal, where the subscription is ended."
+      }
+    }
+  },
+  "close": {
+    "title": "Set up your clinic today",
+    "text": "Create your account, follow the five setup steps and share your booking page with patients.",
+    "start": "Start free trial",
+    "signIn": "Sign in",
+    "dashboard": "Open your dashboard"
+  },
+  "footer": {
+    "about": "Clinic websites, online booking and scheduling.",
+    "product": "Product",
+    "legal": "Legal",
+    "imprint": "Imprint",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "cookies": "Cookie policy",
+    "follow": "Follow us",
+    "language": "Language",
+    "rights": "© {year} Clinicsy. All rights reserved.",
+    "faq": "FAQ",
+    "partners": "Partner programme",
+    "testimonials": "What clinics say",
+    "company": "Company",
+    "contact": "Contact us",
+    "solutions": "Solutions by role",
+    "about_us": "About us",
+    "services": "Services",
+    "support": "Support",
+    "resources": "Resources",
+    "blog": "Blog"
+  }
+}

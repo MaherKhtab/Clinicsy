@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "About Clinicsy",
+    "description": "What Clinicsy builds for clinics, what it leaves out on purpose, and how it handles your clinic's data."
+  },
+  "title": "Software for the people who run a clinic's day",
+  "lead": "Clinicsy gives clinics their website, online booking and calendar in one place, in Arabic, German and English. Here is what we build, what we leave out on purpose, and how we treat your clinic's data.",
+  "problem": {
+    "title": "Why Clinicsy exists",
+    "paragraphs": [
+      "In many clinics a booking lives in three places: a notebook by the phone, a form on the website and the doctor's memory. Times get booked twice, patients wait on the line, and a website in one language turns away part of the neighbourhood.",
+      "Clinicsy puts the website, bookings from every channel and each doctor's calendar on one system. A time shown as free to a patient is really free, and everyone in the clinic sees only the part their work needs."
+    ],
+    "before": "Before",
+    "after": "With Clinicsy",
+    "beforeItems": ["Notebook by the phone", "Website form", "The doctor's memory"],
+    "afterItem": "One calendar"
+  },
+  "principles": {
+    "title": "What we hold to",
+    "lead": "Each of these is how the product works today, not a promise for later.",
+    "items": {
+      "data": { "title": "Each clinic's data stays its own", "text": "The database separates clinics row by row. One clinic's request can't read another clinic's patients, even if the application made a mistake." },
+      "languages": { "title": "Three languages, done properly", "text": "Arabic, German and English, right to left included, for your team and your patients. Patients get their emails in their own language." },
+      "scope": { "title": "No medical records", "text": "Clinicsy handles appointments and contact details. A doctor sees a short administrative note, never a diagnosis: medical records belong in a system built for them." },
+      "rights": { "title": "Patients' rights built in", "text": "Export everything stored about a patient, or erase it, from the patient's page in a few clicks." },
+      "security": { "title": "Safe sign-in, changes on record", "text": "Two-step sign-in is available for every account, and important changes are written to an audit log." },
+      "honest": { "title": "Plain prices, real reviews", "text": "Every plan and its limits are on the pricing page, and nothing is deleted when the trial ends. We publish a review only with a real clinic's written permission." }
+    }
+  },
+  "story": { "title": "How it started" },
+  "team": { "title": "The team" },
+  "place": { "title": "Where we work", "founded": "Founded in {year}" },
+  "close": {
+    "title": "Questions about Clinicsy?",
+    "text": "Write to us, or join the partner programme if you set up clinics for others.",
+    "contact": "Contact us",
+    "partners": "Partner programme"
+  }
+}

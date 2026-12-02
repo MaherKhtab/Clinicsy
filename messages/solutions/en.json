@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "title": "Solutions for every role in the clinic | Clinicsy",
+    "description": "What Clinicsy does for the clinic owner, the front desk, the doctors and the patients."
+  },
+  "title": "One system, four people who use it",
+  "lead": "The owner runs the clinic, reception keeps the day moving, doctors treat and patients book. Each of them sees in Clinicsy only what their work needs.",
+  "jump": "Choose a role",
+  "roles": {
+    "owner": {
+      "tab": "Owner and manager",
+      "title": "For the owner: the clinic set up and under control",
+      "lead": "You decide what the clinic offers, who works in it and what patients see.",
+      "points": [
+        "Set up locations, services, doctors and opening hours, and change them at any time.",
+        "Edit the website's texts and colours, then publish when it's ready.",
+        "Invite your team and give each person a role, or create your own roles.",
+        "Choose your plan and manage payment; managers you invite can't see billing."
+      ]
+    },
+    "reception": {
+      "tab": "Reception",
+      "title": "For reception: every booking in one calendar",
+      "lead": "Online bookings, phone calls and walk-ins land in the same place, so the free times are always right.",
+      "points": [
+        "See every doctor's day side by side and find a patient by name.",
+        "Add bookings taken by phone or at the desk; Clinicsy refuses a time that is already taken.",
+        "Move or cancel an appointment with a reason, and the patient is told by email. Confirm a waiting booking with one click.",
+        "If a colleague changed the same appointment a moment ago, you see their change instead of overwriting it."
+      ]
+    },
+    "doctor": {
+      "tab": "Doctors",
+      "title": "For doctors: your own calendar, nothing else",
+      "lead": "A doctor sees their own appointments only, with what they need for the visit.",
+      "points": [
+        "Open the day and see who is coming, for which service and when.",
+        "Mark a visit as done or as a no-show when it's over.",
+        "Read the short administrative note reception added to the patient.",
+        "Other doctors' appointments stay closed, even if your role is renamed."
+      ]
+    },
+    "patient": {
+      "tab": "Patients",
+      "title": "For patients: book in a minute, any time",
+      "lead": "Your patients book from your website in their language, without calling.",
+      "points": [
+        "Choose a service, a doctor and a free time, in Arabic, German or English.",
+        "Get a confirmation right away and a reminder {reminderHours} hours before the visit.",
+        "Cancel or move the appointment through a private link in the email.",
+        "Family members can book with one shared email address."
+      ]
+    }
+  },
+  "mock": {
+    "website": "Website",
+    "draft": "Draft",
+    "publish": "Publish",
+    "team": "Team",
+    "billing": "Billing",
+    "online": "Online",
+    "phone": "Phone",
+    "desk": "Desk",
+    "taken": "This time is already taken",
+    "my": "My appointments today",
+    "done": "Done",
+    "noShow": "No-show",
+    "note": "Note",
+    "noteText": "Prefers morning appointments",
+    "mail": "Your appointment is confirmed",
+    "manage": "Manage appointment"
+  },
+  "close": {
+    "title": "See it with your own team",
+    "text": "Start the free trial and invite your reception and doctors."
+  }
+}

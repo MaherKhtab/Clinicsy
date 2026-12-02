@@ -1,0 +1,84 @@
+{
+  "nav": { "label": "Ressourcen", "hub": "Ressourcen", "blog": "Blog" },
+  "minutes": "{n} Min. Lesezeit",
+  "read": "Artikel lesen",
+  "hub": {
+    "meta": { "title": "Ressourcen | Clinicsy", "description": "Anleitungen, Artikel und druckbare Checklisten für Einrichtung und Alltag Ihrer Praxis mit Clinicsy." },
+    "title": "Anleitungen und Checklisten für Ihre Praxis mit Clinicsy",
+    "lead": "Schritt-für-Schritt-Anleitungen, Artikel darüber, wie Clinicsy arbeitet, und Checklisten zum Ausdrucken vor Einrichtung und Start. Auf Arabisch, Deutsch und Englisch.",
+    "latest": { "title": "Neueste Artikel und Neuigkeiten", "blog": "Zum Blog" },
+    "guides": { "title": "Tipps und Anleitungen", "lead": "Kurze Anleitungen für die Aufgaben, die Praxen zuerst erledigen." },
+    "downloads": { "title": "Checklisten zum Herunterladen", "lead": "Öffnen, dann drucken oder als PDF speichern.", "open": "Checkliste öffnen", "points": "{n} Punkte" },
+    "faq": {
+      "title": "Fragen zu den Ressourcen",
+      "items": {
+        "free": { "q": "Brauche ich ein Konto, um die Anleitungen zu lesen?", "a": "Nein. Anleitungen, Artikel und Checklisten sind für alle offen." },
+        "pdf": { "q": "Wie speichere ich eine Checkliste als PDF?", "a": "Öffnen Sie die Checkliste, klicken Sie auf „Drucken oder als PDF speichern“ und wählen Sie „Als PDF speichern“ als Drucker." },
+        "languages": { "q": "Gibt es die Artikel in meiner Sprache?", "a": "Jeder Artikel und jede Checkliste erscheint auf Arabisch, Deutsch und Englisch. Die Sprache wechseln Sie unten auf der Seite." },
+        "new": { "q": "Wie erfahre ich von neuen Artikeln?", "a": "Abonnieren Sie auf der Blog-Seite, dann schicken wir Ihnen eine E-Mail, wenn ein neuer Artikel erscheint." },
+        "missing": { "q": "Meine Frage wird hier nicht beantwortet.", "a": "Schauen Sie in die FAQ, oder schreiben Sie dem Support, wir antworten per E-Mail." }
+      }
+    }
+  },
+  "article": {
+    "back": "Alle Ressourcen",
+    "backBlog": "Blog",
+    "published": "Veröffentlicht am {date}",
+    "more": "Weitere Artikel",
+    "guide": "Anleitung",
+    "post": "Blog"
+  },
+  "checklist": {
+    "print": "Drucken oder als PDF speichern",
+    "hint": "Wählen Sie im Druckdialog „Als PDF speichern“, um eine Kopie zu behalten.",
+    "back": "Alle Ressourcen",
+    "footer": "Clinicsy-Checkliste · {url}"
+  },
+  "blog": {
+    "meta": { "title": "Blog | Clinicsy", "description": "Artikel des Clinicsy-Teams über Buchung, Sprachen und den Praxisalltag." },
+    "title": "Der Clinicsy-Blog",
+    "lead": "Wie Clinicsy arbeitet und warum: Buchung, Sprachen und die Details des Praxisalltags.",
+    "recent": { "title": "Neueste Beiträge", "empty": "Noch keine Beiträge." },
+    "insights": { "title": "Einblicke von Fachleuten" },
+    "subscribe": {
+      "title": "Neue Artikel per E-Mail erhalten",
+      "text": "Wir schicken Ihnen eine E-Mail, wenn ein neuer Artikel erscheint. Jede E-Mail enthält einen Link zum Abmelden.",
+      "email": "E-Mail",
+      "consent": "Ich möchte neue Artikel per E-Mail erhalten und stimme der",
+      "privacy": "Datenschutzerklärung zu",
+      "submit": "Abonnieren",
+      "sending": "Wird gesendet…",
+      "doneTitle": "Sehen Sie in Ihr Postfach",
+      "doneText": "Wenn die Adresse abonniert werden kann, ist ein Bestätigungslink unterwegs. Bevor Sie ihn anklicken, senden wir nichts.",
+      "steps": ["Sie geben Ihre E-Mail ein", "Wir senden einen Bestätigungslink", "Sie bestätigen, dann kommen neue Artikel"],
+      "errors": {
+        "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+        "consent": "Bitte stimmen Sie zu, damit wir Ihnen Artikel senden dürfen.",
+        "rate": "Zu viele Anfragen von dieser Verbindung. Bitte versuchen Sie es in einer Stunde erneut.",
+        "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+      }
+    },
+    "confirm": {
+      "meta": "Abonnement bestätigen | Clinicsy",
+      "title": "Abonnement bestätigen",
+      "text": "Klicken Sie auf den Button, um neue Clinicsy-Artikel per E-Mail zu erhalten.",
+      "button": "Abonnement bestätigen",
+      "okTitle": "Sie haben abonniert",
+      "okText": "Neue Artikel kommen per E-Mail. Jede E-Mail enthält einen Link zum Abmelden.",
+      "failTitle": "Dieser Link funktioniert nicht mehr",
+      "failText": "Er wurde schon benutzt oder ist nach 7 Tagen abgelaufen. Abonnieren Sie im Blog erneut, um einen neuen zu erhalten.",
+      "toBlog": "Zum Blog"
+    },
+    "unsubscribe": {
+      "meta": "Abmelden | Clinicsy",
+      "title": "Vom Clinicsy-Blog abmelden",
+      "text": "Ihre E-Mail-Adresse wird sofort aus unserer Liste gelöscht.",
+      "button": "Abmelden",
+      "okTitle": "Sie sind abgemeldet",
+      "okText": "Ihre Adresse wurde gelöscht. Sie erhalten keine E-Mails mehr vom Blog.",
+      "failTitle": "Dieser Link ist ungültig",
+      "failText": "Bitte nutzen Sie den Link aus der neuesten E-Mail, oder schreiben Sie uns, dann entfernen wir Ihre Adresse.",
+      "contact": "Kontakt aufnehmen"
+    }
+  }
+}

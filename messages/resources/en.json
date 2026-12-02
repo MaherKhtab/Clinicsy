@@ -1,0 +1,84 @@
+{
+  "nav": { "label": "Resources", "hub": "Resources", "blog": "Blog" },
+  "minutes": "{n} min read",
+  "read": "Read article",
+  "hub": {
+    "meta": { "title": "Resources | Clinicsy", "description": "Guides, articles and printable checklists for setting up and running your clinic with Clinicsy." },
+    "title": "Guides and checklists for running your clinic on Clinicsy",
+    "lead": "Step-by-step guides, articles about how Clinicsy works, and checklists to print before setup and launch. In Arabic, German and English.",
+    "latest": { "title": "Latest articles and updates", "blog": "Go to the blog" },
+    "guides": { "title": "Tips and guides", "lead": "Short guides for the tasks clinics do first." },
+    "downloads": { "title": "Checklists to download", "lead": "Open one, then print it or save it as a PDF.", "open": "Open checklist", "points": "{n} points" },
+    "faq": {
+      "title": "Questions about resources",
+      "items": {
+        "free": { "q": "Do I need an account to read the guides?", "a": "No. Guides, articles and checklists are open to everyone." },
+        "pdf": { "q": "How do I save a checklist as a PDF?", "a": "Open the checklist, click \"Print or save as PDF\", and choose \"Save as PDF\" as the printer." },
+        "languages": { "q": "Are the articles in my language?", "a": "Every article and checklist is published in Arabic, German and English. Switch the language at the bottom of the page." },
+        "new": { "q": "How do I hear about new articles?", "a": "Subscribe on the blog page and we'll email you when a new article is published." },
+        "missing": { "q": "My question isn't answered here.", "a": "Look in the FAQ, or write to support and we'll answer by email." }
+      }
+    }
+  },
+  "article": {
+    "back": "All resources",
+    "backBlog": "Blog",
+    "published": "Published {date}",
+    "more": "More articles",
+    "guide": "Guide",
+    "post": "Blog"
+  },
+  "checklist": {
+    "print": "Print or save as PDF",
+    "hint": "In the print dialog, choose \"Save as PDF\" to keep a copy.",
+    "back": "All resources",
+    "footer": "Clinicsy checklist · {url}"
+  },
+  "blog": {
+    "meta": { "title": "Blog | Clinicsy", "description": "Articles from the Clinicsy team about booking, languages and running a clinic's day." },
+    "title": "The Clinicsy blog",
+    "lead": "How Clinicsy works and why it works that way: booking, languages and the everyday details of a clinic.",
+    "recent": { "title": "Recent posts", "empty": "No posts yet." },
+    "insights": { "title": "Expert insights" },
+    "subscribe": {
+      "title": "Get new articles by email",
+      "text": "We send you an email when a new article is published. Every email has a link to unsubscribe.",
+      "email": "Email",
+      "consent": "I'd like to receive new articles by email and agree to the",
+      "privacy": "privacy policy",
+      "submit": "Subscribe",
+      "sending": "Sending…",
+      "doneTitle": "Check your inbox",
+      "doneText": "If the address can be subscribed, a confirmation link is on its way. Nothing is sent until you click it.",
+      "steps": ["You enter your email", "We send a confirmation link", "You confirm, then new articles arrive"],
+      "errors": {
+        "email": "Enter a valid email address.",
+        "consent": "Please agree so we can send you articles.",
+        "rate": "Too many requests from this connection. Please try again in an hour.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "confirm": {
+      "meta": "Confirm subscription | Clinicsy",
+      "title": "Confirm your subscription",
+      "text": "Click the button to start receiving new Clinicsy articles by email.",
+      "button": "Confirm subscription",
+      "okTitle": "You're subscribed",
+      "okText": "New articles will arrive by email. Every email has a link to unsubscribe.",
+      "failTitle": "This link doesn't work anymore",
+      "failText": "It was already used or has expired after 7 days. Subscribe again on the blog to get a new one.",
+      "toBlog": "Go to the blog"
+    },
+    "unsubscribe": {
+      "meta": "Unsubscribe | Clinicsy",
+      "title": "Unsubscribe from the Clinicsy blog",
+      "text": "Your email address will be deleted from our list right away.",
+      "button": "Unsubscribe",
+      "okTitle": "You're unsubscribed",
+      "okText": "Your address has been deleted. You won't get any more emails from the blog.",
+      "failTitle": "This link isn't valid",
+      "failText": "Please use the link from the latest email, or write to us and we'll remove your address.",
+      "contact": "Contact us"
+    }
+  }
+}

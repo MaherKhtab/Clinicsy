@@ -1,0 +1,26 @@
+{
+  "meta": { "title": "Tarife und Preise | Clinicsy", "description": "Clinicsy-Tarife für Praxen: Monatspreise, Grenzen für Standorte, Ärzte und Team und was jeder Tarif enthält. {trialDays} Tage kostenlos." },
+  "title": "Tarife und Preise",
+  "lead": "Monatspreise in Euro, bezahlt per Karte über Stripe. Jederzeit im Dashboard kündbar.",
+  "trial": "Jede neue Praxis startet mit {trialDays} kostenlosen Tagen im Professional-Tarif, ohne Zahlungskarte. Ihren Tarif wählen Sie im Dashboard, wenn Sie so weit sind; deshalb startet jeder Button unten dieselbe kostenlose Testphase.",
+  "fit": {
+    "starter": "Für eine Praxis mit kleinem Team",
+    "professional": "Für eine wachsende Praxis mit eigener Domain",
+    "multi_location": "Für Praxen mit mehreren Standorten"
+  },
+  "every": {
+    "title": "In jedem Tarif enthalten",
+    "items": {
+      "site": { "name": "Praxis-Website", "text": "Vorlagen, Ihre Texte und Farben, veröffentlicht unter your-clinic.clinicsy.com." },
+      "booking": { "name": "Online-Terminbuchung", "text": "Patienten wählen Leistung, Arzt und Zeit. Kein Termin kann doppelt gebucht werden." },
+      "emails": { "name": "Bestätigungen und Erinnerungen", "text": "Per E-Mail, mit privatem Link zum Absagen oder Verschieben." },
+      "calendar": { "name": "Ein Kalender für alle Buchungen", "text": "Online-, Telefon- und Empfangsbuchungen im selben Kalender." },
+      "roles": { "name": "Rollen und Zugriff", "text": "Inhaber, Admin, Empfang und Arzt, dazu eigene Rollen." },
+      "security": { "name": "Anmeldung in zwei Schritten", "text": "Mit Code aus einer Authenticator-App, für jedes Teammitglied." },
+      "export": { "name": "Export von Patientendaten", "text": "Daten eines Patienten jederzeit exportieren oder anonymisieren." },
+      "languages": { "name": "Drei Sprachen", "text": "Dashboard auf Arabisch, Deutsch und Englisch." }
+    }
+  },
+  "faq": { "title": "Fragen zur Abrechnung", "all": "Alle Fragen" },
+  "close": { "title": "Starten Sie mit der kostenlosen Testphase", "text": "Richten Sie zuerst Ihre Praxis ein und wählen Sie dann den passenden Tarif." }
+}

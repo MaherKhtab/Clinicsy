@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "title": "Contact | Clinicsy",
+    "description": "Write to the Clinicsy team: questions before signing up, help with your account, billing or a privacy request."
+  },
+  "title": "Contact the Clinicsy team",
+  "lead": "Questions before you sign up, help with your account, billing or a privacy request: write to us and we answer by email.",
+  "before": {
+    "faq": {
+      "name": "Many answers are already written",
+      "text": "Trial, plans, domains, booking and data are covered in the FAQ.",
+      "link": "Read the FAQ"
+    },
+    "partners": {
+      "name": "Agency or IT provider?",
+      "text": "If you set up Clinicsy for clinics, apply to the partner programme instead.",
+      "link": "Partner programme"
+    },
+    "patients": {
+      "name": "Are you a patient?",
+      "text": "Clinicsy doesn't manage your appointment or medical care. Please contact your clinic directly; its details are on its website."
+    }
+  },
+  "email": "Or write to",
+  "form": {
+    "title": "Send a message",
+    "fullName": "Your name",
+    "email": "Email",
+    "clinic": "Clinic",
+    "optional": "optional",
+    "topic": "What is it about?",
+    "topics": {
+      "sales": "A question before signing up",
+      "support": "Help with my account",
+      "billing": "Billing and payment",
+      "privacy": "Privacy or data request",
+      "other": "Something else"
+    },
+    "message": "Your message",
+    "messageHint": "Between 10 and 2000 characters.",
+    "signedIn": "You're signed in, so we've filled in your name and email.",
+    "consent": "I agree that Clinicsy stores these details to answer my message, as described in the",
+    "privacy": "privacy policy",
+    "submit": "Send message",
+    "sending": "Sending…",
+    "doneTitle": "Message sent",
+    "doneText": "Thank you. We'll answer by email.",
+    "again": "Send another message",
+    "errors": {
+      "required": "Please fill in this field.",
+      "email": "Enter a valid email address.",
+      "message": "Please write at least 10 characters.",
+      "consent": "Please agree so we can answer your message.",
+      "rate": "Too many messages from this connection. Please try again in an hour.",
+      "generic": "The message could not be sent. Please try again.",
+      "check": "Please check the highlighted fields.",
+      "choose": "Please choose one."
+    },
+    "software": "Which system should Clinicsy connect with?",
+    "softwareHint": "For example the name of your practice software or calendar.",
+    "teamSize": "How many people work in your clinic?",
+    "teamSizes": {
+      "1": "Just me",
+      "2-5": "2 to 5",
+      "6-15": "6 to 15",
+      "16+": "16 or more"
+    },
+    "callTime": "Which part of the day suits you for the call?",
+    "callTimeHint": "We reply by email to agree on the exact time.",
+    "callTimes": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "afternoon": "Afternoon"
+    },
+    "variants": {
+      "support": {
+        "title": "Your request",
+        "message": "What do you need help with?",
+        "messageHint": "What were you doing, and what happened? Between 10 and 2000 characters.",
+        "submit": "Send to support",
+        "doneTitle": "Request received",
+        "doneText": "Thank you. We'll answer by email."
+      },
+      "integration": {
+        "title": "Your request",
+        "message": "What should the connection do?",
+        "messageHint": "For example: bookings from Clinicsy should appear in our practice system. Between 10 and 2000 characters.",
+        "submit": "Send request",
+        "doneTitle": "Request received",
+        "doneText": "Thank you. We'll reply by email and tell you whether and when it's possible."
+      },
+      "consultation": {
+        "title": "Request a setup call",
+        "message": "Tell us about your clinic",
+        "messageHint": "Specialty, locations and what you'd like to set up first. Between 10 and 2000 characters.",
+        "submit": "Request setup call",
+        "doneTitle": "Request received",
+        "doneText": "Thank you. We'll reply by email to agree on a time for the call."
+      }
+    }
+  }
+}
