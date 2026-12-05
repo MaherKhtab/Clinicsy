@@ -9,8 +9,9 @@ next-env.d.ts
 # Data
 .data/
 
-# Environment variables
+# Environment variables (keep .env.example in Git)
 .env
+.env.local
 .env.*
 !.env.example
 
