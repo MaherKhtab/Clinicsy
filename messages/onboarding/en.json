@@ -1,0 +1,91 @@
+{
+  "meta": "Set up your clinic",
+  "step": "Step {n} of 5",
+  "progress": "Setup progress",
+  "later": "Every step is saved right away. You can change all of it later in Settings.",
+  "next": "Next",
+  "finish": "Finish setup",
+  "pending": "Saving…",
+  "optional": "optional",
+  "steps": {
+    "clinic": { "title": "Clinic", "hint": "Name and web address" },
+    "location": { "title": "Location and hours", "hint": "Where and when patients come" },
+    "service": { "title": "First service", "hint": "What patients can book" },
+    "doctor": { "title": "First doctor", "hint": "Who treats them" },
+    "website": { "title": "Website", "hint": "Its look, then publish" }
+  },
+  "clinic": {
+    "title": "Name your clinic",
+    "lead": "Patients see this name on your website, in booking e-mails and reminders.",
+    "name": "Clinic name",
+    "slug": "Web address",
+    "slugHint": "Lowercase letters, numbers and dashes. Your site: {url}",
+    "timezone": "Time zone",
+    "language": "Website language",
+    "currency": "Currency"
+  },
+  "location": {
+    "title": "Where do patients come?",
+    "lead": "Your first location and its opening hours. Patients can only book inside these hours.",
+    "name": "Location name",
+    "address": "Street address",
+    "city": "City",
+    "phone": "Phone",
+    "hours": "Opening hours",
+    "closed": "Closed",
+    "from": "From",
+    "to": "To",
+    "break": "Break",
+    "addBreak": "Add break",
+    "removeBreak": "Remove break",
+    "open": "Open on {day}",
+    "copy": "Copy Monday to Tuesday–Friday"
+  },
+  "service": {
+    "title": "What can patients book?",
+    "lead": "Add one service now. You add the rest later under Services.",
+    "name": "Service name",
+    "duration": "Duration (min)",
+    "preset": "{n} min",
+    "buffer": "Break after (min)",
+    "bufferHint": "Time to get the room ready before the next patient.",
+    "price": "Price ({currency})",
+    "priceHint": "Leave it empty to hide the price on your website."
+  },
+  "doctor": {
+    "title": "Who treats patients?",
+    "lead": "Add the first doctor. Patients choose a doctor when they book.",
+    "name": "Full name",
+    "honorific": "Title",
+    "honorificPlaceholder": "Dr.",
+    "specialty": "Specialty",
+    "services": "Offers these services"
+  },
+  "website": {
+    "title": "Choose your website's look",
+    "lead": "Your clinic's name, services, doctors and hours fill the template. You edit the texts later.",
+    "template": "Template",
+    "publish": "Publish the website when I finish",
+    "publishHint": "Patients can book online right away.",
+    "verify": "Confirm your e-mail address first to publish. Until then your website stays a draft."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "check": "Please check the highlighted fields.",
+    "slug_taken": "This web address is already taken. Try another one.",
+    "PLAN_LIMIT": "Your plan does not allow more of these.",
+    "RATE_LIMITED": "Too many attempts. Please wait a moment.",
+    "FORBIDDEN": "Your role cannot change this. Ask the clinic owner.",
+    "field": {
+      "default": "Check this value.",
+      "name": "Enter at least 2 characters.",
+      "displayName": "Enter at least 2 characters.",
+      "slug": "Use 3–40 lowercase letters, numbers or dashes, not at the start or end.",
+      "reserved_slug": "This address is reserved. Choose another one.",
+      "durationMinutes": "Between 5 and 480 minutes.",
+      "bufferMinutes": "Between 0 and 120 minutes.",
+      "priceCents": "Enter a price of 0 or more.",
+      "rows": "Check the opening hours: each day needs a start before its end."
+    }
+  }
+}

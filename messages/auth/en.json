@@ -1,0 +1,100 @@
+{
+  "home": "Clinicsy home",
+  "language": "Language",
+  "pending": "Please wait…",
+  "side": {
+    "title": "Your clinic's website and calendar in one place",
+    "lead": "Patients book online at any hour. Your team sees every appointment the moment it is made.",
+    "trial": "{days} days free, no card needed",
+    "points": {
+      "site": "A website for your clinic, live in minutes",
+      "booking": "Online booking that only shows free times",
+      "reminders": "E-mail reminders so fewer patients miss their visit"
+    },
+    "today": "Today's appointments",
+    "confirmed": "Confirmed",
+    "new": "New",
+    "rows": [
+      { "time": "09:00", "name": "Lina K.", "service": "Check-up" },
+      { "time": "10:30", "name": "Omar S.", "service": "Cleaning" },
+      { "time": "11:15", "name": "Julia M.", "service": "Consultation" }
+    ]
+  },
+  "fields": {
+    "fullName": "Full name",
+    "email": "E-mail",
+    "password": "Password",
+    "newPassword": "New password",
+    "code": "Code from your app or a recovery code",
+    "passwordHint": "At least 10 characters, including a letter and a number.",
+    "codeHint": "Open your authenticator app and enter the 6-digit code."
+  },
+  "login": {
+    "meta": "Sign in",
+    "title": "Sign in to Clinicsy",
+    "lead": "Open your clinic's calendar, patients and website.",
+    "submit": "Sign in",
+    "forgot": "Forgot password?",
+    "noAccount": "No account yet?",
+    "create": "Create account",
+    "resetDone": "Password changed. Sign in with your new password.",
+    "verified": "E-mail confirmed. Thank you!"
+  },
+  "signup": {
+    "meta": "Create account",
+    "title": "Create your Clinicsy account",
+    "lead": "Next you set up your clinic: name, hours, services and doctors.",
+    "submit": "Create account",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "terms": "By creating an account you accept our <terms>terms</terms> and <privacy>privacy policy</privacy>."
+  },
+  "forgot": {
+    "meta": "Reset password",
+    "title": "Reset your password",
+    "lead": "Enter the e-mail of your account and we send you a link to choose a new password.",
+    "submit": "Send reset link",
+    "sentTitle": "Check your inbox",
+    "sent": "If an account exists for this e-mail, a reset link is on its way. It works for one hour.",
+    "back": "Back to sign in"
+  },
+  "reset": {
+    "meta": "New password",
+    "title": "Choose a new password",
+    "lead": "After saving you sign in with the new password.",
+    "submit": "Save password",
+    "request": "Request a new link"
+  },
+  "mfa": {
+    "meta": "Security code",
+    "title": "Enter your security code",
+    "lead": "Your account is protected with two-factor authentication.",
+    "submit": "Verify",
+    "back": "Use another account"
+  },
+  "verify": {
+    "meta": "Confirm e-mail",
+    "okTitle": "E-mail confirmed",
+    "okText": "Thank you. You can now publish your website, invite staff and pay online.",
+    "continue": "Go to your clinic",
+    "badTitle": "This link no longer works",
+    "badText": "The link is invalid or has expired. Sign in and send a new confirmation link from your account.",
+    "signIn": "Sign in"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "check": "Please check the highlighted fields.",
+    "RATE_LIMITED": "Too many attempts. Please wait a moment.",
+    "INVALID_TOKEN": "This link is invalid or has expired.",
+    "UNAUTHENTICATED": "Invalid e-mail or password.",
+    "email_taken": "An account with this e-mail already exists.",
+    "invalid_code": "This code is not valid. Please try again.",
+    "too_many_codes": "Too many attempts. Please wait 15 minutes.",
+    "field": {
+      "fullName": "Enter your full name (at least 2 characters).",
+      "email": "Enter a valid e-mail address.",
+      "password": "At least 10 characters, including a letter and a number.",
+      "code": "Enter the code from your app or a recovery code."
+    }
+  }
+}

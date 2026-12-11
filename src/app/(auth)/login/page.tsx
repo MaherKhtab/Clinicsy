@@ -1,29 +1,35 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Field } from "@/components/ui";
-import { getI18n } from "@/lib/i18n/server";
-import { formMessages } from "@/lib/i18n/messages";
+import { getTranslations } from "next-intl/server";
+import { AuthForm } from "@/features/auth/auth-form";
+import { authTexts } from "@/features/auth/texts";
+import { AuthTitle, notice, textLink } from "@/features/auth/title";
 import { signInAction } from "../actions";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("auth.login"))("meta") };
+}
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; reset?: string; verified?: string }> }) {
   const sp = await searchParams;
-  const i18n = await getI18n();
-  const { t } = i18n;
+  const { t, errors, pending, fields } = await authTexts();
   return (
     <>
-      <h1 className="mb-4 text-xl font-semibold">{t("auth.login")}</h1>
-      {sp.reset && <p className="alert-success mb-3">{t("auth.resetDone")}</p>}
-      {sp.verified && <p className="alert-success mb-3">{t("auth.verified")}</p>}
-      <ActionForm action={signInAction} messages={formMessages(i18n)}>
-        <input type="hidden" name="next" value={sp.next ?? "/app"} />
-        <Field label={t("auth.email")} name="email"><input id="email" name="email" type="email" required autoComplete="email" className="input" /></Field>
-        <Field label={t("auth.password")} name="password"><input id="password" name="password" type="password" required autoComplete="current-password" className="input" /></Field>
-        <SubmitButton className="btn-primary w-full">{t("auth.login")}</SubmitButton>
-      </ActionForm>
-      <div className="mt-4 flex justify-between text-sm">
-        <Link className="btn-link" href="/forgot-password">{t("auth.forgot")}</Link>
-        <Link className="btn-link" href="/signup">{t("auth.signup")}</Link>
-      </div>
+      <AuthTitle title={t("login.title")} lead={t("login.lead")} />
+      {sp.reset && <p role="status" className={notice}>{t("login.resetDone")}</p>}
+      {sp.verified && <p role="status" className={notice}>{t("login.verified")}</p>}
+      <AuthForm
+        action={signInAction}
+        hidden={{ next: sp.next ?? "/app" }}
+        fields={[{ ...fields.email(), autoFocus: true }, fields.password(false)]}
+        submit={t("login.submit")}
+        pending={pending}
+        errors={errors}
+        footer={<Link href="/forgot-password" className={`${textLink} justify-self-start`}>{t("login.forgot")}</Link>}
+      />
+      <p className="mt-8 border-t border-line pt-6 text-muted">
+        {t("login.noAccount")} <Link href="/signup" className={textLink}>{t("login.create")}</Link>
+      </p>
     </>
   );
 }

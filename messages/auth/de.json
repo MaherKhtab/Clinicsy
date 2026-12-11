@@ -1,0 +1,100 @@
+{
+  "home": "Clinicsy Startseite",
+  "language": "Sprache",
+  "pending": "Bitte warten…",
+  "side": {
+    "title": "Webseite und Kalender Ihrer Praxis an einem Ort",
+    "lead": "Patienten buchen rund um die Uhr online. Ihr Team sieht jeden Termin, sobald er gebucht ist.",
+    "trial": "{days} Tage kostenlos, keine Karte nötig",
+    "points": {
+      "site": "Eine Webseite für Ihre Praxis, in Minuten online",
+      "booking": "Online-Buchung, die nur freie Zeiten zeigt",
+      "reminders": "E-Mail-Erinnerungen, damit weniger Termine ausfallen"
+    },
+    "today": "Termine heute",
+    "confirmed": "Bestätigt",
+    "new": "Neu",
+    "rows": [
+      { "time": "09:00", "name": "Lina K.", "service": "Kontrolle" },
+      { "time": "10:30", "name": "Omar S.", "service": "Reinigung" },
+      { "time": "11:15", "name": "Julia M.", "service": "Beratung" }
+    ]
+  },
+  "fields": {
+    "fullName": "Vollständiger Name",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "newPassword": "Neues Passwort",
+    "code": "Code aus der App oder ein Wiederherstellungscode",
+    "passwordHint": "Mindestens 10 Zeichen, mit Buchstabe und Zahl.",
+    "codeHint": "Öffnen Sie Ihre Authenticator-App und geben Sie den 6-stelligen Code ein."
+  },
+  "login": {
+    "meta": "Anmelden",
+    "title": "Bei Clinicsy anmelden",
+    "lead": "Öffnen Sie Kalender, Patienten und Webseite Ihrer Praxis.",
+    "submit": "Anmelden",
+    "forgot": "Passwort vergessen?",
+    "noAccount": "Noch kein Konto?",
+    "create": "Konto erstellen",
+    "resetDone": "Passwort geändert. Melden Sie sich mit dem neuen Passwort an.",
+    "verified": "E-Mail bestätigt. Danke!"
+  },
+  "signup": {
+    "meta": "Konto erstellen",
+    "title": "Ihr Clinicsy-Konto erstellen",
+    "lead": "Danach richten Sie Ihre Praxis ein: Name, Zeiten, Leistungen und Ärzte.",
+    "submit": "Konto erstellen",
+    "haveAccount": "Bereits registriert?",
+    "signIn": "Anmelden",
+    "terms": "Mit dem Erstellen des Kontos akzeptieren Sie unsere <terms>AGB</terms> und die <privacy>Datenschutzerklärung</privacy>."
+  },
+  "forgot": {
+    "meta": "Passwort zurücksetzen",
+    "title": "Passwort zurücksetzen",
+    "lead": "Geben Sie die E-Mail Ihres Kontos ein. Wir senden Ihnen einen Link für ein neues Passwort.",
+    "submit": "Link senden",
+    "sentTitle": "Prüfen Sie Ihr Postfach",
+    "sent": "Falls ein Konto mit dieser E-Mail existiert, ist ein Link unterwegs. Er gilt eine Stunde.",
+    "back": "Zurück zur Anmeldung"
+  },
+  "reset": {
+    "meta": "Neues Passwort",
+    "title": "Neues Passwort wählen",
+    "lead": "Nach dem Speichern melden Sie sich mit dem neuen Passwort an.",
+    "submit": "Passwort speichern",
+    "request": "Neuen Link anfordern"
+  },
+  "mfa": {
+    "meta": "Sicherheitscode",
+    "title": "Sicherheitscode eingeben",
+    "lead": "Ihr Konto ist mit Zwei-Faktor-Authentifizierung geschützt.",
+    "submit": "Bestätigen",
+    "back": "Anderes Konto verwenden"
+  },
+  "verify": {
+    "meta": "E-Mail bestätigen",
+    "okTitle": "E-Mail bestätigt",
+    "okText": "Danke. Sie können jetzt Ihre Webseite veröffentlichen, Mitarbeiter einladen und online bezahlen.",
+    "continue": "Zu Ihrer Praxis",
+    "badTitle": "Dieser Link funktioniert nicht mehr",
+    "badText": "Der Link ist ungültig oder abgelaufen. Melden Sie sich an und senden Sie in Ihrem Konto einen neuen Bestätigungslink.",
+    "signIn": "Anmelden"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "check": "Bitte prüfen Sie die markierten Felder.",
+    "RATE_LIMITED": "Zu viele Versuche. Bitte kurz warten.",
+    "INVALID_TOKEN": "Dieser Link ist ungültig oder abgelaufen.",
+    "UNAUTHENTICATED": "E-Mail oder Passwort ist falsch.",
+    "email_taken": "Für diese E-Mail existiert bereits ein Konto.",
+    "invalid_code": "Dieser Code ist ungültig. Bitte erneut versuchen.",
+    "too_many_codes": "Zu viele Versuche. Bitte 15 Minuten warten.",
+    "field": {
+      "fullName": "Geben Sie Ihren vollständigen Namen ein (mindestens 2 Zeichen).",
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "password": "Mindestens 10 Zeichen, mit Buchstabe und Zahl.",
+      "code": "Geben Sie den Code aus der App oder einen Wiederherstellungscode ein."
+    }
+  }
+}

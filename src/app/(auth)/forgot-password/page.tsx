@@ -1,19 +1,31 @@
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Field } from "@/components/ui";
-import { getI18n } from "@/lib/i18n/server";
-import { formMessages } from "@/lib/i18n/messages";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { AuthForm } from "@/features/auth/auth-form";
+import { authTexts } from "@/features/auth/texts";
+import { AuthTitle, textLink } from "@/features/auth/title";
 import { forgotPasswordAction } from "../actions";
 
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("auth.forgot"))("meta") };
+}
+
 export default async function ForgotPage() {
-  const i18n = await getI18n();
-  const { t } = i18n;
+  const { t, errors, pending, fields } = await authTexts();
   return (
     <>
-      <h1 className="mb-4 text-xl font-semibold">{t("auth.forgot")}</h1>
-      <ActionForm action={forgotPasswordAction} messages={formMessages(i18n, "auth.resetSent")}>
-        <Field label={t("auth.email")} name="email"><input id="email" name="email" type="email" required className="input" /></Field>
-        <SubmitButton className="btn-primary w-full">{t("auth.resetRequest")}</SubmitButton>
-      </ActionForm>
+      <AuthTitle title={t("forgot.title")} lead={t("forgot.lead")} />
+      <AuthForm
+        action={forgotPasswordAction}
+        fields={[{ ...fields.email(), autoFocus: true }]}
+        submit={t("forgot.submit")}
+        pending={pending}
+        errors={errors}
+        done={{ title: t("forgot.sentTitle"), text: t("forgot.sent"), link: { href: "/login", label: t("forgot.back") } }}
+      />
+      <p className="mt-8 border-t border-line pt-6">
+        <Link href="/login" className={textLink}>{t("forgot.back")}</Link>
+      </p>
     </>
   );
 }

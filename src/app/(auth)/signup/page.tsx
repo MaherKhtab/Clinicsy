@@ -1,26 +1,40 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Field } from "@/components/ui";
-import { getI18n } from "@/lib/i18n/server";
-import { formMessages } from "@/lib/i18n/messages";
+import { getLocale, getTranslations } from "next-intl/server";
+import { AuthForm } from "@/features/auth/auth-form";
+import { authTexts } from "@/features/auth/texts";
+import { AuthTitle, textLink } from "@/features/auth/title";
 import { signUpAction } from "../actions";
 
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("auth.signup"))("meta") };
+}
+
+/** /signup → signUpAction → /onboarding. */
 export default async function SignupPage() {
-  const i18n = await getI18n();
-  const { t, locale } = i18n;
+  const [{ t, errors, pending, fields }, locale] = await Promise.all([authTexts(), getLocale()]);
   return (
     <>
-      <h1 className="mb-4 text-xl font-semibold">{t("auth.signup")}</h1>
-      <ActionForm action={signUpAction} messages={formMessages(i18n)}>
-        <input type="hidden" name="locale" value={locale} />
-        <Field label={t("auth.fullName")} name="fullName"><input id="fullName" name="fullName" required minLength={2} autoComplete="name" className="input" /></Field>
-        <Field label={t("auth.email")} name="email"><input id="email" name="email" type="email" required autoComplete="email" className="input" /></Field>
-        <Field label={t("auth.password")} name="password" hint={t("auth.passwordHint")}>
-          <input id="password" name="password" type="password" required minLength={10} autoComplete="new-password" className="input" />
-        </Field>
-        <SubmitButton className="btn-primary w-full">{t("auth.signup")}</SubmitButton>
-      </ActionForm>
-      <p className="mt-4 text-sm">{t("auth.haveAccount")} <Link className="btn-link" href="/login">{t("auth.login")}</Link></p>
+      <AuthTitle title={t("signup.title")} lead={t("signup.lead")} />
+      <AuthForm
+        action={signUpAction}
+        hidden={{ locale }}
+        fields={[{ ...fields.fullName(), autoFocus: true }, fields.email(), fields.password(true)]}
+        submit={t("signup.submit")}
+        pending={pending}
+        errors={errors}
+        footer={
+          <p className="text-sm leading-relaxed text-muted">
+            {t.rich("signup.terms", {
+              terms: (c) => <Link href="/legal#terms" className={textLink}>{c}</Link>,
+              privacy: (c) => <Link href="/legal#privacy" className={textLink}>{c}</Link>,
+            })}
+          </p>
+        }
+      />
+      <p className="mt-8 border-t border-line pt-6 text-muted">
+        {t("signup.haveAccount")} <Link href="/login" className={textLink}>{t("signup.signIn")}</Link>
+      </p>
     </>
   );
 }

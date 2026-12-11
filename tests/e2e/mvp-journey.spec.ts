@@ -55,14 +55,13 @@ test("owner onboarding → public booking → calendar → patient cancels", asy
   expect(link, "verification e-mail with link").toBeTruthy();
   const verifyUrl = new URL(link!);
   await page.goto(verifyUrl.pathname + verifyUrl.search);
-  await expect(page.locator(".alert-success")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "E-mail confirmed" })).toBeVisible();
   await page.goto("/onboarding");
 
   // --- step 1: clinic
   await page.getByLabel("Name").fill("E2E Dental");
   await page.getByLabel("Web address").fill(slug);
-  await page.getByLabel("Template").selectOption("dental");
-  await page.getByLabel("Language").selectOption("de"); // public site default language
+  await page.getByLabel("Website language").selectOption("de"); // public site default language
   await page.getByRole("button", { name: "Next", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/app/${slug}/onboarding`));
 
@@ -84,6 +83,7 @@ test("owner onboarding → public booking → calendar → patient cancels", asy
 
   // --- step 5: template + publish
   await expect(page.getByText("Step 5 of 5")).toBeVisible();
+  await page.getByText("Dental clinic", { exact: true }).click();
   await page.getByRole("button", { name: "Finish setup", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/app/${slug}\\?welcome=1`));
   await expect(page.getByText("Your clinic is ready!")).toBeVisible();

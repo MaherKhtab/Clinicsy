@@ -1,0 +1,91 @@
+{
+  "meta": "Praxis einrichten",
+  "step": "Schritt {n} von 5",
+  "progress": "Fortschritt der Einrichtung",
+  "later": "Jeder Schritt wird sofort gespeichert. Alles lässt sich später unter Einstellungen ändern.",
+  "next": "Weiter",
+  "finish": "Einrichtung abschließen",
+  "pending": "Wird gespeichert…",
+  "optional": "optional",
+  "steps": {
+    "clinic": { "title": "Praxis", "hint": "Name und Webadresse" },
+    "location": { "title": "Standort und Zeiten", "hint": "Wo und wann Patienten kommen" },
+    "service": { "title": "Erste Leistung", "hint": "Was Patienten buchen können" },
+    "doctor": { "title": "Erste Ärztin / erster Arzt", "hint": "Wer behandelt" },
+    "website": { "title": "Webseite", "hint": "Aussehen, dann veröffentlichen" }
+  },
+  "clinic": {
+    "title": "Wie heißt Ihre Praxis?",
+    "lead": "Patienten sehen diesen Namen auf Ihrer Webseite, in Buchungs-E-Mails und Erinnerungen.",
+    "name": "Name der Praxis",
+    "slug": "Webadresse",
+    "slugHint": "Kleinbuchstaben, Zahlen und Bindestriche. Ihre Seite: {url}",
+    "timezone": "Zeitzone",
+    "language": "Sprache der Webseite",
+    "currency": "Währung"
+  },
+  "location": {
+    "title": "Wo kommen Patienten hin?",
+    "lead": "Ihr erster Standort und seine Öffnungszeiten. Patienten können nur innerhalb dieser Zeiten buchen.",
+    "name": "Bezeichnung des Standorts",
+    "address": "Straße und Hausnummer",
+    "city": "Ort",
+    "phone": "Telefon",
+    "hours": "Öffnungszeiten",
+    "closed": "Geschlossen",
+    "from": "Von",
+    "to": "Bis",
+    "break": "Pause",
+    "addBreak": "Pause hinzufügen",
+    "removeBreak": "Pause entfernen",
+    "open": "Geöffnet am {day}",
+    "copy": "Montag für Dienstag–Freitag übernehmen"
+  },
+  "service": {
+    "title": "Was können Patienten buchen?",
+    "lead": "Legen Sie jetzt eine Leistung an. Weitere fügen Sie später unter Leistungen hinzu.",
+    "name": "Bezeichnung der Leistung",
+    "duration": "Dauer (Min.)",
+    "preset": "{n} Min.",
+    "buffer": "Pause danach (Min.)",
+    "bufferHint": "Zeit, um den Raum für den nächsten Patienten vorzubereiten.",
+    "price": "Preis ({currency})",
+    "priceHint": "Leer lassen, um den Preis auf der Webseite nicht zu zeigen."
+  },
+  "doctor": {
+    "title": "Wer behandelt die Patienten?",
+    "lead": "Legen Sie die erste Ärztin oder den ersten Arzt an. Patienten wählen bei der Buchung.",
+    "name": "Vollständiger Name",
+    "honorific": "Titel",
+    "honorificPlaceholder": "Dr.",
+    "specialty": "Fachrichtung",
+    "services": "Bietet diese Leistungen an"
+  },
+  "website": {
+    "title": "Wählen Sie das Aussehen Ihrer Webseite",
+    "lead": "Name, Leistungen, Ärzte und Zeiten Ihrer Praxis füllen die Vorlage. Die Texte bearbeiten Sie später.",
+    "template": "Vorlage",
+    "publish": "Webseite beim Abschließen veröffentlichen",
+    "publishHint": "Patienten können sofort online buchen.",
+    "verify": "Bestätigen Sie zuerst Ihre E-Mail-Adresse, um zu veröffentlichen. Bis dahin bleibt die Webseite ein Entwurf."
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "check": "Bitte prüfen Sie die markierten Felder.",
+    "slug_taken": "Diese Webadresse ist bereits vergeben. Versuchen Sie eine andere.",
+    "PLAN_LIMIT": "Ihr Tarif erlaubt davon nicht mehr.",
+    "RATE_LIMITED": "Zu viele Versuche. Bitte kurz warten.",
+    "FORBIDDEN": "Ihre Rolle darf das nicht ändern. Fragen Sie die Praxisinhaberin oder den Praxisinhaber.",
+    "field": {
+      "default": "Bitte prüfen Sie diesen Wert.",
+      "name": "Mindestens 2 Zeichen.",
+      "displayName": "Mindestens 2 Zeichen.",
+      "slug": "3–40 Kleinbuchstaben, Zahlen oder Bindestriche, nicht am Anfang oder Ende.",
+      "reserved_slug": "Diese Adresse ist reserviert. Bitte eine andere wählen.",
+      "durationMinutes": "Zwischen 5 und 480 Minuten.",
+      "bufferMinutes": "Zwischen 0 und 120 Minuten.",
+      "priceCents": "Geben Sie einen Preis von 0 oder mehr ein.",
+      "rows": "Prüfen Sie die Öffnungszeiten: Der Beginn muss vor dem Ende liegen."
+    }
+  }
+}
