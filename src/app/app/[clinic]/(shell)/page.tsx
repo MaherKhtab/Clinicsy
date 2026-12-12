@@ -1,59 +1,80 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ArrowUpRight, CalendarCheck2, CalendarRange, CheckCircle2, Globe } from "lucide-react";
+import { eq } from "drizzle-orm";
+import { CheckCircle2, MessageCircle } from "lucide-react";
 import { can } from "@/modules/rbac/policy";
-import { listAppointments } from "@/modules/appointments/service";
-import { addDaysISO, formatInTimeZone, localDate, zonedToUtc } from "@/lib/time";
-import { subdomainUrl } from "@/modules/domains/service";
-import type { DictKey } from "@/lib/i18n/dictionaries";
+import { getEntitlements } from "@/modules/billing/entitlements";
+import { requireUser } from "@/modules/auth/session";
+import { withTenant } from "@/lib/db/tenant";
+import { websiteConfigs } from "@/lib/db/schema";
+import { cn } from "@/lib/utils";
 import { cta } from "@/features/marketing/home/ui";
 import { pageContext } from "@/app/app/[clinic]/_page";
-
-/** Same tones as before (STATUS_TONE), in the colours of the sign-in pages. */
-const STATUS_STYLE = {
-  pending: "bg-warn text-warn-ink",
-  confirmed: "bg-sky text-ink",
-  cancelled: "bg-bad text-bad-ink",
-  completed: "bg-good text-good-ink",
-  no_show: "bg-ground text-muted border border-line",
-} as const;
+import { WHATSAPP_NUMBER, siteStatus, whatsappHref } from "./home";
+import { DomainArt, SiteArt } from "./home-art";
 
 const enter = (i: number) => ({ "--i": i }) as CSSProperties;
 
-function Tile({ title, icon, i, children }: { title: string; icon: ReactNode; i: number; children: ReactNode }) {
+function TaskCard({ i, art, title, text, action }: { i: number; art: ReactNode; title: string; text: string; action: ReactNode }) {
   return (
-    <section className="motion-safe:fy-enter rounded-2xl border border-line bg-paper p-5" style={enter(i)}>
-      <h2 className="flex items-center gap-2.5 font-medium text-muted">
-        <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sky text-primary">{icon}</span>
-        {title}
-      </h2>
-      <div className="mt-4">{children}</div>
+    <section className="motion-safe:fy-enter flex flex-col rounded-3xl border border-line bg-paper p-3" style={enter(i)}>
+      <div className="grid h-44 place-items-center overflow-hidden rounded-2xl bg-ground">{art}</div>
+      <div className="flex flex-1 flex-col px-3 pt-4 pb-2">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <p className="mt-1.5 max-w-[46ch] leading-relaxed text-muted">{text}</p>
+        <div className="mt-auto flex justify-end pt-6">{action}</div>
+      </div>
     </section>
   );
 }
 
-export default async function OverviewPage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<{ welcome?: string }> }) {
-  const { ctx, t, base } = await pageContext(params);
-  const sp = await searchParams;
-  const tz = ctx.clinic.timezone;
-  const today = localDate(new Date(), tz);
-  const appts = can(ctx, "appointments.read")
-    ? await listAppointments(ctx, { from: zonedToUtc(today, "00:00", tz), to: zonedToUtc(addDaysISO(today, 7), "00:00", tz) })
-    : [];
-  const upcoming = appts.filter((a) => a.status === "confirmed" || a.status === "pending");
-  const todays = upcoming.filter((a) => localDate(a.startsAt, tz) === today);
-  const site = subdomainUrl(ctx.clinic.slug);
+/** Clinic home: site status, welcome, and the first tasks (spec 2026-12-12-clinic-home-design.md). */
+export default async function HomePage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<{ welcome?: string }> }) {
+  const [{ ctx, t, base }, user, sp] = await Promise.all([pageContext(params), requireUser(), searchParams]);
+  const { ent, published } = await withTenant(ctx, async (tx) => {
+    const [cfg] = await tx.select({ v: websiteConfigs.publishedVersionId }).from(websiteConfigs).where(eq(websiteConfigs.clinicId, ctx.clinicId));
+    return { ent: await getEntitlements(tx, ctx.clinicId), published: !!cfg?.v };
+  });
+  const status = siteStatus(ent, published);
+  const wa = whatsappHref(WHATSAPP_NUMBER);
   const step = Math.min(ctx.clinic.onboardingStep, 5);
+
+  const statusAction =
+    status === "unpaid" && can(ctx, "billing.manage") ? { href: `${base}/billing`, label: t("home.activate") }
+    : status === "locked" && can(ctx, "website.edit") ? { href: `${base}/website`, label: t("home.publish") }
+    : null;
 
   return (
     <div className="text-ink">
-      <header className="motion-safe:fy-enter mb-8">
-        <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance">{ctx.clinic.name}</h1>
-        <a href={site} target="_blank" rel="noreferrer" dir="ltr"
-          className="mt-2 inline-flex items-center gap-1 rounded-md text-primary underline-offset-4 hover:underline">
-          {site.replace(/^https?:\/\//, "")}
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
+      <div className="motion-safe:fy-enter mb-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-paper px-4 py-3" data-testid="site-status">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex items-center gap-2 font-medium">
+            <span className={cn("size-2.5 rounded-full", status === "open" ? "bg-good-ink" : "bg-bad-ink")} aria-hidden="true" />
+            {t(status === "open" ? "home.open" : "home.locked")}
+          </span>
+          {statusAction && (
+            <Link href={statusAction.href} className="rounded-full bg-ink px-3.5 py-1.5 text-sm font-semibold text-paper transition-[translate,opacity] hover:-translate-y-px hover:opacity-90 active:translate-y-0">
+              {statusAction.label}
+            </Link>
+          )}
+        </div>
+        <div className="flex items-center gap-3 text-sm">
+          <span className="text-muted">{t("home.question")}</span>
+          {wa ? (
+            <a href={wa} target="_blank" rel="noreferrer" className={cta("quiet", "min-h-9 gap-1.5 px-3.5 text-sm")}>
+              <MessageCircle className="size-4" aria-hidden="true" />{t("home.whatsapp")}
+            </a>
+          ) : (
+            <button type="button" disabled title={t("home.whatsappSoon")} className={cta("quiet", "min-h-9 gap-1.5 px-3.5 text-sm")}>
+              <MessageCircle className="size-4" aria-hidden="true" />{t("home.whatsapp")}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <header className="motion-safe:fy-enter mb-6" style={enter(1)}>
+        <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance">{t("home.welcome", { name: user.fullName })}</h1>
+        <p className="mt-2 max-w-[60ch] text-lg text-muted">{t("home.lead")}</p>
       </header>
 
       {sp.welcome && (
@@ -64,60 +85,27 @@ export default async function OverviewPage({ params, searchParams }: { params: P
       )}
 
       {!ctx.clinic.onboardingCompletedAt && can(ctx, "settings.manage") && (
-        <div className="motion-safe:fy-enter mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper p-5" style={enter(1)}>
+        <div className="motion-safe:fy-enter mb-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-paper p-5" style={enter(2)}>
           <div className="min-w-0 flex-1">
             <p className="font-medium">{t("onb.title")} — {t("onb.step", { n: step })}</p>
             <div className="mt-3 flex max-w-xs gap-1.5" aria-hidden="true">
-              {[1, 2, 3, 4, 5].map((n) => (
-                <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? "bg-primary" : "bg-sky"}`} />
-              ))}
+              {[1, 2, 3, 4, 5].map((n) => <span key={n} className={`h-1.5 flex-1 rounded-full ${n <= step ? "bg-primary" : "bg-sky"}`} />)}
             </div>
           </div>
           <Link href={`${base}/onboarding`} className={cta("primary")}>{t("onb.resume")}</Link>
         </div>
       )}
 
-      <div className="grid gap-4 md:grid-cols-3">
-        <Tile title={t("appt.today")} icon={<CalendarCheck2 className="size-4" aria-hidden="true" />} i={2}>
-          <p className="text-4xl font-semibold tabular-nums" data-testid="today-count">{todays.length}</p>
-        </Tile>
-        <Tile title={t("nav.appointments")} icon={<CalendarRange className="size-4" aria-hidden="true" />} i={3}>
-          <p className="text-4xl font-semibold tabular-nums">{upcoming.length}</p>
-          <p className="mt-1 text-sm text-muted">7d</p>
-        </Tile>
-        <Tile title={t("nav.website")} icon={<Globe className="size-4" aria-hidden="true" />} i={4}>
-          <Link href={`${base}/website`} className={cta("quiet", "min-h-10 px-4")}>{t("web.editor")}</Link>
-        </Tile>
+      <div className="grid gap-4 md:grid-cols-2">
+        {can(ctx, "website.edit") && (
+          <TaskCard i={3} art={<SiteArt />} title={t("home.site.title")} text={t("home.site.text")}
+            action={<Link href={`${base}/website`} className={cta("quiet", "min-h-10 rounded-full px-4")}>{t("home.site.cta")}</Link>} />
+        )}
+        {can(ctx, "website.publish") && (
+          <TaskCard i={4} art={<DomainArt />} title={t("home.domain.title")} text={t("home.domain.text")}
+            action={<Link href={`${base}/domains`} className={cta("quiet", "min-h-10 rounded-full px-4")}>{t("home.domain.cta")}</Link>} />
+        )}
       </div>
-
-      {can(ctx, "appointments.read") && (
-        <section className="motion-safe:fy-enter mt-4 rounded-2xl border border-line bg-paper p-5 shadow-[0_30px_60px_-40px_color-mix(in_oklab,var(--ink)_60%,transparent)]" style={enter(5)}>
-          <h2 className="text-lg font-semibold">{t("nav.appointments")}</h2>
-          {upcoming.length === 0 ? (
-            <div className="mt-4 rounded-xl border border-dashed border-line bg-ground p-8 text-center text-muted" data-state="empty">
-              <p>{t("state.empty")}</p>
-            </div>
-          ) : (
-            <div className="mt-4 overflow-x-auto">
-              <table className="w-full border-separate border-spacing-y-2 text-start text-sm">
-                <tbody>
-                  {upcoming.slice(0, 15).map((a) => (
-                    <tr key={a.id} className="bg-ground">
-                      <td className="rounded-s-xl px-3 py-2.5 font-medium whitespace-nowrap tabular-nums">{formatInTimeZone(a.startsAt, tz, "EEE dd.MM HH:mm")}</td>
-                      <td className="px-3 py-2.5"><Link className="font-medium text-primary underline-offset-4 hover:underline" href={`${base}/appointments/${a.id}`}>{a.patientName}</Link></td>
-                      <td className="px-3 py-2.5 text-muted">{a.serviceName}</td>
-                      <td className="px-3 py-2.5 text-muted">{a.doctorName}</td>
-                      <td className="rounded-e-xl px-3 py-2.5">
-                        <span className={`inline-block rounded-full px-2.5 py-1 text-xs font-medium ${STATUS_STYLE[a.status]}`}>{t(`status.${a.status}` as DictKey)}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </section>
-      )}
     </div>
   );
 }

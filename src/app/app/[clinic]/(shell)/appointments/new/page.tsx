@@ -1,66 +1,42 @@
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { BookingFields } from "@/components/booking-fields";
-import { Card, EmptyState, Field, NoPermission, PageHeader } from "@/components/ui";
-import { can } from "@/modules/rbac/policy";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { EmptyState, NoPermission } from "@/components/ui";
+import { can, scopedDoctorId } from "@/modules/rbac/policy";
 import { listBranches } from "@/modules/branches/service";
 import { listServices } from "@/modules/services/service";
 import { listDoctors } from "@/modules/doctors/service";
-import { listPatients } from "@/modules/patients/service";
-import { DATE_RE, localDate } from "@/lib/time";
 import { pageContext } from "@/app/app/[clinic]/_page";
 import { staffBookAction } from "@/app/app/[clinic]/actions";
+import { NewForm } from "@/features/clinic-appointments/new-form";
 
-export default async function NewAppointmentPage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<{ date?: string; patientId?: string }> }) {
-  const { slug, ctx, t, i18n, msgs } = await pageContext(params);
+/** New appointment in the workspace look, booked through the real staffBookAction (spec 2026-12-12-clinic-appointments-design.md). */
+export default async function NewAppointmentPage({ params }: { params: Promise<{ clinic: string }> }) {
+  const { slug, ctx, t, i18n, msgs, base } = await pageContext(params);
   if (!can(ctx, "appointments.create")) return <NoPermission text={t("state.noPermission")} />;
-  const sp = await searchParams;
-  const [branches, services, doctors, patients] = await Promise.all([
-    listBranches(ctx, { activeOnly: true }), listServices(ctx), listDoctors(ctx),
-    can(ctx, "patients.read") ? listPatients(ctx) : Promise.resolve([]),
-  ]);
-  const activeServices = services.filter((s) => s.isActive);
-  if (!branches.length || !activeServices.length) return <EmptyState text={t("state.empty")} />;
-  const date = sp.date && DATE_RE.test(sp.date) ? sp.date : localDate(new Date(), ctx.clinic.timezone);
+  const [branches, services, doctors] = await Promise.all([listBranches(ctx, { activeOnly: true }), listServices(ctx), listDoctors(ctx)]);
+  const own = scopedDoctorId(ctx);
+  const activeDoctors = doctors.filter((d) => d.isActive && (!own || d.id === own));
+  const active = services.filter((s) => s.isActive);
+  if (!branches.length || !active.length) return <EmptyState text={t("state.empty")} />;
+  const k = (key: string) => t(`ap.form.${key}` as Parameters<typeof t>[0]);
 
   return (
-    <>
-      <PageHeader title={t("appt.new")} />
-      <Card>
-        <ActionForm action={staffBookAction.bind(null, slug)} messages={msgs}>
-          <BookingFields
-            endpoint={`/api/app/${slug}/slots`}
-            branches={branches.map((b) => ({ id: b.id, name: b.name }))}
-            services={activeServices.map((s) => ({ id: s.id, name: s.name, durationMinutes: s.durationMinutes, doctorIds: doctors.filter((d) => d.serviceIds.includes(s.id)).map((d) => d.id) }))}
-            doctors={doctors.filter((d) => d.isActive).map((d) => ({ id: d.id, name: d.displayName }))}
-            timezone={branches[0]!.timezone}
-            intlLocale={i18n.intl}
-            initialDate={date}
-            labels={{
-              branch: t("appt.branch"), service: t("appt.service"), doctor: t("appt.doctor"), anyDoctor: t("appt.anyDoctor"),
-              date: t("common.date"), slots: t("appt.slots"), loading: t("common.loading"), empty: t("appt.noSlots"), error: t("state.error"),
-            }}
-          />
-          <fieldset className="space-y-3 rounded border border-slate-200 p-3">
-            <legend className="px-1 text-sm font-medium">{t("appt.patient")}</legend>
-            {patients.length > 0 && (
-              <Field label={t("appt.existingPatient")} name="patientId">
-                <select id="patientId" name="patientId" className="input" defaultValue={sp.patientId ?? ""}>
-                  <option value="">—</option>
-                  {patients.map((p) => <option key={p.id} value={p.id}>{p.fullName}{p.email ? ` · ${p.email}` : ""}</option>)}
-                </select>
-              </Field>
-            )}
-            <p className="text-sm text-slate-600">{t("appt.newPatient")}</p>
-            <div className="grid gap-3 sm:grid-cols-3">
-              <Field label={t("auth.fullName")} name="fullName"><input id="fullName" name="fullName" className="input" /></Field>
-              <Field label={t("common.email")} name="email"><input id="email" name="email" type="email" className="input" /></Field>
-              <Field label={t("common.phone")} name="phone"><input id="phone" name="phone" className="input" /></Field>
-            </div>
-          </fieldset>
-          <Field label={t("appt.note")} name="patientNote"><textarea id="patientNote" name="patientNote" maxLength={500} className="input" /></Field>
-          <SubmitButton>{t("appt.book")}</SubmitButton>
-        </ActionForm>
-      </Card>
-    </>
+    <div className="@container text-ink">
+      <Breadcrumbs label={t("ap.list")} parent={{ href: `${base}/appointments`, text: t("ap.title") }} current={t("ap.new")} />
+      <h1 className="mt-2 mb-6 text-3xl font-semibold">{t("ap.new")}</h1>
+      <NewForm
+        slug={slug} action={staffBookAction.bind(null, slug)} msgs={msgs} intlLocale={i18n.intl} canFind={can(ctx, "patients.read")}
+        branches={branches.map((b) => ({ id: b.id, name: b.name, timezone: b.timezone }))}
+        services={active.map((s) => ({ id: s.id, name: s.name, doctorIds: activeDoctors.filter((d) => d.serviceIds.includes(s.id)).map((d) => d.id) }))}
+        doctors={activeDoctors.map((d) => ({ id: d.id, name: d.displayName }))}
+        texts={{
+          where: k("where"), branch: k("branch"), service: k("service"), doctor: k("doctor"), anyDoctor: k("anyDoctor"), when: k("when"),
+          date: k("date"), slots: k("slots"), loading: k("loading"), empty: k("noSlots"), error: k("slotError"),
+          patient: k("patient"), find: k("find"), findHint: k("findHint"), noMatch: k("noMatch"), picked: k("picked"), change: k("change"),
+          newPatient: k("newPatient"), name: k("name"), email: k("email"), phone: k("phone"), channel: k("channel"),
+          channels: { staff: t("ap.source.staff"), phone: t("ap.source.phone"), desk: t("ap.source.desk") },
+          note: k("note"), hold: k("hold"), soon: t("ap.soon"), book: k("book"),
+        }}
+      />
+    </div>
   );
 }

@@ -4,7 +4,7 @@ import type { DictKey } from "./dictionaries";
 
 const CODES = [
   "VALIDATION", "FORBIDDEN", "NOT_FOUND", "CONFLICT", "SLOT_UNAVAILABLE", "PLAN_LIMIT", "RATE_LIMITED",
-  "INVALID_TOKEN", "UNAUTHENTICATED", "BILLING_NOT_CONFIGURED", "email_taken", "slug_taken", "email_not_verified", "invalid_code", "too_many_codes", "cannot_grant_permissions", "role_in_use",
+  "INVALID_TOKEN", "UNAUTHENTICATED", "BILLING_NOT_CONFIGURED", "email_taken", "slug_taken", "email_not_verified", "invalid_code", "too_many_codes", "cannot_grant_permissions", "role_in_use", "in_past", "slot_required",
 ] as const;
 
 export function formMessages(i18n: I18n, success?: DictKey): FormMessages {

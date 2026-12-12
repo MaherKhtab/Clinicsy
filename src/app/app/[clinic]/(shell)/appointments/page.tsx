@@ -1,141 +1,184 @@
+import { CalendarDays, ChevronLeft, ChevronRight, Download, Plus } from "lucide-react";
 import Link from "next/link";
-import { Badge, Card, EmptyState, NoPermission, PageHeader, STATUS_TONE } from "@/components/ui";
-import { can } from "@/modules/rbac/policy";
+import { NoPermission } from "@/components/ui";
+import { button } from "@/components/ui/button";
+import { Empty } from "@/components/ui/panel";
+import { cn } from "@/lib/utils";
+import { paginate } from "@/lib/url";
+import { addDaysISO, localDate, zonedToUtc } from "@/lib/time";
+import { pageContext } from "@/app/app/[clinic]/_page";
+import { can, scopedDoctorId } from "@/modules/rbac/policy";
 import { listAppointments, searchAppointments } from "@/modules/appointments/service";
 import { listDoctors } from "@/modules/doctors/service";
-import { addDaysISO, DATE_RE, formatInTimeZone, formatLocal, localDate, weekdayOf, zonedToUtc } from "@/lib/time";
-import type { DictKey } from "@/lib/i18n/dictionaries";
-import { pageContext } from "@/app/app/[clinic]/_page";
+import { listServices } from "@/modules/services/service";
+import { listBranches } from "@/modules/branches/service";
+import { shortName } from "@/modules/dashboard/service";
+import { formats } from "@/features/clinic-dashboard/format";
+import { StatusBadge, type ApptStatus } from "@/features/clinic-dashboard/status";
+import { Filters, SearchBox } from "@/features/clinic-appointments/list-tools";
+import { PAGE_SIZE, PERIODS, STATUSES, apHref, dayRange, filterRows, parseApQuery, type ApRow } from "@/features/clinic-appointments/query";
+import { readApSearch } from "./search";
 
-type SP = { date?: string; view?: string; doctor?: string; q?: string };
+type Search = Record<string, string | string[] | undefined>;
+const tab = (on: boolean) => cn("flex min-h-11 grow items-center justify-center gap-2 rounded-full px-4 whitespace-nowrap transition-colors sm:grow-0", on ? "bg-primary font-medium text-on-primary" : "text-muted hover:bg-sky/60 hover:text-ink active:bg-sky");
+const soon = "inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-full border border-field px-4 text-muted opacity-70";
 
-/** Monday of the week containing `date` (ISO weeks, as used in DE/EU). */
-function mondayOf(date: string) {
-  const wd = weekdayOf(date);
-  return addDaysISO(date, wd === 0 ? -6 : 1 - wd);
-}
-
-export default async function AppointmentsPage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<SP> }) {
-  const { ctx, t, i18n, base } = await pageContext(params);
+/** Appointments list in the workspace look, on the real backend (spec 2026-12-12-clinic-appointments-design.md). */
+export default async function AppointmentsPage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<Search> }) {
+  const [{ slug, ctx, t, i18n, base }, sp, search] = await Promise.all([pageContext(params), searchParams, readApSearch()]);
   if (!can(ctx, "appointments.read")) return <NoPermission text={t("state.noPermission")} />;
   const tz = ctx.clinic.timezone;
-  const sp = await searchParams;
-  const view = sp.view === "week" ? "week" : "day";
-  const date = sp.date && DATE_RE.test(sp.date) ? sp.date : localDate(new Date(), tz);
-  const doctors = (await listDoctors(ctx)).filter((d) => d.isActive && (ctx.roleKey !== "doctor" || d.id === ctx.doctorId));
-  const doctorFilter = sp.doctor && doctors.some((d) => d.id === sp.doctor) ? sp.doctor : undefined;
-  const q = sp.q?.trim() ?? "";
+  const f = formats(i18n.intl, tz);
+  const today = localDate(new Date(), tz);
+  const q = parseApQuery(sp);
+  const listBase = `${base}/appointments`;
+  const doctorOnly = scopedDoctorId(ctx) !== null;
+  const fullNames = can(ctx, "patients.read");
+  const [from, to] = dayRange(q, today);
 
-  const start = view === "week" ? mondayOf(date) : date;
-  const days = view === "week" ? Array.from({ length: 7 }, (_, i) => addDaysISO(start, i)) : [date];
-  const from = zonedToUtc(start, "00:00", tz);
-  const to = zonedToUtc(addDaysISO(start, days.length), "00:00", tz);
-  const [appts, results] = await Promise.all([
-    listAppointments(ctx, { from, to, doctorId: doctorFilter }),
-    q.length >= 2 ? searchAppointments(ctx, q) : Promise.resolve(null),
+  const [doctors, services, branches, raw] = await Promise.all([
+    doctorOnly ? null : listDoctors(ctx),
+    listServices(ctx),
+    listBranches(ctx),
+    search ? searchAppointments(ctx, search, 50) : listAppointments(ctx, { from: zonedToUtc(from, "00:00", tz), to: zonedToUtc(addDaysISO(to, 1), "00:00", tz) }),
   ]);
-
-  const qs = (over: Partial<SP>) => {
-    const p = new URLSearchParams();
-    const merged = { view, date, doctor: doctorFilter, ...over };
-    for (const [k, v] of Object.entries(merged)) if (v) p.set(k, v);
-    return `?${p}`;
-  };
-  const step = view === "week" ? 7 : 1;
-  const dayFmt = new Intl.DateTimeFormat(i18n.intl, { timeZone: tz, weekday: "short", day: "2-digit", month: "2-digit" });
-  const columns = doctorFilter ? doctors.filter((d) => d.id === doctorFilter) : doctors;
-
-  const apptCard = (a: (typeof appts)[number], showDoctor: boolean) => (
-    <Link key={a.id} href={`${base}/appointments/${a.id}`} className={`block rounded border p-2 text-sm hover:border-teal-600 ${a.status === "cancelled" ? "opacity-50" : ""}`}>
-      <div className="flex justify-between gap-2">
-        <strong>{formatInTimeZone(a.startsAt, tz, "HH:mm")}–{formatInTimeZone(a.endsAt, tz, "HH:mm")}</strong>
-        <Badge tone={STATUS_TONE[a.status]}>{t(`status.${a.status}` as DictKey)}</Badge>
-      </div>
-      <div>{a.patientName}</div>
-      <div className="text-slate-500">{a.serviceName}{showDoctor ? ` · ${a.doctorName}` : ""}</div>
-    </Link>
-  );
+  // listAppointments / searchAppointments return names, not service (and for search, branch) ids: matched by name.
+  const idOf = (list: { id: string; name: string }[], name: string) => list.find((x) => x.name === name)?.id;
+  const rows: ApRow[] = (raw as (typeof raw[number] & { endsAt?: Date; branchId?: string })[]).map((a) => ({
+    id: a.id, startsAt: a.startsAt, endsAt: a.endsAt ?? null, status: a.status, doctorId: a.doctorId,
+    doctorName: a.doctorName, serviceName: a.serviceName, branchName: a.branchName, patientName: a.patientName,
+    serviceId: idOf(services, a.serviceName), branchId: a.branchId ?? idOf(branches, a.branchName),
+  }));
+  const found = filterRows(rows, q);
+  const result = paginate(found.rows, q.page, PAGE_SIZE);
+  const filtered = Boolean(q.from || q.to || q.doctor || q.service || q.branch || q.status);
+  const custom = Boolean(q.from || q.to);
+  const cell = "min-w-0 @min-[46rem]:table-cell @min-[46rem]:border-t @min-[46rem]:border-line/50 @min-[46rem]:py-3 @min-[46rem]:pe-4 @min-[46rem]:align-middle";
+  const minutes = (r: ApRow) => (r.endsAt ? Math.round((r.endsAt.getTime() - r.startsAt.getTime()) / 60000) : null);
 
   return (
-    <>
-      <PageHeader
-        title={t("nav.appointments")}
-        subtitle={view === "week"
-          ? `${dayFmt.format(zonedToUtc(days[0]!, "12:00", tz))} – ${dayFmt.format(zonedToUtc(days[6]!, "12:00", tz))}`
-          : new Intl.DateTimeFormat(i18n.intl, { timeZone: tz, dateStyle: "full" }).format(zonedToUtc(date, "12:00", tz))}
-        actions={can(ctx, "appointments.create") ? <Link className="btn-primary" href={`${base}/appointments/new?date=${date}`}>{t("appt.new")}</Link> : null}
-      />
-
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <div className="flex overflow-hidden rounded-md border border-slate-300" role="group">
-          <Link href={qs({ view: "day" })} aria-current={view === "day" ? "page" : undefined} className={`px-3 py-2 text-sm ${view === "day" ? "bg-slate-800 text-white" : "bg-white"}`}>{t("appt.day")}</Link>
-          <Link href={qs({ view: "week" })} aria-current={view === "week" ? "page" : undefined} className={`px-3 py-2 text-sm ${view === "week" ? "bg-slate-800 text-white" : "bg-white"}`}>{t("appt.week")}</Link>
+    <div className="@container text-ink" data-testid="ap-list">
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div>
+          <h1 className="text-3xl font-semibold">{t("ap.title")}</h1>
+          <p className="text-muted">{t("ap.zone", { zone: tz })}</p>
         </div>
-        <Link className="btn-secondary" href={qs({ date: addDaysISO(date, -step) })}>{t(view === "week" ? "appt.prevWeek" : "appt.prev")}</Link>
-        <Link className="btn-secondary" href={qs({ date: undefined })}>{t("appt.today")}</Link>
-        <Link className="btn-secondary" href={qs({ date: addDaysISO(date, step) })}>{t(view === "week" ? "appt.nextWeek" : "appt.next")}</Link>
-        {doctors.length > 1 && (
-          <form className="flex gap-2">
-            <input type="hidden" name="view" value={view} />
-            <input type="hidden" name="date" value={date} />
-            <select name="doctor" defaultValue={doctorFilter ?? ""} className="input" aria-label={t("appt.doctor")}>
-              <option value="">{t("appt.allDoctors")}</option>
-              {doctors.map((d) => <option key={d.id} value={d.id}>{d.displayName}</option>)}
-            </select>
-            <button className="btn-secondary">{t("common.search")}</button>
-          </form>
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <Link href={`${listBase}/calendar`} className={button("quiet", "grow rounded-full")}><CalendarDays aria-hidden className="size-5" strokeWidth={1.75} />{t("ap.calendar")}</Link>
+          {can(ctx, "appointments.create") && <Link href={`${listBase}/new`} className={button("primary", "grow rounded-full")}><Plus aria-hidden className="size-5" />{t("ap.new")}</Link>}
+        </div>
+      </header>
+
+      <div className="mt-6 grid gap-4">
+        <SearchBox key={search} slug={slug} value={search} texts={{ label: t("ap.search.label"), submit: t("ap.search.submit"), clear: t("ap.search.clear") }} />
+        {!search && (
+          <nav aria-label={t("ap.period.label")} className="flex flex-wrap gap-1">
+            {PERIODS.map((p) => (
+              <Link key={p} scroll={false} href={apHref(listBase, q, { period: p, from: "", to: "" })} aria-current={!custom && q.period === p ? "true" : undefined} className={tab(!custom && q.period === p)}>
+                {t(`ap.period.${p}`)}
+              </Link>
+            ))}
+          </nav>
         )}
-        <form className="ms-auto flex gap-2" role="search">
-          <input name="q" defaultValue={q} minLength={2} maxLength={100} placeholder={t("appt.searchHint")} className="input w-72" />
-          <button className="btn-secondary">{t("common.search")}</button>
-        </form>
+        <Filters
+          base={listBase} query={q}
+          doctors={doctors?.filter((d) => d.isActive).map((d) => ({ id: d.id, name: d.displayName })) ?? null}
+          services={services.filter((s) => s.isActive).map((s) => ({ id: s.id, name: s.name }))}
+          branches={branches.map((b) => ({ id: b.id, name: b.name }))}
+          texts={{ label: t("ap.filter.label"), from: t("ap.period.from"), to: t("ap.period.to"), any: t("ap.filter.any"), doctor: t("ap.filter.doctor"), service: t("ap.filter.service"), branch: t("ap.filter.branch") }}
+        />
       </div>
 
-      {results && (
-        <Card title={`${t("common.search")}: “${q}”`} className="mb-4">
-          {results.length === 0 ? <EmptyState text={t("state.empty")} /> : (
-            <table className="table" data-testid="search-results">
-              <tbody>
-                {results.map((r) => (
-                  <tr key={r.id}>
-                    <td className="whitespace-nowrap">{formatLocal(r.startsAt, tz, i18n.intl)}</td>
-                    <td><Link className="btn-link" href={`${base}/appointments/${r.id}`}>{r.patientName}</Link></td>
-                    <td>{r.serviceName}</td><td>{r.doctorName}</td>
-                    <td><Badge tone={STATUS_TONE[r.status]}>{t(`status.${r.status}` as DictKey)}</Badge></td>
-                  </tr>
-                ))}
+      <section aria-labelledby="found" className="mt-5 rounded-[20px] bg-paper p-5 shadow-[0_8px_24px_-16px_rgb(14_28_47/.25)] sm:p-6">
+        <nav aria-label={t("ap.filter.status")} className="-mx-1 flex flex-wrap gap-1">
+          <Link scroll={false} href={apHref(listBase, q, { status: "" })} aria-current={!q.status ? "true" : undefined} className={tab(!q.status)}>
+            {t("ap.filter.any")} <span className="tabular-nums">{f.n(found.all)}</span>
+          </Link>
+          {STATUSES.map((s) => (
+            <Link key={s} scroll={false} href={apHref(listBase, q, { status: s })} aria-current={q.status === s ? "true" : undefined} className={tab(q.status === s)}>
+              {t(`status.${s}`)} <span className="tabular-nums">{f.n(found.counts[s])}</span>
+            </Link>
+          ))}
+        </nav>
+        <div className="mt-5 mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <div>
+            <h2 id="found" data-testid="ap-found" aria-live="polite" className="text-lg font-semibold">{t("ap.found", { n: f.n(result.total) })}</h2>
+            <p className="text-muted">{search ? t("ap.search.on", { q: search }) : t("ap.range", { from: f.short(from), to: f.short(to) })}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            {filtered && (
+              <Link scroll={false} href={apHref(listBase, q, { from: "", to: "", doctor: "", service: "", branch: "", status: "" })} className="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline">
+                {t("ap.filter.reset")}
+              </Link>
+            )}
+            {can(ctx, "patients.read") && (
+              <span aria-disabled="true" title={t("ap.soon")} className={soon}>
+                <Download aria-hidden className="size-5" strokeWidth={1.75} />{t("ap.export")}
+                <span className="rounded-full bg-warn px-2 py-0.5 text-xs font-medium text-warn-ink">{t("ap.soon")}</span>
+              </span>
+            )}
+          </div>
+        </div>
+
+        {result.total === 0 ? <Empty>{t(filtered || search ? "ap.empty.filtered" : "ap.empty.none")}</Empty> : (
+          <div className="@container">
+            <table className="block w-full @min-[46rem]:table">
+              <thead className="sr-only @min-[46rem]:not-sr-only @min-[46rem]:table-header-group">
+                <tr>
+                  {(["time", "patient", "service", "doctor", "status"] as const).map((c) => <th key={c} scope="col" className="pe-4 pb-2 text-start text-sm font-normal text-muted">{t(`ap.col.${c}`)}</th>)}
+                  <th scope="col"><span className="sr-only">{t("ap.details")}</span></th>
+                </tr>
+              </thead>
+              <tbody className="block @min-[46rem]:table-row-group">
+                {result.rows.map((a) => {
+                  const day = localDate(a.startsAt, tz);
+                  const name = fullNames ? a.patientName : shortName(a.patientName);
+                  const m = minutes(a);
+                  return (
+                    <tr key={a.id} className="relative grid grid-cols-[5.5rem_minmax(0,1fr)] gap-y-0.5 border-t border-line/50 py-4 transition-colors hover:bg-sky/25 @min-[46rem]:table-row @min-[46rem]:border-0">
+                      <td className={cn(cell, "row-span-3")}>
+                        <span className="block text-lg leading-tight font-semibold tabular-nums">{f.time(a.startsAt)}</span>
+                        <span className="block text-sm whitespace-nowrap text-muted">{day === today ? t("ap.today") : f.short(day)}</span>
+                      </td>
+                      <th scope="row" className={cn(cell, "text-start font-normal")}>
+                        <Link href={`${listBase}/${a.id}`} aria-label={t("ap.open", { name })} className="font-medium after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary">
+                          <bdi>{name}</bdi>
+                        </Link>
+                      </th>
+                      <td className={cn(cell, "col-start-2")}>
+                        <bdi>{a.serviceName}</bdi>
+                        {m !== null && <span className="ms-2 text-sm text-muted @min-[46rem]:ms-0 @min-[46rem]:block">{t("ap.minutes", { n: m })}</span>}
+                      </td>
+                      <td className={cn(cell, "col-start-2")}>
+                        <bdi>{a.doctorName}</bdi>
+                        {branches.length > 1 && <bdi className="ms-2 text-sm text-muted @min-[46rem]:ms-0 @min-[46rem]:block">{a.branchName}</bdi>}
+                      </td>
+                      <td className={cn(cell, "col-start-2")}><StatusBadge value={a.status as ApptStatus} t={t} /></td>
+                      <td className={cn(cell, "col-start-2 pt-2 @min-[46rem]:pe-0 @min-[46rem]:text-end")}>
+                        <Link href={`${listBase}/${a.id}`} tabIndex={-1} aria-hidden className="relative z-10 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-field px-4 text-sm font-medium whitespace-nowrap transition-colors hover:bg-sky active:bg-sky">
+                          {t("ap.details")}<ChevronRight className="size-4 rtl:-scale-x-100" />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
-          )}
-        </Card>
-      )}
-
-      {view === "day" ? (
-        appts.length === 0 ? <EmptyState text={t("state.empty")} /> : (
-          <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${Math.max(columns.length, 1)}, minmax(220px, 1fr))` }} data-testid="calendar">
-            {columns.map((d) => (
-              <div key={d.id} className="card">
-                <h2 className="mb-3 font-medium">{d.title ? `${d.title} ` : ""}{d.displayName}</h2>
-                <div className="space-y-2">{appts.filter((a) => a.doctorId === d.id).map((a) => apptCard(a, false))}</div>
-              </div>
-            ))}
           </div>
-        )
-      ) : (
-        <div className="grid gap-3 overflow-x-auto" style={{ gridTemplateColumns: "repeat(7, minmax(150px, 1fr))" }} data-testid="calendar-week">
-          {days.map((d) => {
-            const items = appts.filter((a) => localDate(a.startsAt, tz) === d);
-            return (
-              <div key={d} className={`card p-3 ${d === localDate(new Date(), tz) ? "ring-2 ring-teal-600" : ""}`}>
-                <Link href={qs({ view: "day", date: d })} className="mb-2 block text-sm font-medium hover:underline">{dayFmt.format(zonedToUtc(d, "12:00", tz))}</Link>
-                <div className="space-y-2">
-                  {items.length === 0 ? <p className="text-xs text-slate-400">—</p> : items.map((a) => apptCard(a, !doctorFilter))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      )}
-    </>
+        )}
+
+        {result.pages > 1 && (
+          <nav aria-label={t("ap.found", { n: f.n(result.total) })} className="mt-4 flex items-center justify-center gap-3">
+            <Link aria-disabled={result.page <= 1} href={apHref(listBase, q, { page: Math.max(1, result.page - 1) })} className={cn("grid size-11 place-items-center rounded-full ring-1 ring-line/60 hover:bg-sky", result.page <= 1 && "pointer-events-none opacity-40")}>
+              <ChevronLeft aria-hidden className="size-5 rtl:-scale-x-100" />
+            </Link>
+            <span dir="ltr" className="tabular-nums">{f.n(result.page)} / {f.n(result.pages)}</span>
+            <Link aria-disabled={result.page >= result.pages} href={apHref(listBase, q, { page: Math.min(result.pages, result.page + 1) })} className={cn("grid size-11 place-items-center rounded-full ring-1 ring-line/60 hover:bg-sky", result.page >= result.pages && "pointer-events-none opacity-40")}>
+              <ChevronRight aria-hidden className="size-5 rtl:-scale-x-100" />
+            </Link>
+          </nav>
+        )}
+      </section>
+    </div>
   );
 }

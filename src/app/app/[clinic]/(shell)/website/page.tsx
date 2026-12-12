@@ -11,6 +11,8 @@ import { withTenant } from "@/lib/db/tenant";
 import { formatLocal } from "@/lib/time";
 import { subdomainUrl } from "@/modules/domains/service";
 import { pageContext } from "@/app/app/[clinic]/_page";
+import { siteStatus } from "../home";
+import { LockCard } from "./lock-card";
 import { applyTemplateAction, publishAction, restoreVersionAction, saveDraftAction } from "@/app/app/[clinic]/actions";
 
 export default async function WebsitePage({ params }: { params: Promise<{ clinic: string }> }) {
@@ -19,6 +21,7 @@ export default async function WebsitePage({ params }: { params: Promise<{ clinic
   const [state, ent] = await Promise.all([getEditorState(ctx), withTenant(ctx, (tx) => getEntitlements(tx, ctx.clinicId))]);
   const canPublish = can(ctx, "website.publish");
   const live = subdomainUrl(ctx.clinic.slug);
+  const siteOpen = siteStatus(ent, !!state.publishedVersionId) === "open";
   return (
     <>
       <PageHeader
@@ -28,6 +31,17 @@ export default async function WebsitePage({ params }: { params: Promise<{ clinic
           <a className="btn-secondary" href={`/site/${ctx.clinic.slug}?preview=1`} target="_blank" rel="noreferrer">{t("web.preview")}</a>
           {state.publishedAt && <a className="btn-secondary" href={live} target="_blank" rel="noreferrer">{t("web.viewLive")}</a>}
         </>}
+      />
+      <LockCard
+        open={siteOpen}
+        previewHref={`/app/${slug}/website/locked-preview`}
+        texts={{
+          title: t("lock.title"), lead: t("lock.lead"),
+          status: t(siteOpen ? "home.open" : "home.locked"),
+          password: t("lock.password"), show: t("lock.show"), save: t("lock.save"),
+          toggle: t(siteOpen ? "lock.lock" : "lock.activate"),
+          preparing: t("lock.preparing"), preview: t("lock.preview"),
+        }}
       />
       <div className="grid gap-4 xl:grid-cols-4">
         <div className="xl:col-span-3">

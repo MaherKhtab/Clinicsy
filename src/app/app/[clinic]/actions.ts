@@ -15,7 +15,7 @@ import {
 } from "@/modules/branches/service";
 import { createDoctor, setDoctorActive, updateDoctor } from "@/modules/doctors/service";
 import { createService, setServiceActive, updateService } from "@/modules/services/service";
-import { createPatient, erasePatient, updatePatient } from "@/modules/patients/service";
+import { createPatient, erasePatient, listPatients, updatePatient } from "@/modules/patients/service";
 import { bookByStaff, cancelByStaff, rescheduleByStaff, setStatusByStaff } from "@/modules/appointments/service";
 import { inviteStaff, revokeInvitation, setMemberStatus } from "@/modules/memberships/service";
 import { createRole, deleteRole, setMemberRole, updateRole } from "@/modules/rbac/roles";
@@ -23,6 +23,8 @@ import { applyTemplate, publish, restoreVersion, saveDraft } from "@/modules/web
 import { addDomain, removeDomain, verifyDomain } from "@/modules/domains/service";
 import { createCheckoutSession, createPortalSession } from "@/modules/billing/service";
 import { AppError } from "@/lib/errors";
+import { cookies } from "next/headers";
+import { bookingFromForm, cancelFromForm, rescheduleFromForm, apSearchValue } from "./appointment-input";
 import type { PlanKey } from "@/lib/db/schema";
 
 async function ctxFor(slug: string) {
@@ -242,6 +244,31 @@ export async function erasePatientAction(slug: string, patientId: string, _: Act
 }
 
 // ----- appointments ---------------------------------------------------------
+function revalidateAppointments(slug: string, id: string) {
+  revalidatePath(`${base(slug)}/appointments/${id}`);
+  revalidatePath(`${base(slug)}/appointments`);
+  revalidatePath(`${base(slug)}/appointments/calendar`);
+}
+
+/** Appointment search text: kept in a short-lived cookie, never in the URL, because it is often a patient's name. */
+export async function apSearchAction(slug: string, text: string): Promise<void> {
+  await ctxFor(slug);
+  const value = apSearchValue(text);
+  const jar = await cookies();
+  const path = `${base(slug)}/appointments`;
+  if (value) jar.set("clinicsy_ap_search", value, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path, maxAge: 1800 });
+  else jar.delete({ name: "clinicsy_ap_search", path });
+}
+
+/** Patient picker of the new-appointment form: up to 8 matches by name, email or phone (needs patients.read). */
+export async function findPatientsAction(slug: string, q: string): Promise<{ id: string; fullName: string; email: string | null; phone: string | null }[]> {
+  const { ctx } = await ctxFor(slug);
+  const term = q.trim().slice(0, 80);
+  if (term.length < 2) return [];
+  const rows = await listPatients(ctx, term);
+  return rows.slice(0, 8).map((p) => ({ id: p.id, fullName: p.fullName, email: p.email, phone: p.phone }));
+}
+
 export async function staffBookAction(slug: string, _: ActionState, fd: FormData): Promise<ActionState> {
   let id = "";
   const res = await runAction(async () => {
@@ -254,29 +281,28 @@ export async function staffBookAction(slug: string, _: ActionState, fd: FormData
     };
     const appt = await bookByStaff(ctx, {
       branchId: o.branchId, serviceId: o.serviceId, doctorId, startsAt,
-      patientId: o.patientId || undefined, patient, patientNote: o.patientNote,
+      patientId: o.patientId || undefined, patient, patientNote: o.patientNote, ...bookingFromForm(o),
     });
     id = appt.id;
   });
-  if (res.ok) redirect(`${base(slug)}/appointments/${id}`);
+  if (res.ok) redirect(`${base(slug)}/appointments/${id}?created=1`);
   return res;
 }
 
 export async function cancelAppointmentAction(slug: string, id: string, _: ActionState, fd: FormData): Promise<ActionState> {
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
-    await cancelByStaff(ctx, id, String(fd.get("reason") ?? "") || null);
-    revalidatePath(`${base(slug)}/appointments/${id}`);
+    await cancelByStaff(ctx, id, cancelFromForm(fd));
+    revalidateAppointments(slug, id);
   });
 }
 
 export async function rescheduleAppointmentAction(slug: string, id: string, _: ActionState, fd: FormData): Promise<ActionState> {
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
-    const slot = String(fd.get("slot") ?? "");
-    if (!slot) throw new AppError("VALIDATION", "slot_required");
-    await rescheduleByStaff(ctx, id, new Date(slot.split("|")[0]!));
-    revalidatePath(`${base(slug)}/appointments/${id}`);
+    const { start, doctorId } = rescheduleFromForm(fd);
+    await rescheduleByStaff(ctx, id, start, { doctorId });
+    revalidateAppointments(slug, id);
   });
 }
 
@@ -284,7 +310,8 @@ export async function statusAction(slug: string, id: string, status: "confirmed"
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await setStatusByStaff(ctx, id, status);
-    revalidatePath(`${base(slug)}/appointments/${id}`);
+    revalidateAppointments(slug, id);
+    revalidatePath(`${base(slug)}/dashboard`);
   });
 }
 

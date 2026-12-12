@@ -119,13 +119,19 @@ test("owner onboarding → public booking → calendar → patient cancels", asy
   expect(firstAfter).not.toBe(bookedLabel); // single doctor: the booked start time is gone
 
   // --- owner sees it in the calendar
-  await page.goto(`/app/${slug}/appointments?date=${nextMonday()}`);
-  await expect(page.getByTestId("calendar")).toContainText("Maria Patientin");
-  // week view + search (P1-5)
-  await page.goto(`/app/${slug}/appointments?view=week&date=${nextMonday()}`);
-  await expect(page.getByTestId("calendar-week")).toContainText("Maria Patientin");
-  await page.goto(`/app/${slug}/appointments?q=Patientin`);
-  await expect(page.getByTestId("search-results")).toContainText("Maria Patientin");
+  await page.goto(`/app/${slug}/appointments?from=${nextMonday()}&to=${nextMonday()}`);
+  await expect(page.getByTestId("ap-list")).toContainText("Maria Patientin");
+  // week calendar + search (P1-5); the search text stays out of the URL
+  await page.goto(`/app/${slug}/appointments/calendar?view=week&date=${nextMonday()}`);
+  await expect(page.getByTestId("ap-calendar")).toContainText("Maria Patientin");
+  await page.goto(`/app/${slug}/appointments`);
+  await page.getByTestId("ap-search").locator('input[name="q"]').fill("Patientin");
+  await page.getByTestId("ap-search").locator("button:not([type])").click();
+  await expect(page.getByTestId("ap-found")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("ap-list")).toContainText("Maria Patientin");
+  expect(page.url()).not.toContain("Patientin");
+  await page.getByTestId("ap-search").locator('input[name="q"]').fill("");
+  await page.getByTestId("ap-search").locator("button:not([type])").click();
 
   // --- patient cancels via the link
   await patient.goto(manageHref!);
@@ -136,8 +142,9 @@ test("owner onboarding → public booking → calendar → patient cancels", asy
   await patient.goto(manageHref!);
   await expect(patient.locator('[data-state="error"]')).toBeVisible(); // link revoked after cancellation
 
-  await page.goto(`/app/${slug}/appointments?date=${nextMonday()}`);
-  await expect(page.getByTestId("calendar")).toContainText("Cancelled");
+  await page.goto(`/app/${slug}/appointments?from=${nextMonday()}&to=${nextMonday()}&status=cancelled`);
+  await expect(page.getByTestId("ap-list")).toContainText("Maria Patientin");
+  await expect(page.getByTestId("ap-list")).toContainText("Cancelled");
   await patientCtx.close();
   expect(cspViolations, "no CSP violations during the whole journey").toEqual([]);
 });
