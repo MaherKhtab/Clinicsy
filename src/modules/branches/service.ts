@@ -72,6 +72,16 @@ export async function getWeeklyHours(ctx: ClinicContext, branchId: string, docto
   );
 }
 
+/** Every weekly row of the clinic (branches and doctors), for the appointments calendar. Members only see their branches. */
+export async function listWorkingHours(ctx: ClinicContext) {
+  const rows = await withTenant(ctx, (tx) =>
+    tx.select({ doctorId: workingHours.doctorId, branchId: workingHours.branchId, weekday: workingHours.weekday, start: workingHours.startTime, end: workingHours.endTime, kind: workingHours.kind })
+      .from(workingHours).where(eq(workingHours.clinicId, ctx.clinicId))
+      .orderBy(asc(workingHours.weekday), asc(workingHours.startTime)),
+  );
+  return ctx.branchIds ? rows.filter((r) => ctx.branchIds!.includes(r.branchId)) : rows;
+}
+
 /** Replace the whole weekly template for one (branch, doctor?) scope atomically. */
 export async function setWeeklyHours(ctx: ClinicContext, input: unknown) {
   const data = weeklyHoursSchema.parse(input);

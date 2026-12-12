@@ -3,6 +3,7 @@ import {
   MapPin, Settings, Stethoscope, Users, Wallet, type LucideIcon,
 } from "lucide-react";
 import type { Permission } from "@/modules/rbac/permissions";
+import { SITE_GROUPS, SITE_SECTIONS } from "@/features/clinic-website/registry";
 
 export type SidebarId =
   | "home" | "dashboard" | "appointments" | "patients" | "team" | "branches" | "website"
@@ -47,22 +48,60 @@ export function visibleItems(perms: ReadonlySet<Permission>): SidebarItem[] {
   }));
 }
 
-/** Pages grouped under one section; labelled with the existing nav.<key> texts. */
-const SUBS: Partial<Record<SidebarId, readonly { key: "doctors" | "staff" | "website" | "domains" | "settings" | "audit"; path: string; perm: Permission }[]>> = {
-  team: [{ key: "doctors", path: "/doctors", perm: "doctors.manage" }, { key: "staff", path: "/staff", perm: "staff.invite" }],
-  website: [{ key: "website", path: "/website", perm: "website.edit" }, { key: "domains", path: "/domains", perm: "website.publish" }],
-  settings: [{ key: "settings", path: "/settings", perm: "settings.manage" }, { key: "audit", path: "/audit", perm: "audit.read" }],
+type Sub = {
+  key: string; path: string; perm: Permission; label: string; also?: readonly string[];
+  /** Query the link carries (the requests view of the appointment list). */
+  query?: string;
+  /** Lit only on the path itself, not on pages below it. */
+  exact?: boolean;
+  /** Lit only when the page's query has (`when`) or lacks (`unless`) this value. */
+  when?: readonly [string, string];
+  unless?: readonly [string, string];
+  /** Also lit on paths (relative to the clinic) matching this pattern, e.g. a single appointment. */
+  match?: string;
 };
 
-export type SubLink = { key: "doctors" | "staff" | "website" | "domains" | "settings" | "audit"; path: string };
+/** The workspace's five appointment pages; "details" opens the next appointment, "requests" the pending ones. */
+const APPOINTMENT_SUBS: Sub[] = [
+  { key: "list", path: "/appointments", perm: "appointments.read", label: "appt.sub.list", exact: true, unless: ["status", "pending"] },
+  { key: "calendar", path: "/appointments/calendar", perm: "appointments.read", label: "appt.sub.calendar" },
+  { key: "new", path: "/appointments/new", perm: "appointments.create", label: "appt.sub.new" },
+  { key: "details", path: "/appointments/details", perm: "appointments.read", label: "appt.sub.details", match: "^/appointments/(?!calendar(?:/|$)|new(?:/|$))[^/]+$" },
+  { key: "requests", path: "/appointments", perm: "appointments.read", label: "appt.sub.requests", query: "status=pending&period=all", exact: true, when: ["status", "pending"] },
+];
+
+/** The website hub's four groups, each with its own page; a group stays lit while one of its sections is open. */
+const WEBSITE_SUBS: Sub[] = SITE_GROUPS.map((g) => ({
+  key: g, path: `/website/group/${g}`, perm: "website.edit", label: `site.group.${g}`,
+  also: [...SITE_SECTIONS.filter((x) => x.group === g).map((x) => `/website/${x.id}`), ...(g === "domain" ? ["/domains"] : [])],
+}));
+
+/** Pages grouped under one section, labelled with dictionary keys. */
+const SUBS: Partial<Record<SidebarId, readonly Sub[]>> = {
+  appointments: APPOINTMENT_SUBS,
+  team: [{ key: "doctors", path: "/doctors", perm: "doctors.manage", label: "nav.doctors" }, { key: "staff", path: "/staff", perm: "staff.invite", label: "nav.staff" }],
+  website: WEBSITE_SUBS,
+  settings: [{ key: "settings", path: "/settings", perm: "settings.manage", label: "nav.settings" }, { key: "audit", path: "/audit", perm: "audit.read", label: "nav.audit" }],
+};
+
+export type SubLink = Omit<Sub, "perm" | "also"> & { also: readonly string[] };
 
 /**
  * The pages a section groups, when the member may open more than one of them (otherwise the section link
- * itself is enough). Keeps staff invitations, domains and the audit log reachable from the sidebar.
+ * itself is enough). Keeps staff invitations, the website groups and the audit log reachable from the sidebar.
  */
 export function subLinks(id: SidebarId, perms: ReadonlySet<Permission>): SubLink[] {
-  const open = (SUBS[id] ?? []).filter((s) => perms.has(s.perm)).map(({ key, path }) => ({ key, path }));
+  const open = (SUBS[id] ?? []).filter((s) => perms.has(s.perm)).map(({ perm: _perm, also, ...rest }) => ({ ...rest, also: also ?? [] }));
   return open.length > 1 ? open : [];
+}
+
+/** A sub-link is lit on its own page and on the pages it groups (`search` is the page's query string). */
+export function subActive(sub: Pick<Sub, "path" | "also" | "exact" | "when" | "unless" | "match">, pathname: string, base: string, search = ""): boolean {
+  const q = new URLSearchParams(search);
+  if (sub.when && q.get(sub.when[0]) !== sub.when[1]) return false;
+  if (sub.unless && q.get(sub.unless[0]) === sub.unless[1]) return false;
+  if (sub.match && pathname.startsWith(`${base}/`) && new RegExp(sub.match).test(pathname.slice(base.length))) return true;
+  return [sub.path, ...(sub.also ?? [])].some((p) => pathname === base + p || (!sub.exact && pathname.startsWith(`${base}${p}/`)));
 }
 
 export function isActive(item: SidebarItem, pathname: string, base: string): boolean {
@@ -71,3 +110,6 @@ export function isActive(item: SidebarItem, pathname: string, base: string): boo
   const paths = new Set([item.path, entry?.path ?? item.path, ...(entry?.also ?? [])]);
   return [...paths].some((p) => pathname === base + p || pathname.startsWith(`${base}${p}/`));
 }
+
+/** Pages that bring their own sidebar: there the main one folds to an icon rail on wide screens (as in Shopify's settings). */
+export const railFor = (pathname: string, base: string) => pathname === `${base}/settings` || pathname.startsWith(`${base}/settings/`);

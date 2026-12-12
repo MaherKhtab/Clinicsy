@@ -16,6 +16,8 @@ setDatabase(database);
 if (process.env.SEED_DEMO === "1") {
   const { seedDemoClinic } = await import("../tests/helpers/fixtures");
   const demo = await seedDemoClinic({ email: "demo@clinicsy.test", password: "Demo-Password-1", slug: "demo" });
+  const { seedDemoExtras } = await import("../src/lib/dev/demo-extras");
+  console.log("demo extras:", await seedDemoExtras(demo.clinicId, demo.userId));
   console.log(`demo clinic: /app/${demo.slug}  site: /site/${demo.slug}`);
 }
 const { promotePlatformAdmins } = await import("../src/modules/admin/service");

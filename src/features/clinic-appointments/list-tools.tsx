@@ -4,6 +4,7 @@ import { Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { button, field } from "@/components/ui/button";
+import { DateField } from "@/components/ui/date-field";
 import { cn } from "@/lib/utils";
 import { apSearchAction } from "@/app/app/[clinic]/actions";
 import { apHref, type ApQuery } from "./query";
@@ -37,7 +38,7 @@ export function SearchBox({ slug, value, texts }: { slug: string; value: string;
   );
 }
 
-type FilterTexts = { label: string; from: string; to: string; any: string; doctor: string; service: string; branch: string };
+type FilterTexts = { label: string; from: string; to: string; pick: string; any: string; doctor: string; service: string; branch: string };
 
 /** Date range and selects; each change replaces the URL (no patient data in it). */
 export function Filters({ base, query, doctors, services, branches, texts }: {
@@ -52,16 +53,13 @@ export function Filters({ base, query, doctors, services, branches, texts }: {
       {(["from", "to"] as const).map((name) => (
         <label key={name} className="grid min-w-0 flex-1 gap-1 text-sm text-muted">
           {texts[name]}
-          <input
-            type="date" value={query[name]} min={name === "to" ? query.from || undefined : undefined} max={name === "from" ? query.to || undefined : undefined}
-            onChange={(e) => go({ [name]: e.target.value })} className={cn(field, "text-base")}
-          />
+          <DateField name={name} value={query[name]} empty={texts.pick} min={name === "to" ? query.from || undefined : undefined} max={name === "from" ? query.to || undefined : undefined} onChange={(v) => go({ [name]: v })} className="text-base" />
         </label>
       ))}
       {selects.map(([name, list], i) => (
         <label key={name} className={cn("grid min-w-0 flex-1 gap-1 text-sm text-muted", selects.length % 2 === 1 && i === selects.length - 1 && "col-span-2")}>
           {texts[name]}
-          <select value={query[name]} onChange={(e) => go({ [name]: e.target.value })} className={cn(field, "text-base")}>
+          <select value={query[name]} onChange={(e) => go({ [name]: e.target.value })} className={cn(field, "select-arrow text-base")}>
             <option value="">{texts.any}</option>
             {list.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
           </select>

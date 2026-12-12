@@ -85,3 +85,29 @@ export function branchClock(branches: { id: string; timezone: string }[], id: st
   const timezone = (branches.find((b) => b.id === id) ?? branches[0])?.timezone ?? "UTC";
   return { timezone, today: localDate(now, timezone) };
 }
+
+/** The zone's offset from UTC in minutes at that instant (summer time included), for "UTC+3"-style labels. */
+export function offsetMinutes(at: Date, tz: string): number {
+  const name = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(at).find((p) => p.type === "timeZoneName")?.value ?? "GMT";
+  const m = /GMT([+-])(\d{2}):(\d{2})/.exec(name);
+  return m ? (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3])) : 0;
+}
+
+/** The sidebar's "appointment details": the first pending or confirmed appointment that has not started yet. */
+export function nextUpcoming<R extends { startsAt: Date; status: string }>(rows: R[], now: Date): R | undefined {
+  return rows
+    .filter((r) => (r.status === "pending" || r.status === "confirmed") && r.startsAt.getTime() > now.getTime())
+    .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())[0];
+}
+
+export type SlotOption = { value: string; label: string };
+
+/** Free times as the workspace shows them: "HH:mm" in the branch's zone, before and after noon. Value "<ISO>|<doctor>". */
+export function groupSlots(slots: { start: string; doctorId: string | null }[], tz: string): { morning: SlotOption[]; afternoon: SlotOption[] } {
+  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const all = slots.map((s) => ({ value: `${s.start}|${s.doctorId ?? ""}`, label: fmt.format(new Date(s.start)) }));
+  return { morning: all.filter((s) => s.label < "12:00"), afternoon: all.filter((s) => s.label >= "12:00") };
+}
+
+/** "Phone ending in 0331": the last four digits, never the whole number. */
+export const phoneEnd = (phone: string | null | undefined) => (phone ?? "").replace(/\D/g, "").slice(-4);

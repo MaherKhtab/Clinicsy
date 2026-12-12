@@ -4,7 +4,7 @@ import { withAnon, withTenant, type Tx } from "@/lib/db/tenant";
 import { rowsOf } from "@/lib/db/migrate";
 import {
   appointmentAccessTokens, appointmentEvents, appointments, branches, clinics, doctors, notificationJobs,
-  patients, services, CANCEL_REASONS, type AppointmentSource, type AppointmentStatus,
+  patients, services, users, CANCEL_REASONS, type AppointmentSource, type AppointmentStatus,
 } from "@/lib/db/schema";
 import { AppError, notFound, pgErrorCode, PG } from "@/lib/errors";
 import { generateToken, hashToken } from "@/lib/crypto";
@@ -433,10 +433,25 @@ export async function getAppointmentDetail(ctx: ClinicContext, appointmentId: st
       .innerJoin(patients, eq(patients.id, appointments.patientId))
       .innerJoin(branches, eq(branches.id, appointments.branchId))
       .where(eq(appointments.id, appointmentId));
-    const events = await tx.select().from(appointmentEvents)
+    const events = await tx.select({
+      id: appointmentEvents.id, type: appointmentEvents.type, actorKind: appointmentEvents.actorKind, actorUserId: appointmentEvents.actorUserId,
+      data: appointmentEvents.data, createdAt: appointmentEvents.createdAt, actorName: users.fullName,
+    }).from(appointmentEvents)
+      .leftJoin(users, eq(users.id, appointmentEvents.actorUserId))
       .where(and(eq(appointmentEvents.clinicId, ctx.clinicId), eq(appointmentEvents.appointmentId, appointmentId)))
       .orderBy(desc(appointmentEvents.createdAt));
     return { ...row!, events };
+  });
+}
+
+/** Messages queued for one appointment (confirmation, reminder, change, cancellation), newest first. No recipient details. */
+export async function listAppointmentMessages(ctx: ClinicContext, appointmentId: string) {
+  return withTenant(ctx, async (tx) => {
+    await loadScoped(tx, ctx, appointmentId, "appointments.read");
+    return tx.select({ id: notificationJobs.id, kind: notificationJobs.kind, status: notificationJobs.status, at: notificationJobs.runAt })
+      .from(notificationJobs)
+      .where(and(eq(notificationJobs.clinicId, ctx.clinicId), eq(notificationJobs.appointmentId, appointmentId)))
+      .orderBy(desc(notificationJobs.runAt));
   });
 }
 

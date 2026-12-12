@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PERMISSIONS, type Permission } from "@/modules/rbac/permissions";
-import { SIDEBAR, isActive, subLinks, visibleItems } from "@/app/app/[clinic]/(shell)/nav";
+import { SIDEBAR, isActive, railFor, subActive, subLinks, visibleItems } from "@/app/app/[clinic]/(shell)/nav";
 import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 
 const perms = (...p: Permission[]) => new Set<Permission>(p);
@@ -52,14 +52,67 @@ describe("clinic sidebar text", () => {
 describe("clinic sidebar sub-links", () => {
   const all = new Set(PERMISSIONS);
   it("offers doctors and staff under the team section when both are allowed", () => {
-    expect(subLinks("team", all)).toEqual([{ key: "doctors", path: "/doctors" }, { key: "staff", path: "/staff" }]);
+    expect(subLinks("team", all).map(({ label, path }) => ({ label, path }))).toEqual([{ label: "nav.doctors", path: "/doctors" }, { label: "nav.staff", path: "/staff" }]);
   });
-  it("offers domains under the website and the audit log under settings", () => {
-    expect(subLinks("website", all).map((s) => s.path)).toEqual(["/website", "/domains"]);
+  it("offers the four website groups, each with its own page, and the audit log under settings", () => {
+    expect(subLinks("website", all).map((s) => [s.label, s.path])).toEqual([
+      ["site.group.manage", "/website/group/manage"], ["site.group.design", "/website/group/design"],
+      ["site.group.content", "/website/group/content"], ["site.group.domain", "/website/group/domain"],
+    ]);
+    expect(subLinks("website", perms("website.edit"))).toHaveLength(4);
     expect(subLinks("settings", all).map((s) => s.path)).toEqual(["/settings", "/audit"]);
+  });
+  it("lights the group of the website section that is open", () => {
+    const base = "/app/x";
+    const g = (id: string) => subLinks("website", all).find((s) => s.path === `/website/group/${id}`)!;
+    expect(subActive(g("design"), "/app/x/website/group/design", base)).toBe(true);
+    expect(subActive(g("domain"), "/app/x/website/seo", base)).toBe(true);
+    expect(subActive(g("domain"), "/app/x/website/domains", base)).toBe(true);
+    expect(subActive(g("domain"), "/app/x/domains", base)).toBe(true);
+    expect(subActive(g("content"), "/app/x/website/faqs", base)).toBe(true);
+    expect(subActive(g("manage"), "/app/x/website/blog", base)).toBe(true);
+    expect(subActive(g("manage"), "/app/x/website/seo", base)).toBe(false);
+    expect(subActive(g("design"), "/app/x/website", base)).toBe(false);
+  });
+  it("offers the five appointment pages as in the workspace, the requests link pre-filtered", () => {
+    expect(subLinks("appointments", all).map((s) => [s.key, s.label, s.path, s.query ?? ""])).toEqual([
+      ["list", "appt.sub.list", "/appointments", ""],
+      ["calendar", "appt.sub.calendar", "/appointments/calendar", ""],
+      ["new", "appt.sub.new", "/appointments/new", ""],
+      ["details", "appt.sub.details", "/appointments/details", ""],
+      ["requests", "appt.sub.requests", "/appointments", "status=pending&period=all"],
+    ]);
+    expect(subLinks("appointments", perms("appointments.read")).map((s) => s.key)).toEqual(["list", "calendar", "details", "requests"]);
+  });
+  it("lights exactly one appointment page: requests by its filter, details on any single appointment", () => {
+    const base = "/app/x";
+    const s = (key: string) => subLinks("appointments", all).find((x) => x.key === key)!;
+    const lit = (path: string, search = "") => ["list", "calendar", "new", "details", "requests"].filter((k) => subActive(s(k), base + path, base, search));
+    expect(lit("/appointments")).toEqual(["list"]);
+    expect(lit("/appointments", "?period=week&status=confirmed")).toEqual(["list"]);
+    expect(lit("/appointments", "?status=pending&period=all")).toEqual(["requests"]);
+    expect(lit("/appointments/calendar", "?view=day")).toEqual(["calendar"]);
+    expect(lit("/appointments/new")).toEqual(["new"]);
+    expect(lit("/appointments/2b1c7a52-0000-4000-8000-000000000000")).toEqual(["details"]);
+    expect(lit("/appointments/details")).toEqual(["details"]);
+    expect(lit("/patients")).toEqual([]);
   });
   it("offers nothing when only one of the pages is allowed, or the section has none", () => {
     expect(subLinks("team", perms("staff.invite"))).toEqual([]);
     expect(subLinks("home", all)).toEqual([]);
+  });
+});
+
+describe("railFor", () => {
+  const base = "/app/demo";
+  it("folds the main sidebar to icons on the settings pages", () => {
+    expect(railFor("/app/demo/settings", base)).toBe(true);
+    expect(railFor("/app/demo/settings/billing", base)).toBe(true);
+  });
+  it("keeps it open everywhere else, including look-alike paths", () => {
+    expect(railFor("/app/demo", base)).toBe(false);
+    expect(railFor("/app/demo/audit", base)).toBe(false);
+    expect(railFor("/app/demo/settingsx", base)).toBe(false);
+    expect(railFor("/app/other/settings", base)).toBe(false);
   });
 });

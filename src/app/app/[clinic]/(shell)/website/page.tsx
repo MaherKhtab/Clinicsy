@@ -1,96 +1,62 @@
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Card, Field, NoPermission, PageHeader } from "@/components/ui";
-import { WebsiteEditor } from "@/components/website-editor";
+import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { NoPermission } from "@/components/ui";
+import { button } from "@/components/ui/button";
 import { can } from "@/modules/rbac/policy";
 import { getEditorState } from "@/modules/website/service";
-import { TEMPLATES } from "@/modules/website/templates";
-import { SECTION_TYPES } from "@/modules/website/sections";
-import type { DictKey } from "@/lib/i18n/dictionaries";
 import { getEntitlements } from "@/modules/billing/entitlements";
 import { withTenant } from "@/lib/db/tenant";
 import { formatLocal } from "@/lib/time";
 import { subdomainUrl } from "@/modules/domains/service";
 import { pageContext } from "@/app/app/[clinic]/_page";
+import { siteGroups } from "@/features/clinic-website/registry";
+import { SectionTiles } from "@/features/clinic-website/ui";
+import type { DictKey } from "@/lib/i18n/dictionaries";
 import { siteStatus } from "../home";
 import { LockCard } from "./lock-card";
-import { applyTemplateAction, publishAction, restoreVersionAction, saveDraftAction } from "@/app/app/[clinic]/actions";
 
+/** Website hub: four groups of sections; the ones without a backend open as disabled previews. */
 export default async function WebsitePage({ params }: { params: Promise<{ clinic: string }> }) {
-  const { slug, ctx, t, i18n, msgs } = await pageContext(params);
+  const { slug, ctx, t, i18n, base } = await pageContext(params);
   if (!can(ctx, "website.edit")) return <NoPermission text={t("state.noPermission")} />;
   const [state, ent] = await Promise.all([getEditorState(ctx), withTenant(ctx, (tx) => getEntitlements(tx, ctx.clinicId))]);
-  const canPublish = can(ctx, "website.publish");
-  const live = subdomainUrl(ctx.clinic.slug);
   const siteOpen = siteStatus(ent, !!state.publishedVersionId) === "open";
+  const groups = siteGroups((p) => can(ctx, p));
   return (
-    <>
-      <PageHeader
-        title={t("web.editor")}
-        subtitle={state.publishedAt ? `${t("web.versions")}: ${formatLocal(state.publishedAt, ctx.clinic.timezone, i18n.intl)}` : t("web.notPublished")}
-        actions={<>
-          <a className="btn-secondary" href={`/site/${ctx.clinic.slug}?preview=1`} target="_blank" rel="noreferrer">{t("web.preview")}</a>
-          {state.publishedAt && <a className="btn-secondary" href={live} target="_blank" rel="noreferrer">{t("web.viewLive")}</a>}
-        </>}
-      />
-      <LockCard
-        open={siteOpen}
-        previewHref={`/app/${slug}/website/locked-preview`}
-        texts={{
-          title: t("lock.title"), lead: t("lock.lead"),
-          status: t(siteOpen ? "home.open" : "home.locked"),
-          password: t("lock.password"), show: t("lock.show"), save: t("lock.save"),
-          toggle: t(siteOpen ? "lock.lock" : "lock.activate"),
-          preparing: t("lock.preparing"), preview: t("lock.preview"),
-        }}
-      />
-      <div className="grid gap-4 xl:grid-cols-4">
-        <div className="xl:col-span-3">
-          <WebsiteEditor
-            initial={state.draft}
-            text={Object.fromEntries([
-              ...(["title", "subtitle", "body", "intro", "ctaLabel", "imageUrl", "mapUrl", "question", "answer", "quote", "author"] as const).map((k) => [`field.${k}`, t(`web.field.${k}`)]),
-              ...SECTION_TYPES.map((k) => [`section.${k}`, t(`web.section.${k}` as DictKey)]),
-            ])}
-            maxLocales={ent.features.website_locales?.limit ?? 1}
-            save={saveDraftAction.bind(null, slug)}
-            publishAction={canPublish ? publishAction.bind(null, slug) : undefined}
-            labels={{
-              saveDraft: t("web.saveDraft"), publish: t("web.publish"), theme: t("web.theme"), font: t("web.font"),
-              locales: t("web.locales"), defaultLocale: t("web.defaultLocale"), visible: t("web.visible"), moveUp: t("web.moveUp"),
-              moveDown: t("web.moveDown"), addSection: t("web.addSection"), delete: t("common.delete"), draftSaved: t("web.draftSaved"),
-              published: t("web.published"), unsaved: t("web.unsaved"), error: t("error.VALIDATION"), planLimit: t("error.PLAN_LIMIT"),
-            }}
-          />
+    <div className="@container text-ink" data-testid="site-hub">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-3xl font-semibold">{t("site.title")}</h1>
+          <p className="mt-1 max-w-2xl text-muted">{t("site.lead")}</p>
+          <p className="mt-2 text-sm text-muted">{state.publishedAt ? t("site.publishedAt", { date: formatLocal(state.publishedAt, ctx.clinic.timezone, i18n.intl) }) : t("web.notPublished")}</p>
         </div>
-        <div className="space-y-4">
-          <Card title={t("web.template")}>
-            <ActionForm action={applyTemplateAction.bind(null, slug)} messages={msgs} confirm={t("web.applyTemplate")}>
-              <Field label={t("web.template")} name="templateKey">
-                <select name="templateKey" defaultValue={state.templateKey} className="input">
-                  {TEMPLATES.map((tpl) => <option key={tpl.key} value={tpl.key}>{tpl.name[i18n.locale]}</option>)}
-                </select>
-              </Field>
-              <SubmitButton className="btn-secondary">{t("web.applyTemplate")}</SubmitButton>
-            </ActionForm>
-          </Card>
-          <Card title={t("web.versions")}>
-            {state.versions.length === 0 ? <p className="text-sm text-slate-600">{t("web.notPublished")}</p> : (
-              <ul className="space-y-2 text-sm">
-                {state.versions.map((v) => (
-                  <li key={v.id} className="flex items-center justify-between">
-                    <span>v{v.versionNumber} · {formatLocal(v.createdAt, ctx.clinic.timezone, i18n.intl)} {v.id === state.publishedVersionId ? "●" : ""}</span>
-                    {canPublish && v.id !== state.publishedVersionId && (
-                      <ActionForm action={restoreVersionAction.bind(null, slug, v.id)} messages={msgs} className="">
-                        <SubmitButton className="btn-link">{t("web.restore")}</SubmitButton>
-                      </ActionForm>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Card>
+        <div className="flex flex-wrap gap-2">
+          <a className={button("quiet", "rounded-full")} href={`/site/${ctx.clinic.slug}?preview=1`} target="_blank" rel="noreferrer">{t("web.preview")}<ExternalLink aria-hidden className="ms-2 size-4" /></a>
+          {state.publishedAt && <a className={button("primary", "rounded-full")} href={subdomainUrl(ctx.clinic.slug)} target="_blank" rel="noreferrer">{t("web.viewLive")}<ExternalLink aria-hidden className="ms-2 size-4" /></a>}
         </div>
+      </header>
+
+      <div className="mt-6">
+        <LockCard
+          open={siteOpen}
+          previewHref={`/app/${slug}/website/locked-preview`}
+          texts={{
+            title: t("lock.title"), lead: t("lock.lead"), status: t(siteOpen ? "home.open" : "home.locked"),
+            password: t("lock.password"), show: t("lock.show"), save: t("lock.save"), toggle: t(siteOpen ? "lock.lock" : "lock.activate"),
+            preparing: t("lock.preparing"), preview: t("lock.preview"),
+          }}
+        />
       </div>
-    </>
+
+      {groups.map((g) => (
+        <section key={g.id} aria-labelledby={`g-${g.id}`} className="mt-8">
+          <div className="mb-3 flex items-baseline gap-3">
+            <h2 id={`g-${g.id}`} className="text-xl font-semibold"><Link href={`${base}/website/group/${g.id}`} className="underline-offset-4 hover:underline">{t(`site.group.${g.id}` as DictKey)}</Link></h2>
+            <span className="text-sm text-muted">{t("site.sections", { n: g.sections.length })}</span>
+          </div>
+          <SectionTiles sections={g.sections} base={base} t={(k) => t(k as DictKey)} />
+        </section>
+      ))}
+    </div>
   );
 }

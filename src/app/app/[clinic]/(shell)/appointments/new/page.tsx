@@ -1,41 +1,54 @@
+import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { EmptyState, NoPermission } from "@/components/ui";
+import { EmptyState } from "@/components/ui";
+import { DATE_RE, localDate } from "@/lib/time";
 import { can, scopedDoctorId } from "@/modules/rbac/policy";
 import { listBranches } from "@/modules/branches/service";
 import { listServices } from "@/modules/services/service";
 import { listDoctors } from "@/modules/doctors/service";
 import { pageContext } from "@/app/app/[clinic]/_page";
 import { staffBookAction } from "@/app/app/[clinic]/actions";
+import { ZoneNote } from "@/features/clinic-app/appointments/zone-note";
+import { offsetLabel } from "@/features/clinic-app/zone";
 import { NewForm } from "@/features/clinic-appointments/new-form";
+import { offsetMinutes } from "@/features/clinic-appointments/query";
 
-/** New appointment in the workspace look, booked through the real staffBookAction (spec 2026-12-12-clinic-appointments-design.md). */
-export default async function NewAppointmentPage({ params }: { params: Promise<{ clinic: string }> }) {
-  const { slug, ctx, t, i18n, msgs, base } = await pageContext(params);
-  if (!can(ctx, "appointments.create")) return <NoPermission text={t("state.noPermission")} />;
+type Search = Record<string, string | string[] | undefined>;
+const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
+
+/**
+ * New appointment in the workspace layout, booked through the real staffBookAction (spec 2026-12-12-clinic-appointments-design.md).
+ * `?doctor=<id>&day=YYYY-MM-DD` prefills it (the calendar's "+" buttons).
+ */
+export default async function NewAppointmentPage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<Search> }) {
+  const [{ slug, ctx, t, msgs, base }, sp, ta] = await Promise.all([pageContext(params), searchParams, getTranslations("appt")]);
+  const tz = ctx.clinic.timezone;
+  const header = (
+    <>
+      <Breadcrumbs label={ta("list")} parent={{ href: `${base}/appointments`, text: ta("title") }} current={ta("new")} />
+      <h1 className="text-3xl font-semibold">{ta("new")}</h1>
+    </>
+  );
+  if (!can(ctx, "appointments.create")) return <div className="@container text-ink">{header}<p className="mt-6 rounded-[20px] bg-paper p-6">{ta("form.denied")}</p></div>;
   const [branches, services, doctors] = await Promise.all([listBranches(ctx, { activeOnly: true }), listServices(ctx), listDoctors(ctx)]);
   const own = scopedDoctorId(ctx);
   const activeDoctors = doctors.filter((d) => d.isActive && (!own || d.id === own));
   const active = services.filter((s) => s.isActive);
   if (!branches.length || !active.length) return <EmptyState text={t("state.empty")} />;
-  const k = (key: string) => t(`ap.form.${key}` as Parameters<typeof t>[0]);
+  const today = localDate(new Date(), tz);
+  const doctor = activeDoctors.find((d) => d.id === one(sp.doctor));
+  const day = DATE_RE.test(one(sp.day)) && one(sp.day) >= today ? one(sp.day) : today;
 
   return (
-    <div className="@container text-ink">
-      <Breadcrumbs label={t("ap.list")} parent={{ href: `${base}/appointments`, text: t("ap.title") }} current={t("ap.new")} />
-      <h1 className="mt-2 mb-6 text-3xl font-semibold">{t("ap.new")}</h1>
+    <div className="@container text-ink" data-testid="ap-new">
+      {header}
+      <ZoneNote zone={tz} offset={offsetLabel(offsetMinutes(new Date(), tz))} />
       <NewForm
-        slug={slug} action={staffBookAction.bind(null, slug)} msgs={msgs} intlLocale={i18n.intl} canFind={can(ctx, "patients.read")}
+        slug={slug} base={base} action={staffBookAction.bind(null, slug)} msgs={msgs} canFind={can(ctx, "patients.read")} soon={t("ap.soon")}
         branches={branches.map((b) => ({ id: b.id, name: b.name, timezone: b.timezone }))}
-        services={active.map((s) => ({ id: s.id, name: s.name, doctorIds: activeDoctors.filter((d) => d.serviceIds.includes(s.id)).map((d) => d.id) }))}
+        services={active.map((s) => ({ id: s.id, name: s.name, duration: s.durationMinutes, doctorIds: activeDoctors.filter((d) => d.serviceIds.includes(s.id)).map((d) => d.id) }))}
         doctors={activeDoctors.map((d) => ({ id: d.id, name: d.displayName }))}
-        texts={{
-          where: k("where"), branch: k("branch"), service: k("service"), doctor: k("doctor"), anyDoctor: k("anyDoctor"), when: k("when"),
-          date: k("date"), slots: k("slots"), loading: k("loading"), empty: k("noSlots"), error: k("slotError"),
-          patient: k("patient"), find: k("find"), findHint: k("findHint"), noMatch: k("noMatch"), picked: k("picked"), change: k("change"),
-          newPatient: k("newPatient"), name: k("name"), email: k("email"), phone: k("phone"), channel: k("channel"),
-          channels: { staff: t("ap.source.staff"), phone: t("ap.source.phone"), desk: t("ap.source.desk") },
-          note: k("note"), hold: k("hold"), soon: t("ap.soon"), book: k("book"),
-        }}
+        initial={{ branchId: branches.length === 1 ? branches[0]!.id : (doctor ? branches[0]!.id : ""), doctorId: doctor?.id ?? "", day }}
       />
     </div>
   );

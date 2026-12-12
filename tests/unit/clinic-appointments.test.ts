@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allowedActions, apHref, dayRange, filterRows, parseApQuery, type ApRow } from "@/features/clinic-appointments/query";
+import { allowedActions, apHref, dayRange, filterRows, groupSlots, nextUpcoming, offsetMinutes, phoneEnd, parseApQuery, type ApRow } from "@/features/clinic-appointments/query";
 
 const TODAY = "2026-12-12";
 
@@ -89,5 +89,42 @@ describe("review fixes: booking error messages", () => {
     const m = formMessages({ t: (k: string) => k } as never);
     expect(m.errors.in_past).toBe("error.in_past");
     expect(m.errors.slot_required).toBe("error.slot_required");
+  });
+});
+
+describe("workspace parity: zone offset and the details entry", () => {
+  it("gives the clinic's UTC offset in minutes at that instant (DST aware)", () => {
+    expect(offsetMinutes(new Date("2026-12-12T12:00:00Z"), "Asia/Damascus")).toBe(180);
+    expect(offsetMinutes(new Date("2026-12-12T12:00:00Z"), "Europe/Berlin")).toBe(60);
+    expect(offsetMinutes(new Date("2026-07-01T12:00:00Z"), "Europe/Berlin")).toBe(120);
+    expect(offsetMinutes(new Date("2026-07-01T12:00:00Z"), "America/St_Johns")).toBe(-150);
+    expect(offsetMinutes(new Date("2026-07-01T12:00:00Z"), "UTC")).toBe(0);
+  });
+  it("opens the next active appointment that has not started, else nothing", () => {
+    const now = new Date("2026-12-12T10:00:00Z");
+    const at = (iso: string, status: string, id: string) => ({ id, startsAt: new Date(iso), status });
+    const rows = [
+      at("2026-12-12T09:00:00Z", "confirmed", "past"), at("2026-12-12T11:00:00Z", "cancelled", "gone"),
+      at("2026-12-13T09:00:00Z", "pending", "later"), at("2026-12-12T12:00:00Z", "confirmed", "next"),
+    ];
+    expect(nextUpcoming(rows, now)?.id).toBe("next");
+    expect(nextUpcoming(rows.slice(0, 2), now)).toBeUndefined();
+  });
+});
+
+describe("workspace parity: new appointment form", () => {
+  it("splits free times into before and after noon, in the branch's zone, one per start and doctor", () => {
+    const g = groupSlots([
+      { start: "2026-12-14T06:00:00.000Z", doctorId: "d1" }, { start: "2026-12-14T08:30:00.000Z", doctorId: "d1" },
+      { start: "2026-12-14T09:00:00.000Z", doctorId: "d1" }, { start: "2026-12-14T12:15:00.000Z", doctorId: "d1" },
+    ], "Asia/Damascus");
+    expect(g.morning.map((s) => s.label)).toEqual(["09:00", "11:30"]);
+    expect(g.afternoon.map((s) => s.label)).toEqual(["12:00", "15:15"]);
+    expect(g.morning[0]!.value).toBe("2026-12-14T06:00:00.000Z|d1");
+  });
+  it("shows only the last digits of a patient's phone", () => {
+    expect(phoneEnd("+963 944 120 331")).toBe("0331");
+    expect(phoneEnd("12")).toBe("12");
+    expect(phoneEnd(null)).toBe("");
   });
 });

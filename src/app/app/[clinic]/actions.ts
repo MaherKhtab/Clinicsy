@@ -9,7 +9,7 @@ import { redirect } from "next/navigation";
 import { formToObject, runAction, type ActionState } from "@/lib/action";
 import { requireUserForAction } from "@/modules/auth/session";
 import { loadClinicContext } from "@/modules/rbac/context";
-import { advanceOnboarding, updateClinicSettings } from "@/modules/clinics/service";
+import { advanceOnboarding, getClinicSettings, updateClinicSettings } from "@/modules/clinics/service";
 import {
   createBranch, createExceptionLocal, deleteException, setBranchActive, setWeeklyHours, updateBranch,
 } from "@/modules/branches/service";
@@ -19,11 +19,13 @@ import { createPatient, erasePatient, listPatients, updatePatient } from "@/modu
 import { bookByStaff, cancelByStaff, rescheduleByStaff, setStatusByStaff } from "@/modules/appointments/service";
 import { inviteStaff, revokeInvitation, setMemberStatus } from "@/modules/memberships/service";
 import { createRole, deleteRole, setMemberRole, updateRole } from "@/modules/rbac/roles";
-import { applyTemplate, publish, restoreVersion, saveDraft } from "@/modules/website/service";
+import { applyTemplate, publish, restoreVersion, saveDraft, getEditorState } from "@/modules/website/service";
 import { addDomain, removeDomain, verifyDomain } from "@/modules/domains/service";
 import { createCheckoutSession, createPortalSession } from "@/modules/billing/service";
 import { AppError } from "@/lib/errors";
 import { cookies } from "next/headers";
+import { themeFromForm } from "./website-input";
+import { isSettingsPart, mergeSettings } from "./settings-input";
 import { bookingFromForm, cancelFromForm, rescheduleFromForm, apSearchValue } from "./appointment-input";
 import type { PlanKey } from "@/lib/db/schema";
 
@@ -100,6 +102,16 @@ export async function settingsAction(slug: string, _: ActionState, fd: FormData)
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await updateClinicSettings(ctx, formToObject(fd));
+    revalidatePath(base(slug), "layout");
+  });
+}
+
+/** One settings page (general or region): its own fields over the stored row, so the other page's values are kept. */
+export async function settingsPartAction(slug: string, part: string, _: ActionState, fd: FormData): Promise<ActionState> {
+  return runAction(async () => {
+    if (!isSettingsPart(part)) throw new AppError("VALIDATION", "invalid_part");
+    const { ctx } = await ctxFor(slug);
+    await updateClinicSettings(ctx, mergeSettings(await getClinicSettings(ctx), part, fd));
     revalidatePath(base(slug), "layout");
   });
 }
@@ -352,7 +364,7 @@ export async function publishAction(slug: string): Promise<ActionState> {
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     const r = await publish(ctx);
-    revalidatePath(`${base(slug)}/website`);
+    revalidatePath(`${base(slug)}/website`, "layout");
     return { data: { versionNumber: r.versionNumber } };
   });
 }
@@ -361,7 +373,18 @@ export async function applyTemplateAction(slug: string, _: ActionState, fd: Form
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await applyTemplate(ctx, String(fd.get("templateKey")));
-    revalidatePath(`${base(slug)}/website`);
+    revalidatePath(`${base(slug)}/website`, "layout");
+  });
+}
+
+/** Colours & typography: one fixed palette and a font, saved into the draft (published from the editor). */
+export async function themeAction(slug: string, _: ActionState, fd: FormData): Promise<ActionState> {
+  return runAction(async () => {
+    const { ctx } = await ctxFor(slug);
+    const theme = themeFromForm(fd);
+    const { draft } = await getEditorState(ctx);
+    await saveDraft(ctx, { ...draft, theme });
+    revalidatePath(`${base(slug)}/website`, "layout");
   });
 }
 
@@ -369,7 +392,7 @@ export async function restoreVersionAction(slug: string, versionId: string, _: A
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await restoreVersion(ctx, versionId);
-    revalidatePath(`${base(slug)}/website`);
+    revalidatePath(`${base(slug)}/website`, "layout");
   });
 }
 
