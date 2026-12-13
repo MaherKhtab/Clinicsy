@@ -1,0 +1,98 @@
+{
+  "c": {
+    "soon": "Coming soon", "active": "Active", "inactive": "Inactive", "disabled": "Disabled", "activate": "Activate", "deactivate": "Deactivate",
+    "save": "Save", "saveChanges": "Save changes", "cancel": "Cancel", "all": "All", "none": "—", "saved": "Saved.",
+    "today": "Today", "minutes": "{n} min", "optional": "optional", "allBranches": "All branches", "denied": "You do not have access to this page.",
+    "openNow": "Open now", "closedNow": "Closed now", "closedToday": "Closed today", "hoursToday": "Today {from}–{to}",
+    "unset": "Works the branch hours", "file": "Open", "status": "Status"
+  },
+  "hours": {
+    "title": "Weekly hours", "day": "Day", "from": "From", "to": "To", "break": "Break", "save": "Save hours",
+    "hint": "Times are in the branch's time zone. Leave a day unticked when closed, and the break empty when there is none."
+  },
+  "team": {
+    "nav": { "doctors": "Doctors", "employees": "Employees", "roles": "Roles and permissions", "invitations": "Invitations" },
+    "doctors": {
+      "title": "Doctors", "lead": "Who sees patients: their services, their hours at each branch and their appointments.", "add": "Add doctor",
+      "found": "Doctors: {n}", "view": { "label": "View", "active": "Active", "inactive": "Inactive", "all": "All" },
+      "services": "{n, plural, =0 {No services} one {# service} other {# services}}",
+      "today": "Today", "week": "Next 7 days", "done30": "Completed · 30 days", "noShow30": "No-show · 30 days",
+      "next": "Next appointment", "noNext": "No upcoming appointments", "worksAt": "Works at", "open": "Open the file of {name}", "empty": "No doctors in this view."
+    },
+    "doctor": {
+      "since": "Added on {date}", "book": "New appointment", "details": "Doctor details", "upcoming": "Upcoming · 7 days",
+      "noUpcoming": "No appointments in the next seven days.", "hoursAt": "Hours · {branch}",
+      "hoursUnset": "No own hours at this branch, so the branch hours apply. Save hours here to set them.",
+      "activeHint": "Shown in booking and on the website.", "inactiveHint": "Not shown in booking or on the website. Past appointments stay.",
+      "newTitle": "Add doctor", "newLead": "After saving, set their hours at each branch from their file.", "create": "Save doctor"
+    },
+    "f": {
+      "name": "Display name", "title": "Title", "titleHint": "e.g. Dr.", "specialty": "Specialty", "email": "Email",
+      "photo": "Photo URL", "photoHint": "A link starting with https", "bio": "Bio shown on the website", "services": "Services offered", "noServices": "No active services yet."
+    },
+    "employees": {
+      "title": "Employees", "lead": "The clinic team: their roles, the branches they work at and the state of their accounts.", "invite": "Invite employee",
+      "found": "Members: {n}", "view": { "label": "View", "all": "All", "active": "Active", "disabled": "Disabled" },
+      "col": { "member": "Member", "role": "Role", "branches": "Branches", "doctor": "Doctor file", "state": "Status" },
+      "you": "You", "fixed": "Cannot be changed", "changeRole": "Change role", "empty": "No members in this view."
+    },
+    "roles": {
+      "title": "Roles and permissions", "lead": "What each role may do. System roles are fixed; clinic roles can be created.",
+      "system": "System role", "custom": "Clinic role", "members": "{n, plural, =0 {No members} one {# member} other {# members}}",
+      "perms": "{n} of {total} permissions", "newRole": "New role", "name": "Role name", "create": "Create role", "delete": "Delete role",
+      "deleteConfirm": "This role will be deleted. Continue?", "onlyManager": "Roles can be changed by members who manage settings.",
+      "names": { "owner": "Owner", "admin": "Admin", "receptionist": "Receptionist", "doctor": "Doctor" },
+      "groups": { "appointments": "Appointments", "patients": "Patients", "clinic": "Clinic", "website": "Website", "admin": "Administration" }
+    },
+    "invitations": {
+      "title": "Invitations", "lead": "Invite a new member by email. An invitation expires after 7 days.", "form": "New invitation",
+      "email": "Email", "role": "Role", "doctor": "Link to a doctor file", "noDoctor": "None", "branches": "Branches",
+      "branchesHint": "None selected means all branches.", "send": "Send invitation", "list": "Sent invitations",
+      "state": { "pending": "Waiting", "accepted": "Accepted", "expired": "Expired", "revoked": "Revoked" },
+      "expires": "Expires {date}", "expired": "Expired {date}", "revoke": "Revoke", "empty": "No invitations sent yet."
+    }
+  },
+  "br": {
+    "nav": { "list": "Branch list", "contact": "Contact details", "team": "Team per branch" },
+    "title": "Branches", "lead": "Where patients are seen: address, contact, opening hours and closures.", "add": "Add branch",
+    "found": "Branches: {n}", "view": { "label": "View", "active": "Active", "inactive": "Inactive", "all": "All" },
+    "doctors": "Doctors", "week": "Next 7 days", "open": "Open branch {name}", "empty": "No branches in this view.",
+    "details": "Branch details", "hours": "Opening hours", "holidays": "Holidays and closures", "noHolidays": "No upcoming closures for this branch.",
+    "addHoliday": "Add closure", "hFrom": "From day", "hTo": "To day", "hFromTime": "From time", "hToTime": "To time",
+    "hTimeHint": "Leave the times empty to close the whole days.", "hReason": "Reason", "hSave": "Save closure", "hDelete": "Delete",
+    "team": "Team", "doctorsHere": "Doctors at this branch", "staffHere": "Employees", "noDoctors": "No doctors work here.",
+    "noStaff": "No employees assigned to this branch.", "activeHint": "Bookable and shown on the website.", "inactiveHint": "Not bookable and not shown on the website.",
+    "since": "Added on {date}",
+    "f": { "name": "Branch name", "address": "Address", "city": "City", "phone": "Phone", "timezone": "Time zone" },
+    "newTitle": "Add branch", "newLead": "After saving, set the branch's opening hours on its page.", "create": "Save branch",
+    "contact": { "title": "Contact details", "lead": "Branch addresses and phone numbers as patients see them on the website and in messages.", "branch": "Branch", "address": "Address", "phone": "Phone", "zone": "Time zone", "missing": "Not set" },
+    "teamPage": { "title": "Team per branch", "lead": "The doctors at each branch with today's shift, and the employees allowed there.", "off": "Off today", "staffAll": "All branches", "noStaffPerm": "Employees are shown to members who can invite staff." }
+  },
+  "sv": {
+    "nav": { "list": "Service list", "categories": "Categories", "prices": "Prices and durations", "assignment": "Services per doctor" },
+    "title": "Services", "lead": "What the clinic offers: duration, price and who provides each service.", "add": "Add service",
+    "found": "Services: {n}", "view": { "label": "View", "active": "Active", "inactive": "Inactive", "all": "All" },
+    "col": { "service": "Service", "duration": "Duration", "price": "Price", "doctors": "Doctors", "booked": "Booked · 30 days" },
+    "public": "On website", "hidden": "Internal", "noPrice": "No price", "buffer": "+{n} min buffer", "open": "Open service {name}", "empty": "No services in this view.",
+    "details": "Service details", "doctorsTitle": "Doctors who provide it", "noDoctors": "No doctor provides this service, so no times can be booked.",
+    "booked30": "Booked · 30 days", "done30": "Completed · 30 days", "revenue30": "Estimated revenue · 30 days",
+    "activeHint": "Bookable.", "inactiveHint": "Not bookable. Past appointments stay.",
+    "f": { "name": "Service name", "description": "Description", "duration": "Duration (min)", "buffer": "Buffer after (min)", "price": "Price ({cur})", "priceHint": "Leave empty when there is no fixed price.", "public": "Shown to patients on the website and in online booking" },
+    "newTitle": "Add service", "newLead": "After saving, link it to the doctors who provide it.", "create": "Save service",
+    "prices": { "title": "Prices and durations", "lead": "Change the price, duration and buffer of each service right here, then save the row." },
+    "assignment": { "title": "Services per doctor", "lead": "Who provides each service. One row per doctor: tick their services and save the row.", "count": "{n} of {total}" },
+    "categories": { "title": "Categories", "lead": "Group services into categories (such as treatments, aesthetics, check-ups) to show them in order on the website and in booking.", "soon": "There is no category field in the database yet, so this page waits for the backend. This is how it will look:", "sample": { "a": "Check-ups and consultations", "b": "Treatments", "c": "Aesthetics" }, "uncategorized": "Uncategorised" }
+  },
+  "fin": {
+    "nav": { "revenue": "Revenue", "subscription": "Subscription and invoices" },
+    "title": "Finance", "lead": "Estimated revenue from appointments and the current service prices. Not actual payments.",
+    "period": { "label": "Period", "month": "This month", "last": "Last month", "q": "Last 90 days", "year": "This year" },
+    "earned": "Estimated revenue", "earnedHint": "{n} completed appointments", "expected": "Expected", "expectedHint": "{n} upcoming appointments in the period",
+    "lostNoShow": "Lost to no-shows", "lostCancel": "Lost to cancellations", "lostHint": "{n} appointments",
+    "byService": "By service", "byDoctor": "By doctor", "byBranch": "By branch", "share": "{p} of the total",
+    "unpriced": "{n} completed appointments for services without a price are not counted.", "empty": "No completed appointments in this period.",
+    "note": "How it is calculated: each service's current price × its appointments. No discounts, no earlier prices, no actual payments.",
+    "sub": { "title": "The clinic's Clinicsy subscription", "plan": "Plan", "status": "Status", "manage": "Subscription and invoices" },
+    "daily": "Revenue per day", "dailyHint": "Sum of the prices of the appointments completed each day."
+  }
+}

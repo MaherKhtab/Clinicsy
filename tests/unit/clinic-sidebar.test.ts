@@ -51,8 +51,8 @@ describe("clinic sidebar text", () => {
 
 describe("clinic sidebar sub-links", () => {
   const all = new Set(PERMISSIONS);
-  it("offers doctors and staff under the team section when both are allowed", () => {
-    expect(subLinks("team", all).map(({ label, path }) => ({ label, path }))).toEqual([{ label: "nav.doctors", path: "/doctors" }, { label: "nav.staff", path: "/staff" }]);
+  it("keeps the employee pages under the team section for a member who can invite but not manage doctors", () => {
+    expect(subLinks("team", perms("staff.invite")).map((s) => s.key)).toEqual(["employees", "roles", "invitations"]);
   });
   it("offers the four website groups, each with its own page, and the audit log under settings", () => {
     expect(subLinks("website", all).map((s) => [s.label, s.path])).toEqual([
@@ -97,8 +97,39 @@ describe("clinic sidebar sub-links", () => {
     expect(lit("/appointments/details")).toEqual(["details"]);
     expect(lit("/patients")).toEqual([]);
   });
+  it("offers the four patient pages; a single patient file lights \"files\"", () => {
+    expect(subLinks("patients", all).map((s) => [s.key, s.label, s.path])).toEqual([
+      ["list", "pt.sub.list", "/patients"], ["new", "pt.sub.new", "/patients/new"],
+      ["files", "pt.sub.files", "/patients/files"], ["visits", "pt.sub.visits", "/patients/visits"],
+    ]);
+    expect(subLinks("patients", perms("patients.read")).map((s) => s.key)).toEqual(["list", "files", "visits"]);
+    const base = "/app/x";
+    const s = (key: string) => subLinks("patients", all).find((x) => x.key === key)!;
+    const lit = (path: string) => ["list", "new", "files", "visits"].filter((k) => subActive(s(k), base + path, base));
+    expect(lit("/patients")).toEqual(["list"]);
+    expect(lit("/patients/new")).toEqual(["new"]);
+    expect(lit("/patients/files")).toEqual(["files"]);
+    expect(lit("/patients/2b1c7a52-0000-4000-8000-000000000000")).toEqual(["files"]);
+    expect(lit("/patients/visits")).toEqual(["visits"]);
+  });
+  it("offers the team, branch, service and finance pages as in the workspace", () => {
+    const keys = (id: Parameters<typeof subLinks>[0]) => subLinks(id, all).map((s) => [s.key, s.path]);
+    expect(keys("team")).toEqual([["doctors", "/doctors"], ["employees", "/staff"], ["roles", "/staff/roles"], ["invitations", "/staff/invitations"]]);
+    expect(keys("branches")).toEqual([["list", "/branches"], ["contact", "/branches/contact"], ["team", "/branches/team"]]);
+    expect(keys("services")).toEqual([["list", "/services"], ["categories", "/services/categories"], ["prices", "/services/prices"], ["assignment", "/services/assignment"]]);
+    expect(keys("finance")).toEqual([["revenue", "/finance"], ["subscription", "/billing"]]);
+    const base = "/app/x";
+    const lit = (id: Parameters<typeof subLinks>[0], path: string) => subLinks(id, all).filter((s) => subActive(s, base + path, base)).map((s) => s.key);
+    expect(lit("team", "/doctors/2b1c7a52-0000-4000-8000-000000000000")).toEqual(["doctors"]);
+    expect(lit("team", "/staff/roles")).toEqual(["roles"]);
+    expect(lit("team", "/staff")).toEqual(["employees"]);
+    expect(lit("branches", "/branches/new")).toEqual(["list"]);
+    expect(lit("branches", "/branches/team")).toEqual(["team"]);
+    expect(lit("services", "/services/2b1c7a52-0000-4000-8000-000000000000")).toEqual(["list"]);
+    expect(lit("services", "/services/prices")).toEqual(["prices"]);
+  });
   it("offers nothing when only one of the pages is allowed, or the section has none", () => {
-    expect(subLinks("team", perms("staff.invite"))).toEqual([]);
+    expect(subLinks("team", perms("doctors.manage"))).toEqual([]);
     expect(subLinks("home", all)).toEqual([]);
   });
 });

@@ -1,0 +1,61 @@
+/* Hallmark · shape: Product Ledger · genre: modern-minimal · job: sign up · theme: brand · redesign: full · draw: adc64a (hero and Pinned run swapped: the product is wide, it sits under the head)
+ * paper: --ground · accent: --primary · display: Readex Pro · body: Readex Pro · hero: Stage · nav: three-part bar (kept, shared by 20 pages) · footer: mast · signature: a point sculpture of the specialty, and one 10:30 appointment that travels through the page
+ * axes: dark/sans/blue · posture: black ground by request, blue as light · contrast: pass · fold: pass · surface: absolute · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V4 · weakest: P, a calm brand page; the argument is that the product opens the page instead of a picture of it */
+
+/* Hallmark · waive 77 · a band of one line and its action, the only one on the page · the closing call to sign up stays short */
+/* Hallmark · waive 3 · the owner asked for the four steps as cards and supplied the card design · each icon gives way to that step's own screen on hover */
+/* Hallmark · dismissed 40 · the hero text stands above the glow, whose bright centre is behind the dashboard panel */
+/* Hallmark · waive 26b · no form control and no aria-disabled in the home sections · the only disabled controls live in the shared button recipe */
+/* Hallmark · dropped /services, /solutions, {id === "pricing" ? "/pricing" : `${base}#${id}`}, footer-company, footer-legal, footer-product, onClick={() => setKey(x.key)} · the template button still picks its template and now also turns the sculpture · the links are all still on the page: the footer now builds its links and ids from a list, which the static check cannot read */
+
+/* Only the home page uses these. Colours come from src/styles/lagoon.css, the font from care.css. */
+:root {
+  --home-display: clamp(2.5rem, 1.6rem + 3vw, 4rem);
+  --home-section: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  --home-title: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --home-gap: clamp(4.5rem, 3rem + 5vw, 8rem);
+  /* A clinic template is always a light page, in dark mode too. */
+  --template-paper: #ffffff;
+  --home-band: clamp(4rem, 3rem + 4vw, 7rem);
+}
+
+html:has(.home), html:has(.home) body { overflow-x: clip; }
+/* Anchors and keyboard focus stop below the sticky header, never under it. */
+html:has(.home) { scroll-padding-block: 5.5rem 1.5rem; }
+
+.home h1, .home h2, .home h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.home p { text-wrap: pretty; }
+.home-display { font-size: var(--home-display); line-height: 1.12; font-weight: 600; letter-spacing: -.02em; }
+.home-section { font-size: var(--home-section); line-height: 1.15; font-weight: 600; letter-spacing: -.02em; }
+.home-title { font-size: var(--home-title); line-height: 1.3; font-weight: 600; }
+/* "Online-Terminbuchung" is one long word: a step smaller keeps the product on the first screen. */
+:lang(de) .home-display { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem); }
+/* Arabic letters join: tracking would pull them apart. */
+[dir="rtl"] :is(.home-display, .home-section) { letter-spacing: 0; line-height: 1.3; }
+
+/* The product stands in front of a deep blue glow that fades into the black page on every side. */
+.home-depth { background: radial-gradient(62% 27% at 50% 72%, color-mix(in oklab, var(--lagoon-sea) 80%, var(--ground)), color-mix(in oklab, var(--lagoon-sea) 30%, var(--ground)) 55%, var(--ground) 100%) var(--ground); }
+
+/* The one entrance, from a visible resting state. */
+.home-enter { animation: home-enter .7s cubic-bezier(.23, 1, .32, 1) calc(var(--i, 0) * 70ms) backwards; }
+@keyframes home-enter { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .home-enter { animation: none; } }
+
+/* The hero's words rise one by one; the headline's turn up from lying flat, like the dashboard below. */
+.home-word { display: inline-block; animation: home-word .6s cubic-bezier(.23, 1, .32, 1) calc(var(--w) * 40ms) backwards; }
+.home-word-tall { transform-origin: 50% 100%; animation: home-word-tall .9s cubic-bezier(.23, 1, .32, 1) calc(var(--w) * 130ms) backwards; }
+@keyframes home-word { from { opacity: 0; transform: translateY(.6em); } }
+@keyframes home-word-tall { from { opacity: 0; transform: perspective(600px) translateY(.5em) rotateX(-70deg); } }
+
+/* Then a light passes over the headline, word after word, and rests before it returns. */
+.home-wave { display: inline-block; animation: home-wave 6s ease-in-out calc(1.6s + var(--w) * .22s) infinite; }
+@keyframes home-wave {
+  0%, 22%, 100% { color: inherit; transform: none; }
+  9% { color: var(--lagoon-shallow); transform: translateY(-.07em); }
+}
+section:has([data-motion="paused"]) .home-wave { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .home-word, .home-wave { animation: none; } }
+
+.home-gap { padding-block: var(--home-gap); }
+.home-band { padding-block: var(--home-band); }

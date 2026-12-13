@@ -4,24 +4,24 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { cn } from "@/lib/utils";
 import { listPublicPlans, type PublicPlan } from "@/modules/billing/public";
 import { logger } from "@/lib/logger";
-import { Heading, Screen, cta } from "./ui";
+import { Heading, Section, cta } from "./ui";
 
 const rows = ["branches", "doctors", "staff", "website_locales", "custom_domain", "email_reminders"] as const;
 /** The plan new clinics trial on (bootstrap_trial_subscription in migration 0004). */
 const TRIAL_PLAN = "professional";
 
 /**
- * 8. Plan comparison: prices and limits read from the plans / plan_features tables,
+ * 5. Plan comparison: prices and limits read from the plans / plan_features tables,
  * the same rows the entitlement guard enforces, so the page can never promise more than the product allows.
  */
 export async function Pricing({ signedIn }: { signedIn: boolean }) {
   const t = await getTranslations("site.pricing");
   return (
-    <Screen id="pricing">
+    <Section id="pricing" band="tint">
       <Heading id="pricing" title={t("title")} lead={t("lead")} />
       <PlanComparison signedIn={signedIn} />
-      <Link href="/pricing" className="mt-6 w-fit font-medium text-primary underline-offset-4 hover:underline">{t("details")}</Link>
-    </Screen>
+      <Link href="/pricing" className="mt-4 inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">{t("details")}</Link>
+    </Section>
   );
 }
 
@@ -54,7 +54,7 @@ export async function PlanComparison({ signedIn, fit }: { signedIn: boolean; fit
       ) : (
         <>
           {/* Wide screens: one comparison table. */}
-          <div className="mt-10 hidden overflow-hidden rounded-3xl border border-line bg-paper md:block">
+          <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line bg-paper md:block">
             <table className="w-full table-fixed text-center">
               <caption className="sr-only">{t("title")}</caption>
               <thead>
@@ -93,7 +93,7 @@ export async function PlanComparison({ signedIn, fit }: { signedIn: boolean; fit
           {/* Phones: one card per plan with the same rows. */}
           <ul className="mt-10 grid gap-5 md:hidden">
             {plans.map((p) => (
-              <li key={p.key} className={cn("rounded-3xl border bg-paper p-6", p.key === TRIAL_PLAN ? "border-primary" : "border-line")}>
+              <li key={p.key} className={cn("rounded-2xl border bg-paper p-6", p.key === TRIAL_PLAN ? "border-primary" : "border-line")}>
                 <p className="text-lg font-semibold">{name(p)}</p>
                 {fit?.[p.key] && <p className="mt-1 text-sm text-muted">{fit[p.key]}</p>}
                 <p className="mt-1"><span className="text-3xl font-semibold tabular-nums">{price(p)}</span> <span className="text-sm text-muted">{t("perMonth")}</span></p>

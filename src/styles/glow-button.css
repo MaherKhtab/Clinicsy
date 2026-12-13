@@ -1,0 +1,112 @@
+/*
+ * From Uiverse.io by InfinityLoopGames - https://uiverse.io/InfinityLoopGames/rotten-dog-63
+ * MIT License, Copyright (c) cssbuttons-io (cssbuttons.io), InfinityLoopGames (InfinityLoop)
+ *
+ * The buttons of the public site: `cta()` in features/marketing/home/ui.tsx sets the classes, and they only
+ * come alive under .lagoon, so sign-in, onboarding and the dashboard keep their plain buttons.
+ *
+ * Adapted: the fill is a shade darker than the original rgb(61, 127, 136), so the label reads at 4.5:1;
+ * the focus ring is back; where text stands close the glow is drawn smaller; and all of its light is turned
+ * down, as the owner found the original too bright to look at. --glow-light is the dial: 1 is the original.
+ */
+:root:has(.lagoon) .glow-button {
+  --glow-light: .3;
+  --glow-color: rgb(176, 236, 242);
+  --glow-near: rgb(123 225 235 / calc(var(--glow-light) * 100%));
+  --glow-far: rgb(123 225 235 / calc(var(--glow-light) * 50%));
+  --btn-color: rgb(24, 78, 92);
+  /* Reach of the outer glow: blur and spread at rest, spread on hover. */
+  --glow-blur: 2.5em;
+  --glow-spread: 0em;
+  --glow-hover: .5em;
+
+  position: relative;
+  border: .125em solid color-mix(in srgb, var(--glow-color) 70%, transparent);
+  border-radius: 1em;
+  padding: .75em 2em;
+  color: var(--glow-color);
+  background-color: var(--btn-color);
+  font-weight: 600;
+  box-shadow:
+    0 0 .75em 0 var(--glow-near),
+    0 0 var(--glow-blur) var(--glow-spread) var(--glow-far),
+    inset 0 0 .75em 0 var(--glow-near);
+  transition: color .3s, background-color .3s, box-shadow .3s, scale .15s;
+}
+
+/* The light it throws on the floor. The original perspective of 1.5em is shorter than the blur reaches,
+   which spreads the light over the whole page and turns its black grey; 6em keeps it under the button. */
+:root:has(.lagoon) .glow-button::after {
+  content: "";
+  position: absolute;
+  top: 120%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--glow-near);
+  filter: blur(2em);
+  opacity: .6;
+  transform: perspective(6em) rotateX(35deg) scale(1, .6);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  :root:has(.lagoon) .glow-button:hover {
+    opacity: 1;
+    color: var(--btn-color);
+    background-color: var(--glow-color);
+    box-shadow:
+      0 0 .75em 0 var(--glow-near),
+      0 0 var(--glow-blur) var(--glow-hover) var(--glow-far);
+  }
+}
+
+:root:has(.lagoon) .glow-button:active {
+  opacity: 1;
+  box-shadow:
+    0 0 .5em 0 var(--glow-near),
+    0 0 calc(var(--glow-blur) * .625) var(--glow-hover) var(--glow-far),
+    inset 0 0 .5em 0 var(--glow-near);
+}
+
+/* Close quarters: a table, a form, a menu. The same light, kept near the button. */
+:root:has(.lagoon) :is(table, form, [role="dialog"]) .glow-button,
+:root:has(.lagoon) .glow-button.w-full { --glow-blur: 1.25em; --glow-hover: .1em; padding-inline: 1em; }
+:root:has(.lagoon) :is(table, form, [role="dialog"]) .glow-button::after,
+:root:has(.lagoon) .glow-button.w-full::after { content: none; }
+@media (width < 40rem) {
+  :root:has(.lagoon) .glow-button { --glow-blur: 1.5em; --glow-hover: .2em; }
+  :root:has(.lagoon) .glow-button::after { content: none; }
+}
+
+:root:has(.lagoon) .glow-button:disabled { box-shadow: none; opacity: .5; }
+:root:has(.lagoon) .glow-button:disabled::after { content: none; }
+
+/* The second button of a pair: the same frame, unlit until the pointer reaches it. */
+:root:has(.lagoon) .glow-button-quiet {
+  --glow-color: rgb(176, 236, 242);
+  border: .125em solid color-mix(in srgb, var(--glow-color) 55%, transparent);
+  border-radius: 1em;
+  color: var(--glow-color);
+  background-color: transparent;
+  font-weight: 600;
+  transition: color .3s, border-color .3s, background-color .3s, box-shadow .3s, scale .15s;
+}
+:root:has(.lagoon) .glow-button-quiet.border-transparent { border-color: transparent; }
+:root:has(.lagoon) .glow-button-quiet:active { background-color: color-mix(in srgb, var(--glow-color) 14%, transparent); }
+@media (hover: hover) {
+  :root:has(.lagoon) .glow-button-quiet:hover {
+    border-color: var(--glow-color);
+    background-color: color-mix(in srgb, var(--glow-color) 8%, transparent);
+    box-shadow: 0 0 .75em 0 color-mix(in srgb, var(--glow-color) 25%, transparent);
+  }
+}
+/* On the blue band the pale blue line would fade; white carries it. */
+:root:has(.lagoon) .sea .glow-button-quiet { --glow-color: rgb(255, 255, 255); }
+
+/* Next to a lit button, the ring has to stand clear of the light. */
+:root:has(.lagoon) :is(.glow-button, .glow-button-quiet):focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:has(.lagoon) :is(.glow-button, .glow-button-quiet) { transition: none; }
+}

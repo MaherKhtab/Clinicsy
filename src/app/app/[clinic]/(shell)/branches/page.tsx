@@ -1,111 +1,74 @@
-import { ActionForm, SubmitButton } from "@/components/action-form";
-import { Badge, Card, EmptyState, Field, NoPermission, PageHeader } from "@/components/ui";
-import { HoursGrid } from "@/components/hours-grid";
-import { can } from "@/modules/rbac/policy";
-import { getWeeklyHours, listBranches, listExceptions } from "@/modules/branches/service";
-import { listDoctors } from "@/modules/doctors/service";
-import { formatLocal } from "@/lib/time";
-import type { DictKey } from "@/lib/i18n/dictionaries";
+import { MapPin, Phone, Plus } from "lucide-react";
+import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { NoPermission } from "@/components/ui";
+import { Empty } from "@/components/ui/panel";
+import { addDaysISO, localDate, zonedToUtc } from "@/lib/time";
+import { cn } from "@/lib/utils";
 import { pageContext } from "@/app/app/[clinic]/_page";
-import { createBranchAction, createExceptionAction, deleteExceptionAction, hoursAction, toggleBranchAction, updateBranchAction } from "@/app/app/[clinic]/actions";
+import { can } from "@/modules/rbac/policy";
+import { listAppointments } from "@/modules/appointments/service";
+import { listDoctors } from "@/modules/doctors/service";
+import { listBranches, listWorkingHours } from "@/modules/branches/service";
+import { ptFormat } from "@/features/clinic-patients/format";
+import { branchNow, doctorBranchIds, pickView } from "@/features/clinic-manage/compute";
+import { branchLinks } from "@/features/clinic-manage/section-links";
+import { MgHeader, Pill, Tabs } from "@/features/clinic-manage/ui";
 
-type B = Awaited<ReturnType<typeof listBranches>>[number];
+type Search = Record<string, string | string[] | undefined>;
+const VIEWS = ["active", "inactive", "all"] as const;
 
-function BranchFields({ t, b, tz }: { t: (k: DictKey) => string; b?: B; tz: string }) {
-  return (
-    <>
-      <Field label={t("common.name")} name="name"><input name="name" required defaultValue={b?.name} className="input" /></Field>
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Field label={t("common.address")} name="address"><input name="address" defaultValue={b?.address ?? ""} className="input" /></Field>
-        <Field label={t("common.city")} name="city"><input name="city" defaultValue={b?.city ?? ""} className="input" /></Field>
-        <Field label={t("common.phone")} name="phone"><input name="phone" defaultValue={b?.phone ?? ""} className="input" /></Field>
-      </div>
-      <Field label={t("common.timezone")} name="timezone"><input name="timezone" required defaultValue={b?.timezone ?? tz} className="input" dir="ltr" /></Field>
-    </>
-  );
-}
-
-export default async function BranchesPage({ params }: { params: Promise<{ clinic: string }> }) {
-  const { slug, ctx, t, i18n, msgs } = await pageContext(params);
+/** Branches in the workspace look: a card each with open-now, today's hours, doctors and the coming week (real backend). */
+export default async function BranchesPage({ params, searchParams }: { params: Promise<{ clinic: string }>; searchParams: Promise<Search> }) {
+  const [{ ctx, t, base }, sp, tm, locale] = await Promise.all([pageContext(params), searchParams, getTranslations("mg"), getLocale()]);
   if (!can(ctx, "branches.manage")) return <NoPermission text={t("state.noPermission")} />;
-  const [branches, exceptions, doctors] = await Promise.all([listBranches(ctx), listExceptions(ctx), listDoctors(ctx)]);
-  const hours = await Promise.all(branches.map((b) => getWeeklyHours(ctx, b.id, null)));
   const tz = ctx.clinic.timezone;
+  const f = ptFormat(locale, tz);
+  const now = new Date();
+  const today = localDate(now, tz);
+  const view = pickView(sp, VIEWS, "active");
+  const [branches, doctors, hours, appts] = await Promise.all([
+    listBranches(ctx), listDoctors(ctx), listWorkingHours(ctx),
+    can(ctx, "appointments.read") ? listAppointments(ctx, { from: now, to: zonedToUtc(addDaysISO(today, 8), "00:00", tz) }) : Promise.resolve(null),
+  ]);
+  const counts = { active: branches.filter((b) => b.isActive).length, inactive: branches.filter((b) => !b.isActive).length, all: branches.length };
+  const shown = branches.filter((b) => view === "all" || b.isActive === (view === "active"));
+  const activeDoctors = doctors.filter((d) => d.isActive);
+
   return (
-    <>
-      <PageHeader title={t("nav.branches")} />
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="space-y-4 lg:col-span-2">
-          {branches.length === 0 && <EmptyState text={t("state.empty")} />}
-          {branches.map((b, i) => (
-            <Card key={b.id}>
-              <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-lg font-medium">{b.name}</h2>
-                <div className="flex items-center gap-2">
-                  <Badge tone={b.isActive ? "green" : "slate"}>{t(b.isActive ? "common.active" : "common.inactive")}</Badge>
-                  <ActionForm action={toggleBranchAction.bind(null, slug, b.id, !b.isActive)} messages={msgs} className="">
-                    <SubmitButton className="btn-secondary">{t(b.isActive ? "common.deactivate" : "common.activate")}</SubmitButton>
-                  </ActionForm>
-                </div>
-              </div>
-              <details>
-                <summary className="cursor-pointer text-sm text-teal-700">{t("common.edit")}</summary>
-                <ActionForm action={updateBranchAction.bind(null, slug, b.id)} messages={msgs} className="mt-3 space-y-3">
-                  <BranchFields t={t} b={b} tz={tz} />
-                  <SubmitButton>{t("common.save")}</SubmitButton>
-                </ActionForm>
-              </details>
-              <h3 className="mt-4 mb-2 font-medium">{t("branches.hours")}</h3>
-              <ActionForm action={hoursAction.bind(null, slug, b.id, null)} messages={msgs}>
-                <HoursGrid rows={hours[i] ?? []} t={t} />
-                <SubmitButton>{t("common.save")}</SubmitButton>
-              </ActionForm>
-            </Card>
-          ))}
-          <Card title={t("branches.exceptions")}>
-            {exceptions.length === 0 ? <EmptyState text={t("state.empty")} /> : (
-              <ul className="mb-4 space-y-2 text-sm">
-                {exceptions.map((e) => (
-                  <li key={e.id} className="flex items-center justify-between">
-                    <span>
-                      {formatLocal(e.startsAt, tz, i18n.intl)} → {formatLocal(e.endsAt, tz, i18n.intl)} ·{" "}
-                      {branches.find((b) => b.id === e.branchId)?.name ?? "*"} · {doctors.find((d) => d.id === e.doctorId)?.displayName ?? "*"}
-                      {e.reason ? ` · ${e.reason}` : ""}
-                    </span>
-                    <ActionForm action={deleteExceptionAction.bind(null, slug, e.id)} messages={msgs} className="">
-                      <SubmitButton className="btn-danger">{t("common.delete")}</SubmitButton>
-                    </ActionForm>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <ActionForm action={createExceptionAction.bind(null, slug)} messages={msgs} resetOnSuccess>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <Field label={t("appt.branch")} name="branchId">
-                  <select name="branchId" className="input"><option value="">*</option>{branches.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}</select>
-                </Field>
-                <Field label={t("appt.doctor")} name="doctorId">
-                  <select name="doctorId" className="input"><option value="">*</option>{doctors.map((d) => <option key={d.id} value={d.id}>{d.displayName}</option>)}</select>
-                </Field>
-                <Field label={t("branches.from")} name="fromDate">
-                  <div className="flex gap-1"><input type="date" name="fromDate" required className="input" /><input type="time" name="fromTime" className="input" /></div>
-                </Field>
-                <Field label={t("branches.to")} name="toDate">
-                  <div className="flex gap-1"><input type="date" name="toDate" required className="input" /><input type="time" name="toTime" className="input" /></div>
-                </Field>
-              </div>
-              <Field label={t("appt.reason")} name="reason"><input name="reason" maxLength={200} className="input" /></Field>
-              <SubmitButton>{t("branches.addException")}</SubmitButton>
-            </ActionForm>
-          </Card>
-        </div>
-        <Card title={t("branches.new")}>
-          <ActionForm action={createBranchAction.bind(null, slug)} messages={msgs} resetOnSuccess>
-            <BranchFields t={t} tz={tz} />
-            <SubmitButton>{t("common.create")}</SubmitButton>
-          </ActionForm>
-        </Card>
+    <div className="@container text-ink" data-testid="mg-branches">
+      <MgHeader title={tm("br.title")} lead={tm("br.lead")} links={branchLinks(base, tm, "list")} action={{ href: `${base}/branches/new`, text: tm("br.add"), icon: Plus }} />
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <Tabs label={tm("br.view.label")} items={VIEWS.map((v) => ({ href: v === "active" ? `${base}/branches` : `${base}/branches?view=${v}`, text: tm(`br.view.${v}`), n: f.n(counts[v]), on: view === v }))} />
+        <p aria-live="polite" className="font-semibold">{tm("br.found", { n: f.n(shown.length) })}</p>
       </div>
-    </>
+      {shown.length === 0 ? <div className="mt-4 rounded-[20px] bg-paper p-6"><Empty>{tm("br.empty")}</Empty></div> : (
+        <ul className="mt-4 grid gap-4 @min-[40rem]:grid-cols-2 @min-[70rem]:grid-cols-3">
+          {shown.map((b) => {
+            const state = branchNow(hours, b.id, now, b.timezone);
+            const nDoctors = activeDoctors.filter((d) => doctorBranchIds(hours, d.id).ids.includes(b.id)).length;
+            const week = appts?.filter((a) => a.branchId === b.id && (a.status === "pending" || a.status === "confirmed")).length;
+            const where = [b.address, b.city].filter(Boolean).join(locale === "ar" ? "، " : ", ");
+            return (
+              <li key={b.id} className="relative flex flex-col rounded-[20px] bg-paper p-5 shadow-[0_8px_24px_-16px_rgb(14_28_47/.25)] transition-[translate,box-shadow] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-18px_rgb(14_28_47/.35)]">
+                <div className="flex items-start justify-between gap-3">
+                  <Link href={`${base}/branches/${b.id}`} aria-label={tm("br.open", { name: b.name })} className="min-w-0 truncate text-lg font-semibold after:absolute after:inset-0 after:rounded-[20px] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary">
+                    <bdi>{b.name}</bdi>
+                  </Link>
+                  {!b.isActive ? <Pill tone="muted">{tm("c.inactive")}</Pill> : <Pill tone={state.open ? "good" : "muted"}>{state.open ? tm("c.openNow") : tm("c.closedNow")}</Pill>}
+                </div>
+                <p className="mt-2 flex items-start gap-2 text-sm"><MapPin aria-hidden className="mt-0.5 size-4 shrink-0 text-muted" strokeWidth={1.75} /><span className={cn(!where && "text-muted")}>{where || tm("br.contact.missing")}</span></p>
+                <p className="mt-1 flex items-center gap-2 text-sm"><Phone aria-hidden className="size-4 shrink-0 text-muted" strokeWidth={1.75} />{b.phone ? <bdi dir="ltr">{b.phone}</bdi> : <span className="text-muted">{tm("br.contact.missing")}</span>}</p>
+                <p className="mt-3 text-sm text-muted">{state.shift ? tm("c.hoursToday", { from: state.shift[0], to: state.shift[1] }) : tm("c.closedToday")}</p>
+                <dl className={cn("mt-4 grid gap-2 rounded-2xl bg-ground/60 p-3 text-center", week === undefined ? "grid-cols-1" : "grid-cols-2")}>
+                  <div className="min-w-0"><dt className="truncate text-xs text-muted">{tm("br.doctors")}</dt><dd className="font-semibold tabular-nums">{f.n(nDoctors)}</dd></div>
+                  {week !== undefined && <div className="min-w-0"><dt className="truncate text-xs text-muted">{tm("br.week")}</dt><dd className="font-semibold tabular-nums">{f.n(week)}</dd></div>}
+                </dl>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </div>
   );
 }

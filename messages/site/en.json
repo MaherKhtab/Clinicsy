@@ -21,7 +21,9 @@
     "lead": "Clinicsy builds your clinic a website in Arabic, German and English, takes patient bookings day and night, and keeps every doctor's calendar in order.",
     "fact": "14 days free on the Professional plan. No payment card needed.",
     "start": "Start free trial",
-    "demo": "View live demo"
+    "demo": "View live demo",
+    "pause": "Pause motion",
+    "play": "Play motion"
   },
   "sample": {
     "clinic": "Riverside Dental",

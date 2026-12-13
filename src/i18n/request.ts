@@ -4,7 +4,7 @@ import { getPrefs } from "@/lib/prefs.server";
 // اللغة من cookie وليست من الرابط، حتى يبقى المسار /owner كما في الـ Blueprint.
 export default getRequestConfig(async () => {
   const { locale } = await getPrefs();
-  const [base, overview, clinics, billing, app, appt, platform, site, legal, faq, partners, testimonials, pricing, contact, solutions, about, services, resources, cookies, notfound, auth, onboarding] = await Promise.all([
+  const [base, overview, clinics, billing, app, appt, platform, site, legal, faq, partners, testimonials, pricing, contact, solutions, about, services, resources, cookies, notfound, auth, onboarding, pt, mg] = await Promise.all([
     import(`../../messages/${locale}.json`),
     import(`../../messages/overview/${locale}.json`),
     import(`../../messages/clinics/${locale}.json`),
@@ -27,6 +27,8 @@ export default getRequestConfig(async () => {
     import(`../../messages/notfound/${locale}.json`),
     import(`../../messages/auth/${locale}.json`),
     import(`../../messages/onboarding/${locale}.json`),
+    import(`../../messages/pt/${locale}.json`),
+    import(`../../messages/mg/${locale}.json`),
   ]);
-  return { locale, timeZone: "Europe/Berlin", messages: { ...base.default, overview: overview.default, clinics: clinics.default, billing: billing.default, app: app.default, appt: appt.default, platform: platform.default, site: site.default, legal: legal.default, faq: faq.default, partners: partners.default, testimonials: testimonials.default, pricing: pricing.default, contact: contact.default, solutions: solutions.default, about: about.default, services: services.default, resources: resources.default, cookies: cookies.default, notfound: notfound.default, auth: auth.default, onboarding: onboarding.default } };
+  return { locale, timeZone: "Europe/Berlin", messages: { ...base.default, overview: overview.default, clinics: clinics.default, billing: billing.default, app: app.default, appt: appt.default, platform: platform.default, site: site.default, legal: legal.default, faq: faq.default, partners: partners.default, testimonials: testimonials.default, pricing: pricing.default, contact: contact.default, solutions: solutions.default, about: about.default, services: services.default, resources: resources.default, cookies: cookies.default, notfound: notfound.default, auth: auth.default, onboarding: onboarding.default, pt: pt.default, mg: mg.default } };
 });

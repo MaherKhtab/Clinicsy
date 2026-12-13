@@ -2,7 +2,7 @@ import { and, desc, eq, ilike, isNull, or, sql } from "drizzle-orm";
 import { z } from "zod";
 import { withTenant, type Tx } from "@/lib/db/tenant";
 import { containsPattern } from "@/lib/sql-like";
-import { appointments, patients, services, doctors } from "@/lib/db/schema";
+import { appointments, branches, patients, services, doctors } from "@/lib/db/schema";
 import { AppError, notFound, pgErrorCode, PG } from "@/lib/errors";
 import type { ClinicContext } from "@/modules/rbac/permissions";
 import { assertActive, assertCan } from "@/modules/rbac/policy";
@@ -27,11 +27,40 @@ const active = (clinicId: string) => and(eq(patients.clinicId, clinicId), isNull
 export async function listPatients(ctx: ClinicContext, q?: string) {
   assertCan(ctx, "patients.read");
   return withTenant(ctx, (tx) => {
-    const term = q?.trim();
-    const where = term
-      ? and(active(ctx.clinicId), or(ilike(patients.fullName, containsPattern(term)), ilike(patients.email, containsPattern(term)), ilike(patients.phone, containsPattern(term))))
-      : active(ctx.clinicId);
-    return tx.select().from(patients).where(where).orderBy(desc(patients.createdAt)).limit(200);
+    return tx.select().from(patients).where(searchWhere(ctx.clinicId, q)).orderBy(desc(patients.createdAt)).limit(200);
+  });
+}
+
+const searchWhere = (clinicId: string, q?: string) => {
+  const term = q?.trim();
+  return term
+    ? and(active(clinicId), or(ilike(patients.fullName, containsPattern(term)), ilike(patients.email, containsPattern(term)), ilike(patients.phone, containsPattern(term))))
+    : active(clinicId);
+};
+
+/**
+ * The patients list and files: administrative fields plus counts from the appointments (visits = completed,
+ * no-shows, cancellations), the last visit and the next live appointment. Clinic-wide, like listPatients.
+ */
+export async function listPatientsOverview(ctx: ClinicContext, q?: string) {
+  assertCan(ctx, "patients.read");
+  return withTenant(ctx, async (tx) => {
+    const stats = tx.select({
+      patientId: appointments.patientId,
+      visits: sql<number>`count(*) filter (where ${appointments.status} = 'completed')`.mapWith(Number).as("visits"),
+      noShows: sql<number>`count(*) filter (where ${appointments.status} = 'no_show')`.mapWith(Number).as("no_shows"),
+      cancelled: sql<number>`count(*) filter (where ${appointments.status} = 'cancelled')`.mapWith(Number).as("cancelled"),
+      lastVisitAt: sql<string | null>`max(${appointments.startsAt}) filter (where ${appointments.status} = 'completed')`.as("last_visit_at"),
+      nextAt: sql<string | null>`min(${appointments.startsAt}) filter (where ${appointments.status} in ('pending', 'confirmed') and ${appointments.startsAt} > now())`.as("next_at"),
+    }).from(appointments).where(eq(appointments.clinicId, ctx.clinicId)).groupBy(appointments.patientId).as("stats");
+    const rows = await tx.select({
+      id: patients.id, fullName: patients.fullName, email: patients.email, phone: patients.phone, dateOfBirth: patients.dateOfBirth,
+      preferredLocale: patients.preferredLocale, consentMarketing: patients.consentMarketing, createdAt: patients.createdAt,
+      visits: stats.visits, noShows: stats.noShows, cancelled: stats.cancelled, lastVisitAt: stats.lastVisitAt, nextAt: stats.nextAt,
+    }).from(patients).leftJoin(stats, eq(stats.patientId, patients.id))
+      .where(searchWhere(ctx.clinicId, q)).orderBy(desc(patients.createdAt)).limit(1000);
+    const date = (v: string | Date | null) => (v === null ? null : new Date(v));
+    return rows.map((r) => ({ ...r, visits: Number(r.visits ?? 0), noShows: Number(r.noShows ?? 0), cancelled: Number(r.cancelled ?? 0), lastVisitAt: date(r.lastVisitAt), nextAt: date(r.nextAt) }));
   });
 }
 
@@ -41,10 +70,11 @@ export async function getPatient(ctx: ClinicContext, patientId: string) {
     const [p] = await tx.select().from(patients).where(and(active(ctx.clinicId), eq(patients.id, patientId)));
     if (!p) throw notFound("patient");
     const history = await tx
-      .select({ id: appointments.id, startsAt: appointments.startsAt, status: appointments.status, serviceName: services.name, doctorName: doctors.displayName })
+      .select({ id: appointments.id, startsAt: appointments.startsAt, endsAt: appointments.endsAt, status: appointments.status, serviceName: services.name, doctorName: doctors.displayName, branchName: branches.name })
       .from(appointments)
       .innerJoin(services, eq(services.id, appointments.serviceId))
       .innerJoin(doctors, eq(doctors.id, appointments.doctorId))
+      .innerJoin(branches, eq(branches.id, appointments.branchId))
       .where(and(eq(appointments.clinicId, ctx.clinicId), eq(appointments.patientId, patientId)))
       .orderBy(desc(appointments.startsAt));
     return { patient: p, history };

@@ -99,14 +99,15 @@ function Choice({ name, value, options, onChange, legend, hint, quiet, soon }: {
 export function NewForm({ slug, base, action, msgs, branches, services, doctors, initial, canFind, soon }: {
   slug: string; base: string; action: (prev: ActionState, fd: FormData) => Promise<ActionState>; msgs: FormMessages;
   branches: (Option & { timezone: string })[]; services: (Option & { duration: number; doctorIds: string[] })[]; doctors: Option[];
-  initial: { branchId: string; doctorId: string; day: string }; canFind: boolean; soon: string;
+  initial: { branchId: string; doctorId: string; day: string; patient?: Hit | null }; canFind: boolean; soon: string;
 }) {
   const t = useTranslations("appt");
   const sourceName = useTranslations("app.source");
   const f = dayFormat(useLocale());
-  const [v, setV] = useState({ ...initial, serviceId: "", slot: "", time: "", source: "phone", patient: "", phone: "", note: "" });
+  const { patient: initialPatient = null, ...start } = initial;
+  const [v, setV] = useState({ ...start, serviceId: "", slot: "", time: "", source: "phone", patient: "", phone: "", note: "" });
   const [mode, setMode] = useState(canFind ? "existing" : "fresh");
-  const [picked, setPicked] = useState<Hit | null>(null);
+  const [picked, setPicked] = useState<Hit | null>(canFind ? initialPatient : null);
   // One id per form view: a double submit returns the same appointment (bookByStaff requestId).
   const requestId = useMemo(() => crypto.randomUUID(), []);
   const set = (change: Partial<typeof v>) => setV((prev) => ({ ...prev, ...change }));

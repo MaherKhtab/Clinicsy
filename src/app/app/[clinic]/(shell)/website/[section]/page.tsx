@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { NoPermission } from "@/components/ui";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { WebsiteEditor } from "@/components/website-editor";
+import { WebsiteEditor, type SectionHelp } from "@/components/website-editor";
 import type { DictKey } from "@/lib/i18n/dictionaries";
 import { withTenant } from "@/lib/db/tenant";
 import { formatLocal, formatMoney } from "@/lib/time";
@@ -13,11 +13,12 @@ import { listDoctors } from "@/modules/doctors/service";
 import { can } from "@/modules/rbac/policy";
 import { listServices } from "@/modules/services/service";
 import { SECTION_TYPES } from "@/modules/website/sections";
-import { getEditorState } from "@/modules/website/service";
+import { getEditorState, getSiteCatalogue } from "@/modules/website/service";
 import { pageContext } from "@/app/app/[clinic]/_page";
 import { applyTemplateAction, publishAction, restoreVersionAction, saveDraftAction, themeAction } from "@/app/app/[clinic]/actions";
 import DomainsPage from "../../domains/page";
 import { findSiteSection } from "@/features/clinic-website/registry";
+import { PLACEHOLDER_FIELDS, SECTION_GUIDE } from "@/features/clinic-website/section-guide";
 import { SOON } from "@/features/clinic-website/soon";
 import { ColorsSection, CustomSection, DoctorsSection, InfoSection, ItemsSection, ServicesSection, ThemesSection } from "@/features/clinic-website/sections";
 import { Panel, ReadyPill, SITE_ICONS, SoonForm, SoonPill } from "@/features/clinic-website/ui";
@@ -58,7 +59,7 @@ export default async function WebsiteSectionPage({ params }: Props) {
   switch (sec.id) {
     case "themes": {
       const state = await getEditorState(ctx);
-      return page(<ThemesSection t={t} locale={i18n.locale} current={state.templateKey} apply={applyTemplateAction.bind(null, slug)} msgs={msgs} />);
+      return page(<ThemesSection t={t} locale={i18n.locale} current={state.templateKey} apply={applyTemplateAction.bind(null, slug)} msgs={msgs} previewHref={(key) => `${base}/website/themes/${key}`} />);
     }
     case "colors": {
       const state = await getEditorState(ctx);
@@ -86,28 +87,38 @@ export default async function WebsiteSectionPage({ params }: Props) {
       return page(<DoctorsSection t={t} doctors={doctors} manageHref={can(ctx, "doctors.manage") ? `${base}/doctors` : undefined} />);
     }
     case "editor": {
-      const [state, ent] = await Promise.all([getEditorState(ctx), withTenant(ctx, (tx) => getEntitlements(tx, ctx.clinicId))]);
+      const [state, ent, site] = await Promise.all([getEditorState(ctx), withTenant(ctx, (tx) => getEntitlements(tx, ctx.clinicId)), getSiteCatalogue(ctx)]);
       const canPublish = can(ctx, "website.publish");
+      const help = Object.fromEntries(SECTION_TYPES.map((type) => {
+        const g = SECTION_GUIDE[type];
+        return [type, {
+          desc: t(`web.guide.${type}`),
+          managed: g.managed ? { text: t(`web.guide.${type}.managed`), href: g.managedAt && g.perm && can(ctx, g.perm) ? `${base}${g.managedAt}` : undefined } : undefined,
+        }];
+      })) as SectionHelp;
       return page(
-        <div className="grid items-start gap-4 @min-[64rem]:grid-cols-[minmax(0,1fr)_20rem]">
-          <div className="min-w-0">
-            <WebsiteEditor
-              initial={state.draft}
-              text={Object.fromEntries([
-                ...(["title", "subtitle", "body", "intro", "ctaLabel", "imageUrl", "mapUrl", "question", "answer", "quote", "author"] as const).map((k) => [`field.${k}`, t(`web.field.${k}`)]),
-                ...SECTION_TYPES.map((k) => [`section.${k}`, t(`web.section.${k}`)]),
-              ])}
-              maxLocales={ent.features.website_locales?.limit ?? 1}
-              save={saveDraftAction.bind(null, slug)}
-              publishAction={canPublish ? publishAction.bind(null, slug) : undefined}
-              labels={{
-                saveDraft: t("web.saveDraft"), publish: t("web.publish"), theme: t("web.theme"), font: t("web.font"),
-                locales: t("web.locales"), defaultLocale: t("web.defaultLocale"), visible: t("web.visible"), moveUp: t("web.moveUp"),
-                moveDown: t("web.moveDown"), addSection: t("web.addSection"), delete: t("common.delete"), draftSaved: t("web.draftSaved"),
-                published: t("web.published"), unsaved: t("web.unsaved"), error: t("error.VALIDATION"), planLimit: t("error.PLAN_LIMIT"),
-              }}
-            />
-          </div>
+        <div className="grid gap-6">
+          <WebsiteEditor
+            initial={state.draft}
+            site={site}
+            templateKey={state.templateKey}
+            help={help}
+            placeholders={Object.fromEntries(PLACEHOLDER_FIELDS.map((k) => [k, t(`web.ph.${k}`)]))}
+            text={Object.fromEntries([
+              ...(["title", "subtitle", "body", "intro", "ctaLabel", "imageUrl", "mapUrl", "question", "answer", "quote", "author"] as const).map((k) => [`field.${k}`, t(`web.field.${k}`)]),
+              ...SECTION_TYPES.map((k) => [`section.${k}`, t(`web.section.${k}`)]),
+            ])}
+            maxLocales={ent.features.website_locales?.limit ?? 1}
+            save={saveDraftAction.bind(null, slug)}
+            publishAction={canPublish ? publishAction.bind(null, slug) : undefined}
+            labels={{
+              saveDraft: t("web.saveDraft"), publish: t("web.publish"), theme: t("web.theme"), font: t("web.font"),
+              locales: t("web.locales"), defaultLocale: t("web.defaultLocale"), visible: t("web.visible"), moveUp: t("web.moveUp"),
+              moveDown: t("web.moveDown"), addSection: t("web.addSection"), delete: t("common.delete"), draftSaved: t("web.draftSaved"),
+              published: t("web.published"), unsaved: t("web.unsaved"), error: t("error.VALIDATION"), planLimit: t("error.PLAN_LIMIT"),
+              tabEdit: t("web.tab.edit"), tabPreview: t("web.tab.preview"), previewTitle: t("web.previewTitle"), clickToEdit: t("web.clickToEdit"), open: t("web.guide.open"),
+            }}
+          />
           <Panel title={t("web.versions")}>
             {state.versions.length === 0 ? <p className="text-muted">{t("web.notPublished")}</p> : (
               <ul className="grid gap-2 text-sm">

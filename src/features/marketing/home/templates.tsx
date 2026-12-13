@@ -3,13 +3,12 @@ import type { Locale } from "@/i18n/config";
 import { THEME_PRESETS } from "@/modules/website/sections";
 import { TEMPLATES } from "@/modules/website/templates";
 import { TemplatePicker, type TemplateView } from "./template-picker";
-import { Heading, Screen } from "./ui";
 
 type L3 = Record<Locale, string>;
 const pick = (v: unknown, locale: Locale) => (v && typeof v === "object" && locale in v ? (v as L3)[locale] : "");
 
 /**
- * 7. Template gallery: the real website templates from the backend (src/modules/website/templates.ts),
+ * Template gallery, shown beside the specialties: the real website templates from the backend (src/modules/website/templates.ts),
  * with their own colours, font and texts in the visitor's language.
  */
 export async function Templates() {
@@ -31,13 +30,10 @@ export async function Templates() {
     };
   });
   return (
-    <Screen id="templates" tone="paper">
-      <div className="grid items-center gap-10 lg:grid-cols-[4fr_7fr] lg:gap-14">
-        <div>
-          <Heading id="templates" title={t("title")} lead={t("lead")} />
-        </div>
-        <TemplatePicker templates={views} label={t("choose")} demo={t("demo")} />
-      </div>
-    </Screen>
+    <div id="templates" className="min-w-0">
+      <h3 className="home-title">{t("title")}</h3>
+      <p className="mt-2 mb-6 max-w-[56ch] leading-relaxed text-muted">{t("lead")}</p>
+      <TemplatePicker templates={views} label={t("choose")} demo={t("demo")} />
+    </div>
   );
 }

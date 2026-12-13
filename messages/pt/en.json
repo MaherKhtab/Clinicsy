@@ -1,0 +1,59 @@
+{
+  "title": "Patients",
+  "lead": "Administrative data only: contact, language, consents and appointments. No diagnoses and no medical records.",
+  "add": "Add patient",
+  "files": "Patient files",
+  "visits": "Visit log",
+  "list": "Patient list",
+  "search": { "label": "Search by name, phone or email", "submit": "Search", "clear": "Clear search", "on": "Results for {q}" },
+  "view": { "label": "View", "all": "All", "upcoming": "Upcoming appointment", "recent": "Recently added", "incomplete": "Missing details" },
+  "sort": { "label": "Sort", "recent": "Newest first", "name": "Name", "last": "Last visit" },
+  "found": "Patients: {n}",
+  "table": "Patients",
+  "col": { "patient": "Patient", "contact": "Contact", "last": "Last visit", "next": "Next appointment", "visits": "Visits" },
+  "open": "Open the file of {name}",
+  "file": "File",
+  "never": "No visits yet",
+  "noNext": "None",
+  "visitsN": "{n, plural, =0 {No visits} one {# visit} other {# visits}}",
+  "noShowsN": "{n} no-show",
+  "age": "{n} years",
+  "today": "Today",
+  "missing": { "phone": "No phone", "email": "No email", "dateOfBirth": "No date of birth" },
+  "empty": { "none": "No patients yet. Add the first one or book an appointment.", "filtered": "No patients in this view.", "search": "No patient matches the search." },
+  "denied": "You may not add patients or change their details.",
+  "f": {
+    "name": "Full name", "phone": "Phone", "email": "Email", "dob": "Date of birth", "lang": "Message language",
+    "marketing": "Agrees to receive clinic news and offers", "optional": "optional",
+    "emailHint": "Without an email the patient gets no confirmations or reminders.",
+    "noteHint": "Administrative only, such as the best time to call. Do not write diagnoses or medical data.",
+    "langs": { "ar": "العربية", "de": "Deutsch", "en": "English" }
+  },
+  "new": {
+    "identity": "Patient details", "prefs": "Language and consents", "note": "Administrative note", "summary": "File summary",
+    "save": "Save patient", "cancel": "Cancel", "privacy": "Acceptance of the privacy policy is recorded with the time of saving.", "empty": "Not given yet",
+    "yes": "Yes", "no": "No", "complete": "File complete", "gaps": "Missing: {list}"
+  },
+  "filesPage": { "lead": "One administrative file per patient: details, consents and appointments. Open a file to edit it or book.", "complete": "Complete", "visitsLabel": "Visits", "lastLabel": "Last visit", "nextLabel": "Next" },
+  "p": {
+    "title": "Patient file", "since": "Patient since {date}", "facts": "Patient details", "stats": "Appointments",
+    "visits": "Visits", "noShows": "No-shows", "cancelled": "Cancelled", "upcoming": "Upcoming",
+    "history": "Appointment history", "upcomingList": "Upcoming", "past": "Past", "noHistory": "No appointments for this patient yet.",
+    "book": "New appointment", "edit": "Edit details", "close": "Close", "save": "Save changes",
+    "consents": "Consents", "privacy": "Privacy policy", "privacyAt": "Accepted on {date}", "privacyNone": "Not recorded",
+    "marketing": "News and offers", "yes": "Agrees", "no": "Declines",
+    "age": "Age", "note": "Administrative note", "none": "—", "minutes": "{n} min",
+    "data": "Data and patient rights", "exportHint": "A JSON file with everything stored about the patient (Art. 15 and 20 GDPR). The export is written to the audit log.",
+    "export": "Export data", "eraseHint": "Permanently anonymises the patient (Art. 17 GDPR). Their appointments stay in the schedule without a name.",
+    "erase": "Erase patient", "eraseConfirm": "The patient will be anonymised permanently. This cannot be undone. Continue?",
+    "gaps": "This file is missing: {list}", "attendance": "Attendance {p}"
+  },
+  "v": {
+    "lead": "Appointments whose time has passed: who came, who did not and who cancelled.",
+    "period": { "label": "Period", "7": "Last 7 days", "30": "Last 30 days", "90": "Last 90 days" },
+    "doctor": "Doctor", "status": "Status", "any": "All", "anyDoctor": "All doctors",
+    "found": "Appointments: {n}", "rate": "Attendance {p}", "rateHint": "Completed divided by completed plus no-shows.",
+    "empty": "No past appointments in this period.", "table": "Visit log",
+    "col": { "time": "Appointment", "patient": "Patient", "service": "Service", "doctor": "Doctor", "state": "Status" }
+  }
+}

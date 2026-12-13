@@ -1,4 +1,4 @@
-import type { Section, Theme } from "./sections";
+import type { Section, Theme, WebsiteDraft, WebsiteSnapshot } from "./sections";
 
 export interface WebsiteTemplate {
   key: "dental" | "dermatology" | "ophthalmology";
@@ -104,4 +104,22 @@ export const TEMPLATES: WebsiteTemplate[] = [
 
 export function getTemplate(key: string): WebsiteTemplate {
   return TEMPLATES.find((t) => t.key === key) ?? TEMPLATES[2]!;
+}
+
+/** Exact lookup (no fallback): used where an unknown key must 404. */
+export function findTemplate(key: string): WebsiteTemplate | undefined {
+  return TEMPLATES.find((t) => t.key === key);
+}
+
+const PREVIEW_META = { versionNumber: 0, publishedAt: new Date(0).toISOString() } as const;
+
+/** Snapshot of a template as it would look on this clinic's site; touches neither the draft nor the template. */
+export function templateSnapshot(tpl: WebsiteTemplate, draft: WebsiteDraft): WebsiteSnapshot {
+  const { theme, sections } = structuredClone({ theme: tpl.theme, sections: tpl.sections });
+  return { theme, sections, enabledLocales: [...draft.enabledLocales], defaultLocale: draft.defaultLocale, templateKey: tpl.key, ...PREVIEW_META };
+}
+
+/** Snapshot of the in-memory draft, for the editor's live preview. */
+export function draftSnapshot(draft: WebsiteDraft, templateKey: string): WebsiteSnapshot {
+  return { ...draft, templateKey, ...PREVIEW_META };
 }

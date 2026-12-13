@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { SITE_GROUPS, SITE_SECTIONS, findSiteSection, siteGroups, isSiteGroup } from "@/features/clinic-website/registry";
 import { themeFromForm } from "@/app/app/[clinic]/website-input";
+import { SECTION_GUIDE } from "@/features/clinic-website/section-guide";
+import { SECTION_TYPES } from "@/modules/website/sections";
+import { DICTIONARIES } from "@/lib/i18n/dictionaries";
 
 const fd = (o: Record<string, string>) => {
   const f = new FormData();
@@ -44,5 +47,32 @@ describe("isSiteGroup", () => {
     expect(["manage", "design", "content", "domain"].every(isSiteGroup)).toBe(true);
     expect(isSiteGroup("domains")).toBe(false);
     expect(isSiteGroup("seo")).toBe(false);
+  });
+});
+
+describe("editor section guide", () => {
+  it("has an icon for every section type", () => {
+    for (const type of SECTION_TYPES) expect(SECTION_GUIDE[type]?.icon, type).toBeTruthy();
+  });
+  it("points the catalogue-driven sections to the page that manages them", () => {
+    expect(SECTION_GUIDE.services.managedAt).toBe("/services");
+    expect(SECTION_GUIDE.doctors.managedAt).toBe("/doctors");
+    // /hours is still a coming-soon page: explain where hours come from, but link nowhere
+    expect(SECTION_GUIDE.hours.managed).toBe(true);
+    expect(SECTION_GUIDE.hours.managedAt).toBeUndefined();
+    expect(SECTION_GUIDE.contact.managedAt).toBe("/settings");
+    expect(SECTION_GUIDE.hero.managedAt).toBeUndefined();
+  });
+  it("has a description, and a managed-elsewhere note where needed, in every language", () => {
+    for (const l of ["ar", "de", "en"] as const) {
+      const d = DICTIONARIES[l] as Record<string, string>;
+      for (const type of SECTION_TYPES) {
+        expect(d[`web.guide.${type}`]?.trim(), `${l}:${type}`).toBeTruthy();
+        if (SECTION_GUIDE[type].managed) expect(d[`web.guide.${type}.managed`]?.trim(), `${l}:${type}.managed`).toBeTruthy();
+      }
+      for (const k of ["title", "subtitle", "body", "intro", "ctaLabel", "imageUrl", "mapUrl", "question", "answer", "quote", "author"]) {
+        expect(d[`web.ph.${k}`]?.trim(), `${l}:ph.${k}`).toBeTruthy();
+      }
+    }
   });
 });

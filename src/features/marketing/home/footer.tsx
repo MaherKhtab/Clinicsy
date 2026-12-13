@@ -30,58 +30,49 @@ const legal = [
   ["cookies", "/cookies"],
 ] as const;
 
-/** 12. Footer: product links, legal links, social accounts and language. */
+/** Footer of every public page: the name large, then one row of links per topic, social accounts and language. */
 export async function HomeFooter({ base = "" }: { base?: string } = {}) {
   const [t, nav] = await Promise.all([getTranslations("site.footer"), getTranslations("site.nav")]);
-  const link = "relative w-fit text-muted transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:text-ink hover:after:scale-x-100 rtl:after:origin-right";
+  const groups = [
+    { id: "product", links: [...navAnchors.map((id) => ({ label: nav(id), href: id === "pricing" ? "/pricing" : `${base}#${id}` })), { label: t("solutions"), href: "/solutions" }, { label: t("services"), href: "/services" }, { label: t("faq"), href: "/faq" }] },
+    { id: "company", links: company.map(([key, href]) => ({ label: t(key), href })) },
+    { id: "legal", links: legal.map(([key, href]) => ({ label: t(key), href })) },
+  ] as const;
+  const row = "grid gap-x-12 gap-y-1 border-t border-line py-5 md:grid-cols-[3fr_9fr]";
+  const link = "inline-flex min-h-11 items-center whitespace-nowrap text-muted underline-offset-4 transition-colors hover:text-ink hover:underline";
   return (
-    <footer className="border-t border-line bg-ground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1.1fr]">
-        <div>
-          <Link href="/" aria-label={nav("home")} className="flex w-fit items-center gap-2.5 rounded-xl text-lg font-semibold">
-            <Logo className="size-9" />
-            <span>Clinicsy</span>
-          </Link>
-          <p className="mt-4 max-w-[34ch] leading-relaxed text-muted">{t("about")}</p>
-        </div>
-        <nav aria-labelledby="footer-product">
-          <h2 id="footer-product" className="font-semibold">{t("product")}</h2>
-          <ul className="mt-4 grid gap-3">
-            {navAnchors.map((id) => <li key={id}><a href={id === "pricing" ? "/pricing" : `${base}#${id}`} className={link}>{nav(id)}</a></li>)}
-            <li><Link href="/solutions" className={link}>{t("solutions")}</Link></li>
-            <li><Link href="/services" className={link}>{t("services")}</Link></li>
-            <li><Link href="/faq" className={link}>{t("faq")}</Link></li>
-          </ul>
-        </nav>
-        <nav aria-labelledby="footer-company">
-          <h2 id="footer-company" className="font-semibold">{t("company")}</h2>
-          <ul className="mt-4 grid gap-3">
-            {company.map(([key, href]) => <li key={key}><Link href={href} className={link}>{t(key)}</Link></li>)}
-          </ul>
-        </nav>
-        <nav aria-labelledby="footer-legal">
-          <h2 id="footer-legal" className="font-semibold">{t("legal")}</h2>
-          <ul className="mt-4 grid gap-3">
-            {legal.map(([key, href]) => <li key={key}><Link href={href} className={link}>{t(key)}</Link></li>)}
-          </ul>
-        </nav>
-        <div className="grid content-start gap-8">
+    <footer className="bg-ground">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6 pb-12">
           <div>
-            <h2 className="font-semibold">{t("language")}</h2>
-            <LanguageSwitch className="mt-4 w-fit border border-line" />
+            <Link href="/" aria-label={nav("home")} className="flex w-fit items-center gap-4 rounded-xl text-5xl font-semibold tracking-tight md:text-7xl">
+              <Logo className="size-12 md:size-16" />
+              <span>Clinicsy</span>
+            </Link>
+            <p className="mt-4 max-w-[44ch] leading-relaxed text-muted">{t("about")}</p>
           </div>
-          {social.length > 0 && (
-            <nav aria-labelledby="footer-social">
-              <h2 id="footer-social" className="font-semibold">{t("follow")}</h2>
-              <ul className="mt-4 grid gap-3">
-                {social.map((s) => <li key={s.href}><a href={s.href} rel="me noopener" target="_blank" className={link}>{s.name}</a></li>)}
-              </ul>
-            </nav>
-          )}
+          <div>
+            <h2 className="text-sm text-muted">{t("language")}</h2>
+            <LanguageSwitch className="mt-2 w-fit border border-line" />
+          </div>
         </div>
-      </div>
-      <div className="border-t border-line">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-sm text-muted">{t("rights", { year: new Date().getFullYear() })}</p>
+        {groups.map(({ id, links }) => (
+          <nav key={id} aria-labelledby={`footer-${id}`} className={row}>
+            <h2 id={`footer-${id}`} className="flex min-h-11 items-center font-semibold">{t(id)}</h2>
+            <ul className="flex flex-wrap gap-x-7">
+              {links.map(({ label, href }) => <li key={href}><Link href={href} className={link}>{label}</Link></li>)}
+            </ul>
+          </nav>
+        ))}
+        {social.length > 0 && (
+          <nav aria-labelledby="footer-social" className={row}>
+            <h2 id="footer-social" className="flex min-h-11 items-center font-semibold">{t("follow")}</h2>
+            <ul className="flex flex-wrap gap-x-7">
+              {social.map((s) => <li key={s.href}><a href={s.href} rel="me noopener" target="_blank" className={link}>{s.name}</a></li>)}
+            </ul>
+          </nav>
+        )}
+        <p className="border-t border-line pt-6 text-sm text-muted">{t("rights", { year: new Date().getFullYear() })}</p>
       </div>
     </footer>
   );

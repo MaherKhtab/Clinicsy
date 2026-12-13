@@ -33,3 +33,5 @@ export function apSearchValue(text: string): string {
 }
 
 export const isAppointmentId = (id: string) => UUID_RE.test(id);
+/** Any row id in a path (patients, appointments): a UUID, else the page is not found without a query. */
+export const isRowId = isAppointmentId;

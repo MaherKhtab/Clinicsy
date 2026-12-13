@@ -1,0 +1,65 @@
+/*
+ * Lagoon: the colours of the public site (marketing pages and the 404), on black.
+ *   #03045E deep · #0077B6 sea · #00B4D8 shallow · #CAF0F8 foam
+ * Same token names as care.css, so every shared component follows. The dashboard, sign-in and
+ * onboarding are not wrapped in .lagoon and keep their own colours and their light theme.
+ *
+ * How it is shared out: the page is black in every theme; shallow is the action and the light;
+ * sea is the glow behind the product and the one full band, the last call; foam is the edge and deep the text on it.
+ * Surfaces and lines step up from black with a trace of blue, so nothing turns grey or violet.
+ */
+@import "./glow-button.css";
+
+/* :root three times: it has to win over care.css's choice of light theme. */
+:root:root:root:has(.lagoon) {
+  color-scheme: dark;
+
+  --lagoon-deep: #03045E;
+  --lagoon-sea: #0077B6;
+  --lagoon-shallow: #00B4D8;
+  --lagoon-foam: #CAF0F8;
+
+  --ground: #000000;
+  --paper: #0A0F14;
+  --tint: #05090D;
+  --ink: #F2FAFD;
+  --muted: #A3B8C4;
+  --primary: var(--lagoon-shallow);
+  --on-primary: #00131A;
+  --sky: #0B2A3C;
+  --line: #1B2A35;
+  --field: #5A7F95;
+  --chart: var(--lagoon-shallow);
+  --good: #0B3640;
+  --good-ink: #9FE6F2;
+  --warn: #3A2F14;
+  --warn-ink: #F8DFA6;
+  --bad: #43181F;
+  --bad-ink: #FFC9C9;
+  --danger: #FFB3B3;
+
+  /* The step cards: a little lighter than the black they stand on. */
+  --step-from: #080D12;
+  --step-to: #121C25;
+
+  /* Shade, body and light of the point sculpture. */
+  --sculpture-deep: var(--lagoon-sea);
+  --sculpture-mid: var(--lagoon-shallow);
+  --sculpture-lit: #F2FBFE;
+}
+
+/* Arabic letters reach above and below the line: tight Latin leading makes two lines touch. */
+[dir="rtl"] .lagoon :is(h1, h2) { line-height: 1.3; }
+
+/* Open sea: the last call. Its button is white, as blue on blue would vanish. */
+.lagoon .sea {
+  --ground: var(--lagoon-sea);
+  --ink: #FFFFFF;
+  --muted: #F2FBFE;
+  --primary: #FFFFFF;
+  --on-primary: var(--lagoon-deep);
+  --sky: #005F93;
+  --field: var(--lagoon-foam);
+  background: var(--ground);
+  color: var(--ink);
+}

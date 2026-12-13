@@ -127,6 +127,47 @@ export async function resolveClinicIdByHost(host: string, rootDomain: string): P
   });
 }
 
+type ClinicRow = typeof clinics.$inferSelect;
+
+function clinicSummary(c: ClinicRow) {
+  return { id: c.id, slug: c.slug, name: c.name, currency: c.currency, contactEmail: c.contactEmail, contactPhone: c.contactPhone, timezone: c.timezone };
+}
+
+/** The clinic's live, public catalogue (active branches, public services, active doctors, branch hours). */
+async function loadCatalogue(tx: Tx, clinic: ClinicRow) {
+  const clinicId = clinic.id;
+  const branchRows = await tx.select().from(branches).where(and(eq(branches.clinicId, clinicId), eq(branches.isActive, true))).orderBy(asc(branches.createdAt));
+  const serviceRows = await tx.select().from(services)
+    .where(and(eq(services.clinicId, clinicId), eq(services.isActive, true), eq(services.isPublic, true))).orderBy(asc(services.name));
+  const doctorRows = await tx.select({ id: doctors.id, displayName: doctors.displayName, title: doctors.title, specialty: doctors.specialty, bio: doctors.bio, photoUrl: doctors.photoUrl })
+    .from(doctors).where(and(eq(doctors.clinicId, clinicId), eq(doctors.isActive, true))).orderBy(asc(doctors.displayName));
+  const links = await tx.select().from(doctorServices).where(eq(doctorServices.clinicId, clinicId));
+  const hours = await tx.select().from(workingHours).where(eq(workingHours.clinicId, clinicId));
+  return {
+    clinic: clinicSummary(clinic),
+    catalogue: {
+      branches: branchRows.map((b) => ({ id: b.id, name: b.name, address: b.address, city: b.city, phone: b.phone, timezone: b.timezone })),
+      services: serviceRows.map((s) => ({
+        id: s.id, name: s.name, description: s.description, durationMinutes: s.durationMinutes, priceCents: s.priceCents,
+        doctorIds: links.filter((l) => l.serviceId === s.id).map((l) => l.doctorId),
+      })),
+      doctors: doctorRows,
+      branchHours: hours.filter((h) => h.doctorId === null).map((h) => ({ branchId: h.branchId, weekday: h.weekday, startTime: h.startTime.slice(0, 5), endTime: h.endTime.slice(0, 5), kind: h.kind })),
+    },
+  };
+}
+export type SiteBase = Awaited<ReturnType<typeof loadCatalogue>>;
+
+/** Clinic + live catalogue for in-app previews (template preview, live editor), whatever the publish state. */
+export async function getSiteCatalogue(ctx: ClinicContext): Promise<SiteBase> {
+  assertCan(ctx, "website.edit");
+  return withTenant(ctx, async (tx) => {
+    const [clinic] = await tx.select().from(clinics).where(eq(clinics.id, ctx.clinicId));
+    if (!clinic) throw notFound("clinic");
+    return loadCatalogue(tx, clinic);
+  });
+}
+
 export async function getPublicSite(clinicId: string, opts: { preview?: ClinicContext } = {}) {
   return withTenant({ clinicId }, async (tx) => {
     const [clinic] = await tx.select().from(clinics).where(eq(clinics.id, clinicId));
@@ -141,28 +182,9 @@ export async function getPublicSite(clinicId: string, opts: { preview?: ClinicCo
         .where(eq(websiteConfigs.clinicId, clinicId));
       snapshot = (row?.snapshot as WebsiteSnapshot) ?? null;
     }
-    if (!snapshot) return { clinic, snapshot: null, catalogue: null };
-
-    const branchRows = await tx.select().from(branches).where(and(eq(branches.clinicId, clinicId), eq(branches.isActive, true))).orderBy(asc(branches.createdAt));
-    const serviceRows = await tx.select().from(services)
-      .where(and(eq(services.clinicId, clinicId), eq(services.isActive, true), eq(services.isPublic, true))).orderBy(asc(services.name));
-    const doctorRows = await tx.select({ id: doctors.id, displayName: doctors.displayName, title: doctors.title, specialty: doctors.specialty, bio: doctors.bio, photoUrl: doctors.photoUrl })
-      .from(doctors).where(and(eq(doctors.clinicId, clinicId), eq(doctors.isActive, true))).orderBy(asc(doctors.displayName));
-    const links = await tx.select().from(doctorServices).where(eq(doctorServices.clinicId, clinicId));
-    const hours = await tx.select().from(workingHours).where(eq(workingHours.clinicId, clinicId));
-    return {
-      clinic: { id: clinic.id, slug: clinic.slug, name: clinic.name, currency: clinic.currency, contactEmail: clinic.contactEmail, contactPhone: clinic.contactPhone, timezone: clinic.timezone },
-      snapshot,
-      catalogue: {
-        branches: branchRows.map((b) => ({ id: b.id, name: b.name, address: b.address, city: b.city, phone: b.phone, timezone: b.timezone })),
-        services: serviceRows.map((s) => ({
-          id: s.id, name: s.name, description: s.description, durationMinutes: s.durationMinutes, priceCents: s.priceCents,
-          doctorIds: links.filter((l) => l.serviceId === s.id).map((l) => l.doctorId),
-        })),
-        doctors: doctorRows,
-        branchHours: hours.filter((h) => h.doctorId === null).map((h) => ({ branchId: h.branchId, weekday: h.weekday, startTime: h.startTime.slice(0, 5), endTime: h.endTime.slice(0, 5), kind: h.kind })),
-      },
-    };
+    if (!snapshot) return { clinic: clinicSummary(clinic), snapshot: null, catalogue: null };
+    const base = await loadCatalogue(tx, clinic);
+    return { clinic: base.clinic, snapshot: snapshot as WebsiteSnapshot | null, catalogue: base.catalogue as SiteBase["catalogue"] | null };
   });
 }
 export type PublicSite = NonNullable<Awaited<ReturnType<typeof getPublicSite>>>;

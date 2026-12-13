@@ -1,0 +1,98 @@
+{
+  "c": {
+    "soon": "In Vorbereitung", "active": "Aktiv", "inactive": "Inaktiv", "disabled": "Gesperrt", "activate": "Aktivieren", "deactivate": "Deaktivieren",
+    "save": "Speichern", "saveChanges": "Änderungen speichern", "cancel": "Abbrechen", "all": "Alle", "none": "—", "saved": "Gespeichert.",
+    "today": "Heute", "minutes": "{n} Min.", "optional": "optional", "allBranches": "Alle Standorte", "denied": "Sie haben keinen Zugriff auf diese Seite.",
+    "openNow": "Jetzt geöffnet", "closedNow": "Jetzt geschlossen", "closedToday": "Heute geschlossen", "hoursToday": "Heute {from}–{to}",
+    "unset": "Arbeitet zu den Standortzeiten", "file": "Öffnen", "status": "Status"
+  },
+  "hours": {
+    "title": "Wochenzeiten", "day": "Tag", "from": "Von", "to": "Bis", "break": "Pause", "save": "Zeiten speichern",
+    "hint": "Zeiten in der Zeitzone des Standorts. Geschlossene Tage nicht ankreuzen, die Pause leer lassen, wenn es keine gibt."
+  },
+  "team": {
+    "nav": { "doctors": "Ärzte", "employees": "Mitarbeitende", "roles": "Rollen und Rechte", "invitations": "Einladungen" },
+    "doctors": {
+      "title": "Ärzte", "lead": "Wer Patienten behandelt: Leistungen, Zeiten je Standort und Termine.", "add": "Arzt hinzufügen",
+      "found": "Ärzte: {n}", "view": { "label": "Ansicht", "active": "Aktiv", "inactive": "Inaktiv", "all": "Alle" },
+      "services": "{n, plural, =0 {Keine Leistungen} one {# Leistung} other {# Leistungen}}",
+      "today": "Heute", "week": "Nächste 7 Tage", "done30": "Erledigt · 30 Tage", "noShow30": "Nicht erschienen · 30 Tage",
+      "next": "Nächster Termin", "noNext": "Keine anstehenden Termine", "worksAt": "Arbeitet in", "open": "Akte von {name} öffnen", "empty": "Keine Ärzte in dieser Ansicht."
+    },
+    "doctor": {
+      "since": "Hinzugefügt am {date}", "book": "Neuer Termin", "details": "Arztdaten", "upcoming": "Anstehend · 7 Tage",
+      "noUpcoming": "Keine Termine in den nächsten sieben Tagen.", "hoursAt": "Zeiten · {branch}",
+      "hoursUnset": "Keine eigenen Zeiten an diesem Standort, es gelten die Standortzeiten. Hier speichern, um sie festzulegen.",
+      "activeHint": "In der Buchung und auf der Website sichtbar.", "inactiveHint": "Weder in der Buchung noch auf der Website. Frühere Termine bleiben.",
+      "newTitle": "Arzt hinzufügen", "newLead": "Nach dem Speichern legen Sie in der Akte die Zeiten je Standort fest.", "create": "Arzt speichern"
+    },
+    "f": {
+      "name": "Anzeigename", "title": "Titel", "titleHint": "z. B. Dr.", "specialty": "Fachrichtung", "email": "E-Mail",
+      "photo": "Foto-URL", "photoHint": "Ein Link, der mit https beginnt", "bio": "Kurzprofil für die Website", "services": "Angebotene Leistungen", "noServices": "Noch keine aktiven Leistungen."
+    },
+    "employees": {
+      "title": "Mitarbeitende", "lead": "Das Praxisteam: Rollen, Standorte und Kontostatus.", "invite": "Mitarbeitende einladen",
+      "found": "Mitglieder: {n}", "view": { "label": "Ansicht", "all": "Alle", "active": "Aktiv", "disabled": "Gesperrt" },
+      "col": { "member": "Mitglied", "role": "Rolle", "branches": "Standorte", "doctor": "Arztakte", "state": "Status" },
+      "you": "Sie", "fixed": "Nicht änderbar", "changeRole": "Rolle ändern", "empty": "Keine Mitglieder in dieser Ansicht."
+    },
+    "roles": {
+      "title": "Rollen und Rechte", "lead": "Was jede Rolle darf. Systemrollen sind fest; Praxisrollen können angelegt werden.",
+      "system": "Systemrolle", "custom": "Praxisrolle", "members": "{n, plural, =0 {Keine Mitglieder} one {# Mitglied} other {# Mitglieder}}",
+      "perms": "{n} von {total} Rechten", "newRole": "Neue Rolle", "name": "Rollenname", "create": "Rolle anlegen", "delete": "Rolle löschen",
+      "deleteConfirm": "Diese Rolle wird gelöscht. Fortfahren?", "onlyManager": "Rollen ändern Mitglieder, die Einstellungen verwalten.",
+      "names": { "owner": "Inhaber", "admin": "Verwaltung", "receptionist": "Empfang", "doctor": "Arzt" },
+      "groups": { "appointments": "Termine", "patients": "Patienten", "clinic": "Praxis", "website": "Website", "admin": "Verwaltung" }
+    },
+    "invitations": {
+      "title": "Einladungen", "lead": "Laden Sie ein neues Mitglied per E-Mail ein. Eine Einladung läuft nach 7 Tagen ab.", "form": "Neue Einladung",
+      "email": "E-Mail", "role": "Rolle", "doctor": "Mit Arztakte verknüpfen", "noDoctor": "Keine", "branches": "Standorte",
+      "branchesHint": "Ohne Auswahl: alle Standorte.", "send": "Einladung senden", "list": "Gesendete Einladungen",
+      "state": { "pending": "Offen", "accepted": "Angenommen", "expired": "Abgelaufen", "revoked": "Widerrufen" },
+      "expires": "Läuft ab {date}", "expired": "Abgelaufen {date}", "revoke": "Widerrufen", "empty": "Noch keine Einladungen gesendet."
+    }
+  },
+  "br": {
+    "nav": { "list": "Standortliste", "contact": "Kontaktdaten", "team": "Team je Standort" },
+    "title": "Standorte", "lead": "Wo Patienten behandelt werden: Adresse, Kontakt, Öffnungszeiten und Schließtage.", "add": "Standort hinzufügen",
+    "found": "Standorte: {n}", "view": { "label": "Ansicht", "active": "Aktiv", "inactive": "Inaktiv", "all": "Alle" },
+    "doctors": "Ärzte", "week": "Nächste 7 Tage", "open": "Standort {name} öffnen", "empty": "Keine Standorte in dieser Ansicht.",
+    "details": "Standortdaten", "hours": "Öffnungszeiten", "holidays": "Schließtage", "noHolidays": "Keine anstehenden Schließtage.",
+    "addHoliday": "Schließtag hinzufügen", "hFrom": "Ab Tag", "hTo": "Bis Tag", "hFromTime": "Ab Uhrzeit", "hToTime": "Bis Uhrzeit",
+    "hTimeHint": "Ohne Uhrzeit werden die ganzen Tage geschlossen.", "hReason": "Grund", "hSave": "Schließtag speichern", "hDelete": "Löschen",
+    "team": "Team", "doctorsHere": "Ärzte an diesem Standort", "staffHere": "Mitarbeitende", "noDoctors": "Hier arbeiten keine Ärzte.",
+    "noStaff": "Keine Mitarbeitenden für diesen Standort.", "activeHint": "Buchbar und auf der Website sichtbar.", "inactiveHint": "Nicht buchbar und nicht auf der Website.",
+    "since": "Hinzugefügt am {date}",
+    "f": { "name": "Standortname", "address": "Adresse", "city": "Stadt", "phone": "Telefon", "timezone": "Zeitzone" },
+    "newTitle": "Standort hinzufügen", "newLead": "Nach dem Speichern legen Sie auf seiner Seite die Öffnungszeiten fest.", "create": "Standort speichern",
+    "contact": { "title": "Kontaktdaten", "lead": "Adressen und Telefonnummern der Standorte, wie Patienten sie auf der Website und in Nachrichten sehen.", "branch": "Standort", "address": "Adresse", "phone": "Telefon", "zone": "Zeitzone", "missing": "Nicht angegeben" },
+    "teamPage": { "title": "Team je Standort", "lead": "Die Ärzte je Standort mit ihrer heutigen Schicht und die dort zugelassenen Mitarbeitenden.", "off": "Heute frei", "staffAll": "Alle Standorte", "noStaffPerm": "Mitarbeitende sehen Mitglieder, die einladen dürfen." }
+  },
+  "sv": {
+    "nav": { "list": "Leistungsliste", "categories": "Kategorien", "prices": "Preise und Dauer", "assignment": "Leistungen je Arzt" },
+    "title": "Leistungen", "lead": "Was die Praxis anbietet: Dauer, Preis und wer jede Leistung erbringt.", "add": "Leistung hinzufügen",
+    "found": "Leistungen: {n}", "view": { "label": "Ansicht", "active": "Aktiv", "inactive": "Inaktiv", "all": "Alle" },
+    "col": { "service": "Leistung", "duration": "Dauer", "price": "Preis", "doctors": "Ärzte", "booked": "Gebucht · 30 Tage" },
+    "public": "Auf der Website", "hidden": "Intern", "noPrice": "Ohne Preis", "buffer": "+{n} Min. Puffer", "open": "Leistung {name} öffnen", "empty": "Keine Leistungen in dieser Ansicht.",
+    "details": "Leistungsdaten", "doctorsTitle": "Ärzte, die sie erbringen", "noDoctors": "Kein Arzt erbringt diese Leistung, daher sind keine Zeiten buchbar.",
+    "booked30": "Gebucht · 30 Tage", "done30": "Erledigt · 30 Tage", "revenue30": "Geschätzter Umsatz · 30 Tage",
+    "activeHint": "Buchbar.", "inactiveHint": "Nicht buchbar. Frühere Termine bleiben.",
+    "f": { "name": "Name der Leistung", "description": "Beschreibung", "duration": "Dauer (Min.)", "buffer": "Puffer danach (Min.)", "price": "Preis ({cur})", "priceHint": "Leer lassen, wenn es keinen festen Preis gibt.", "public": "Für Patienten auf der Website und in der Online-Buchung sichtbar" },
+    "newTitle": "Leistung hinzufügen", "newLead": "Nach dem Speichern verknüpfen Sie sie mit den Ärzten, die sie erbringen.", "create": "Leistung speichern",
+    "prices": { "title": "Preise und Dauer", "lead": "Preis, Dauer und Puffer jeder Leistung direkt hier ändern und die Zeile speichern." },
+    "assignment": { "title": "Leistungen je Arzt", "lead": "Wer welche Leistung erbringt. Eine Zeile je Arzt: Leistungen ankreuzen und die Zeile speichern.", "count": "{n} von {total}" },
+    "categories": { "title": "Kategorien", "lead": "Leistungen in Kategorien gruppieren (etwa Behandlungen, Ästhetik, Vorsorge), um sie geordnet auf der Website und in der Buchung zu zeigen.", "soon": "Es gibt noch kein Kategoriefeld in der Datenbank, diese Seite wartet auf das Backend. So wird sie aussehen:", "sample": { "a": "Untersuchungen und Beratung", "b": "Behandlungen", "c": "Ästhetik" }, "uncategorized": "Ohne Kategorie" }
+  },
+  "fin": {
+    "nav": { "revenue": "Umsatz", "subscription": "Abo und Rechnungen" },
+    "title": "Finanzen", "lead": "Geschätzter Umsatz aus Terminen und aktuellen Leistungspreisen. Keine tatsächlichen Zahlungen.",
+    "period": { "label": "Zeitraum", "month": "Dieser Monat", "last": "Letzter Monat", "q": "Letzte 90 Tage", "year": "Dieses Jahr" },
+    "earned": "Geschätzter Umsatz", "earnedHint": "{n} erledigte Termine", "expected": "Erwartet", "expectedHint": "{n} anstehende Termine im Zeitraum",
+    "lostNoShow": "Verlust durch Nichterscheinen", "lostCancel": "Verlust durch Absagen", "lostHint": "{n} Termine",
+    "byService": "Nach Leistung", "byDoctor": "Nach Arzt", "byBranch": "Nach Standort", "share": "{p} vom Gesamtwert",
+    "unpriced": "{n} erledigte Termine für Leistungen ohne Preis sind nicht enthalten.", "empty": "Keine erledigten Termine in diesem Zeitraum.",
+    "note": "Berechnung: aktueller Preis jeder Leistung × ihre Termine. Ohne Rabatte, ohne frühere Preise, ohne tatsächliche Zahlungen.",
+    "sub": { "title": "Clinicsy-Abo der Praxis", "plan": "Tarif", "status": "Status", "manage": "Abo und Rechnungen" },
+    "daily": "Umsatz pro Tag", "dailyHint": "Summe der Preise der an jedem Tag erledigten Termine."
+  }
+}

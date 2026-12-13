@@ -118,18 +118,21 @@ export async function settingsPartAction(slug: string, part: string, _: ActionSt
 
 // ----- branches / hours / exceptions --------------------------------------
 export async function createBranchAction(slug: string, _: ActionState, fd: FormData): Promise<ActionState> {
-  return runAction(async () => {
+  let id = "";
+  const res = await runAction(async () => {
     const { ctx } = await ctxFor(slug);
-    await createBranch(ctx, formToObject(fd));
-    revalidatePath(`${base(slug)}/branches`);
+    id = (await createBranch(ctx, formToObject(fd))).id;
+    revalidatePath(`${base(slug)}/branches`, "layout");
   });
+  if (res.ok) redirect(`${base(slug)}/branches/${id}?created=1`);
+  return res;
 }
 
 export async function updateBranchAction(slug: string, branchId: string, _: ActionState, fd: FormData): Promise<ActionState> {
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await updateBranch(ctx, branchId, formToObject(fd));
-    revalidatePath(`${base(slug)}/branches`);
+    revalidatePath(`${base(slug)}/branches`, "layout");
   });
 }
 
@@ -137,7 +140,7 @@ export async function toggleBranchAction(slug: string, branchId: string, active:
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await setBranchActive(ctx, branchId, active);
-    revalidatePath(`${base(slug)}/branches`);
+    revalidatePath(`${base(slug)}/branches`, "layout");
   });
 }
 
@@ -162,7 +165,7 @@ export async function createExceptionAction(slug: string, _: ActionState, fd: Fo
       kind: "closed",
       reason: o.reason ? String(o.reason) : null,
     });
-    revalidatePath(`${base(slug)}/branches`);
+    revalidatePath(`${base(slug)}/branches`, "layout");
   });
 }
 
@@ -170,24 +173,27 @@ export async function deleteExceptionAction(slug: string, id: string, _: ActionS
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await deleteException(ctx, id);
-    revalidatePath(`${base(slug)}/branches`);
+    revalidatePath(`${base(slug)}/branches`, "layout");
   });
 }
 
 // ----- doctors / services -------------------------------------------------
 export async function createDoctorAction(slug: string, _: ActionState, fd: FormData): Promise<ActionState> {
-  return runAction(async () => {
+  let id = "";
+  const res = await runAction(async () => {
     const { ctx } = await ctxFor(slug);
-    await createDoctor(ctx, formToObject(fd));
-    revalidatePath(`${base(slug)}/doctors`);
+    id = (await createDoctor(ctx, formToObject(fd))).id;
+    revalidatePath(`${base(slug)}/doctors`, "layout");
   });
+  if (res.ok) redirect(`${base(slug)}/doctors/${id}?created=1`);
+  return res;
 }
 
 export async function updateDoctorAction(slug: string, doctorId: string, _: ActionState, fd: FormData): Promise<ActionState> {
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await updateDoctor(ctx, doctorId, formToObject(fd));
-    revalidatePath(`${base(slug)}/doctors`);
+    revalidatePath(`${base(slug)}/doctors`, "layout");
   });
 }
 
@@ -195,7 +201,7 @@ export async function toggleDoctorAction(slug: string, doctorId: string, active:
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await setDoctorActive(ctx, doctorId, active);
-    revalidatePath(`${base(slug)}/doctors`);
+    revalidatePath(`${base(slug)}/doctors`, "layout");
   });
 }
 
@@ -204,18 +210,21 @@ function serviceInput(o: Record<string, unknown>) {
 }
 
 export async function createServiceAction(slug: string, _: ActionState, fd: FormData): Promise<ActionState> {
-  return runAction(async () => {
+  let id = "";
+  const res = await runAction(async () => {
     const { ctx } = await ctxFor(slug);
-    await createService(ctx, serviceInput(formToObject(fd)));
-    revalidatePath(`${base(slug)}/services`);
+    id = (await createService(ctx, serviceInput(formToObject(fd)))).id;
+    revalidatePath(`${base(slug)}/services`, "layout");
   });
+  if (res.ok) redirect(`${base(slug)}/services/${id}?created=1`);
+  return res;
 }
 
 export async function updateServiceAction(slug: string, serviceId: string, _: ActionState, fd: FormData): Promise<ActionState> {
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await updateService(ctx, serviceId, serviceInput(formToObject(fd)));
-    revalidatePath(`${base(slug)}/services`);
+    revalidatePath(`${base(slug)}/services`, "layout");
   });
 }
 
@@ -223,7 +232,7 @@ export async function toggleServiceAction(slug: string, serviceId: string, activ
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await setServiceActive(ctx, serviceId, active);
-    revalidatePath(`${base(slug)}/services`);
+    revalidatePath(`${base(slug)}/services`, "layout");
   });
 }
 
@@ -234,7 +243,7 @@ export async function createPatientAction(slug: string, _: ActionState, fd: Form
     const { ctx } = await ctxFor(slug);
     id = (await createPatient(ctx, formToObject(fd))).id;
   });
-  if (res.ok) redirect(`${base(slug)}/patients/${id}`);
+  if (res.ok) redirect(`${base(slug)}/patients/${id}?created=1`);
   return res;
 }
 
@@ -270,6 +279,16 @@ export async function apSearchAction(slug: string, text: string): Promise<void> 
   const path = `${base(slug)}/appointments`;
   if (value) jar.set("clinicsy_ap_search", value, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path, maxAge: 1800 });
   else jar.delete({ name: "clinicsy_ap_search", path });
+}
+
+/** Patient search text: kept in a short-lived cookie scoped to the patients pages, never in the URL. */
+export async function ptSearchAction(slug: string, text: string): Promise<void> {
+  await ctxFor(slug);
+  const value = apSearchValue(text);
+  const jar = await cookies();
+  const path = `${base(slug)}/patients`;
+  if (value) jar.set("clinicsy_pt_search", value, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", path, maxAge: 1800 });
+  else jar.delete({ name: "clinicsy_pt_search", path });
 }
 
 /** Patient picker of the new-appointment form: up to 8 matches by name, email or phone (needs patients.read). */
@@ -332,7 +351,7 @@ export async function inviteAction(slug: string, _: ActionState, fd: FormData): 
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await inviteStaff(ctx, formToObject(fd));
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }
 
@@ -340,7 +359,7 @@ export async function revokeInviteAction(slug: string, id: string, _: ActionStat
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await revokeInvitation(ctx, id);
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }
 
@@ -348,7 +367,7 @@ export async function memberStatusAction(slug: string, id: string, status: "acti
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await setMemberStatus(ctx, id, status);
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }
 
@@ -369,12 +388,15 @@ export async function publishAction(slug: string): Promise<ActionState> {
   });
 }
 
+/** Applies a template to the draft, then opens the live editor on it. */
 export async function applyTemplateAction(slug: string, _: ActionState, fd: FormData): Promise<ActionState> {
-  return runAction(async () => {
+  const res = await runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await applyTemplate(ctx, String(fd.get("templateKey")));
     revalidatePath(`${base(slug)}/website`, "layout");
   });
+  if (res.ok) redirect(`${base(slug)}/website/editor`);
+  return res;
 }
 
 /** Colours & typography: one fixed palette and a font, saved into the draft (published from the editor). */
@@ -452,7 +474,7 @@ export async function createRoleAction(slug: string, _: ActionState, fd: FormDat
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await createRole(ctx, roleInput(fd));
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }
 
@@ -460,7 +482,7 @@ export async function updateRoleAction(slug: string, roleId: string, _: ActionSt
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await updateRole(ctx, roleId, roleInput(fd));
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }
 
@@ -468,7 +490,7 @@ export async function deleteRoleAction(slug: string, roleId: string, _: ActionSt
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await deleteRole(ctx, roleId);
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }
 
@@ -476,6 +498,6 @@ export async function memberRoleAction(slug: string, membershipId: string, _: Ac
   return runAction(async () => {
     const { ctx } = await ctxFor(slug);
     await setMemberRole(ctx, membershipId, String(fd.get("role") ?? ""));
-    revalidatePath(`${base(slug)}/staff`);
+    revalidatePath(`${base(slug)}/staff`, "layout");
   });
 }

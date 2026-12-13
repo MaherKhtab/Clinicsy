@@ -397,7 +397,7 @@ export async function listAppointments(ctx: ClinicContext, range: { from: Date; 
   return withTenant(ctx, (tx) =>
     tx.select({
       id: appointments.id, startsAt: appointments.startsAt, endsAt: appointments.endsAt, status: appointments.status,
-      source: appointments.source, branchId: appointments.branchId, doctorId: appointments.doctorId, version: appointments.version,
+      source: appointments.source, branchId: appointments.branchId, doctorId: appointments.doctorId, serviceId: appointments.serviceId, version: appointments.version,
       doctorName: doctors.displayName, serviceName: services.name, patientName: patients.fullName, patientId: patients.id,
       branchName: branches.name,
     })

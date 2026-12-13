@@ -31,7 +31,7 @@ export const SIDEBAR: readonly Entry[] = [
   { id: "website", path: "/website", icon: Globe, also: ["/domains"], anyOf: ["website.edit"] },
   { id: "services", path: "/services", icon: ClipboardList, anyOf: ["services.manage"] },
   { id: "analytics", path: "/analytics", icon: ChartNoAxesColumn, anyOf: ["settings.manage"] },
-  { id: "finance", path: "/billing", icon: Wallet, anyOf: ["billing.manage"] },
+  { id: "finance", path: "/finance", icon: Wallet, also: ["/billing"], anyOf: ["billing.manage"] },
   { id: "hours", path: "/hours", icon: Clock, anyOf: ["branches.manage"] },
   { id: "notifications", path: "/notifications", icon: BellRing },
   { id: "settings", path: "/settings", icon: Settings, also: ["/audit"], anyOf: ["settings.manage"] },
@@ -70,6 +70,14 @@ const APPOINTMENT_SUBS: Sub[] = [
   { key: "requests", path: "/appointments", perm: "appointments.read", label: "appt.sub.requests", query: "status=pending&period=all", exact: true, when: ["status", "pending"] },
 ];
 
+/** The four patient pages; a single patient file lights "files" (the visits page also needs appointments.read). */
+const PATIENT_SUBS: Sub[] = [
+  { key: "list", path: "/patients", perm: "patients.read", label: "pt.sub.list", exact: true },
+  { key: "new", path: "/patients/new", perm: "patients.manage", label: "pt.sub.new" },
+  { key: "files", path: "/patients/files", perm: "patients.read", label: "pt.sub.files", match: "^/patients/(?!new(?:/|$)|files(?:/|$)|visits(?:/|$))[^/]+$" },
+  { key: "visits", path: "/patients/visits", perm: "patients.read", label: "pt.sub.visits" },
+];
+
 /** The website hub's four groups, each with its own page; a group stays lit while one of its sections is open. */
 const WEBSITE_SUBS: Sub[] = SITE_GROUPS.map((g) => ({
   key: g, path: `/website/group/${g}`, perm: "website.edit", label: `site.group.${g}`,
@@ -79,7 +87,28 @@ const WEBSITE_SUBS: Sub[] = SITE_GROUPS.map((g) => ({
 /** Pages grouped under one section, labelled with dictionary keys. */
 const SUBS: Partial<Record<SidebarId, readonly Sub[]>> = {
   appointments: APPOINTMENT_SUBS,
-  team: [{ key: "doctors", path: "/doctors", perm: "doctors.manage", label: "nav.doctors" }, { key: "staff", path: "/staff", perm: "staff.invite", label: "nav.staff" }],
+  patients: PATIENT_SUBS,
+  team: [
+    { key: "doctors", path: "/doctors", perm: "doctors.manage", label: "mg.sub.doctors" },
+    { key: "employees", path: "/staff", perm: "staff.invite", label: "mg.sub.employees", exact: true },
+    { key: "roles", path: "/staff/roles", perm: "staff.invite", label: "mg.sub.roles" },
+    { key: "invitations", path: "/staff/invitations", perm: "staff.invite", label: "mg.sub.invitations" },
+  ],
+  branches: [
+    { key: "list", path: "/branches", perm: "branches.manage", label: "mg.sub.branchList", exact: true, match: "^/branches/(?!contact(?:/|$)|team(?:/|$))[^/]+$" },
+    { key: "contact", path: "/branches/contact", perm: "branches.manage", label: "mg.sub.contact" },
+    { key: "team", path: "/branches/team", perm: "branches.manage", label: "mg.sub.branchTeam" },
+  ],
+  services: [
+    { key: "list", path: "/services", perm: "services.manage", label: "mg.sub.serviceList", exact: true, match: "^/services/(?!categories(?:/|$)|prices(?:/|$)|assignment(?:/|$))[^/]+$" },
+    { key: "categories", path: "/services/categories", perm: "services.manage", label: "mg.sub.categories" },
+    { key: "prices", path: "/services/prices", perm: "services.manage", label: "mg.sub.prices" },
+    { key: "assignment", path: "/services/assignment", perm: "services.manage", label: "mg.sub.assignment" },
+  ],
+  finance: [
+    { key: "revenue", path: "/finance", perm: "billing.manage", label: "mg.sub.revenue" },
+    { key: "subscription", path: "/billing", perm: "billing.manage", label: "mg.sub.subscription" },
+  ],
   website: WEBSITE_SUBS,
   settings: [{ key: "settings", path: "/settings", perm: "settings.manage", label: "nav.settings" }, { key: "audit", path: "/audit", perm: "audit.read", label: "nav.audit" }],
 };

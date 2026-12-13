@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Eye } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ActionForm, SubmitButton, type FormMessages } from "@/components/action-form";
@@ -21,7 +21,7 @@ const Swatches = ({ preset }: { preset: ThemePreset }) => (
   <span aria-hidden className="flex gap-1">{Object.values(THEME_PRESETS[preset]).map((c) => <span key={c} className="size-5 rounded-full border border-line" style={{ background: c }} />)}</span>
 );
 
-export function ThemesSection({ t, locale, current, apply, msgs }: { t: T; locale: Locale; current: string; apply: Act; msgs: FormMessages }) {
+export function ThemesSection({ t, locale, current, apply, msgs, previewHref }: { t: T; locale: Locale; current: string; apply: Act; msgs: FormMessages; previewHref: (key: string) => string }) {
   return (
     <div className="grid gap-4">
       <p className="text-muted">{t("site.themes.warn")}</p>
@@ -34,10 +34,13 @@ export function ThemesSection({ t, locale, current, apply, msgs }: { t: T; local
               {tpl.key === current && <span className="inline-flex items-center gap-1 text-sm text-primary"><Check aria-hidden className="size-4" />{t("site.themes.current")}</span>}
             </div>
             <div className="flex items-center gap-3 text-sm text-muted"><Swatches preset={tpl.theme.preset} />{t(`site.palette.${tpl.theme.preset}`)} · {t(`site.font.${tpl.theme.font}`)}</div>
-            <ActionForm action={apply} messages={msgs} confirm={t("site.themes.warn")} className="mt-auto">
-              <input type="hidden" name="templateKey" value={tpl.key} />
-              <SubmitButton className={button(tpl.key === current ? "quiet" : "primary", "w-full rounded-full")}>{t("web.applyTemplate")}</SubmitButton>
-            </ActionForm>
+            <div className="mt-auto grid gap-2">
+              <Link href={previewHref(tpl.key)} className={button("quiet", "w-full rounded-full")} data-testid={`preview-${tpl.key}`}><Eye aria-hidden className="size-4" />{t("site.themes.preview")}</Link>
+              <ActionForm action={apply} messages={msgs} confirm={t("site.themes.warn")} className="">
+                <input type="hidden" name="templateKey" value={tpl.key} />
+                <SubmitButton className={button(tpl.key === current ? "quiet" : "primary", "w-full rounded-full")}>{t("site.themes.use")}</SubmitButton>
+              </ActionForm>
+            </div>
           </li>
         ))}
       </ul>

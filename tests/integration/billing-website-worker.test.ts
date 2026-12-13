@@ -7,7 +7,7 @@ import { invoices, notificationJobs, plans, subscriptions, webhookEvents } from 
 import { adminSetPlan, processStripeEvent } from "@/modules/billing/service";
 import { createDoctor } from "@/modules/doctors/service";
 import { addDomain, verifyDomain } from "@/modules/domains/service";
-import { getEditorState, getPublicSite, publish, restoreVersion, saveDraft, resolveClinicIdByHost } from "@/modules/website/service";
+import { getEditorState, getPublicSite, getSiteCatalogue, publish, restoreVersion, saveDraft, resolveClinicIdByHost } from "@/modules/website/service";
 import { enqueueNotification } from "@/modules/notifications/queue";
 import { processDueNotifications } from "@/modules/notifications/worker";
 
@@ -72,6 +72,23 @@ describe("stripe webhooks", () => {
     await expect(processStripeEvent(bad)).rejects.toThrow();
     const logged = await withPlatform((tx) => tx.select().from(webhookEvents).where(eq(webhookEvents.eventId, "evt_test_bad")));
     expect(logged).toHaveLength(0);
+  });
+});
+
+describe("website: catalogue for previews", () => {
+  it("loads the clinic and its live catalogue for editors", async () => {
+    const base = await getSiteCatalogue(C.ctx);
+    expect(base.clinic.id).toBe(C.clinicId);
+    expect(base.clinic.slug).toBe(C.slug);
+    expect(base.catalogue.services.map((s) => s.id)).toContain(C.service.id);
+    expect(base.catalogue.doctors.map((d) => d.id)).toEqual(expect.arrayContaining([C.doctor.id, C.doctor2.id]));
+    expect(base.catalogue.branches.map((b) => b.id)).toContain(C.branch.id);
+    expect(base.catalogue.branchHours.length).toBeGreaterThan(0);
+  });
+
+  it("is refused without website.edit", async () => {
+    const noEdit = { ...C.ctx, permissions: new Set([...C.ctx.permissions].filter((p) => p !== "website.edit")) };
+    await expect(getSiteCatalogue(noEdit)).rejects.toMatchObject({ code: "FORBIDDEN" });
   });
 });
 

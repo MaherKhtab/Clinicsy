@@ -1,0 +1,59 @@
+{
+  "title": "Patienten",
+  "lead": "Nur Verwaltungsdaten: Kontakt, Sprache, Einwilligungen und Termine. Keine Diagnosen und keine Krankenakten.",
+  "add": "Patient hinzufügen",
+  "files": "Patientenakten",
+  "visits": "Besuchsprotokoll",
+  "list": "Patientenliste",
+  "search": { "label": "Nach Name, Telefon oder E-Mail suchen", "submit": "Suchen", "clear": "Suche löschen", "on": "Ergebnisse für {q}" },
+  "view": { "label": "Ansicht", "all": "Alle", "upcoming": "Mit nächstem Termin", "recent": "Neu hinzugefügt", "incomplete": "Fehlende Angaben" },
+  "sort": { "label": "Sortierung", "recent": "Neueste zuerst", "name": "Name", "last": "Letzter Besuch" },
+  "found": "Patienten: {n}",
+  "table": "Patienten",
+  "col": { "patient": "Patient", "contact": "Kontakt", "last": "Letzter Besuch", "next": "Nächster Termin", "visits": "Besuche" },
+  "open": "Akte von {name} öffnen",
+  "file": "Akte",
+  "never": "Noch keine Besuche",
+  "noNext": "Keiner",
+  "visitsN": "{n, plural, =0 {Keine Besuche} one {# Besuch} other {# Besuche}}",
+  "noShowsN": "{n} nicht erschienen",
+  "age": "{n} Jahre",
+  "today": "Heute",
+  "missing": { "phone": "Kein Telefon", "email": "Keine E-Mail", "dateOfBirth": "Kein Geburtsdatum" },
+  "empty": { "none": "Noch keine Patienten. Legen Sie den ersten an oder buchen Sie einen Termin.", "filtered": "Keine Patienten in dieser Ansicht.", "search": "Kein Patient passt zur Suche." },
+  "denied": "Sie dürfen keine Patienten anlegen oder ändern.",
+  "f": {
+    "name": "Vollständiger Name", "phone": "Telefon", "email": "E-Mail", "dob": "Geburtsdatum", "lang": "Sprache der Nachrichten",
+    "marketing": "Möchte Neuigkeiten und Angebote der Praxis erhalten", "optional": "optional",
+    "emailHint": "Ohne E-Mail erhält der Patient keine Bestätigungen und Erinnerungen.",
+    "noteHint": "Nur Organisatorisches, etwa die beste Zeit für Anrufe. Keine Diagnosen oder medizinischen Daten.",
+    "langs": { "ar": "العربية", "de": "Deutsch", "en": "English" }
+  },
+  "new": {
+    "identity": "Patientendaten", "prefs": "Sprache und Einwilligungen", "note": "Verwaltungsnotiz", "summary": "Zusammenfassung",
+    "save": "Patient speichern", "cancel": "Abbrechen", "privacy": "Die Zustimmung zur Datenschutzerklärung wird mit dem Zeitpunkt gespeichert.", "empty": "Noch nicht angegeben",
+    "yes": "Ja", "no": "Nein", "complete": "Akte vollständig", "gaps": "Es fehlt: {list}"
+  },
+  "filesPage": { "lead": "Eine Verwaltungsakte je Patient: Daten, Einwilligungen und Termine. Öffnen Sie eine Akte zum Bearbeiten oder Buchen.", "complete": "Vollständig", "visitsLabel": "Besuche", "lastLabel": "Letzter Besuch", "nextLabel": "Nächster" },
+  "p": {
+    "title": "Patientenakte", "since": "Patient seit {date}", "facts": "Patientendaten", "stats": "Termine",
+    "visits": "Besuche", "noShows": "Nicht erschienen", "cancelled": "Abgesagt", "upcoming": "Anstehend",
+    "history": "Terminverlauf", "upcomingList": "Anstehend", "past": "Vergangen", "noHistory": "Noch keine Termine für diesen Patienten.",
+    "book": "Neuer Termin", "edit": "Daten bearbeiten", "close": "Schließen", "save": "Änderungen speichern",
+    "consents": "Einwilligungen", "privacy": "Datenschutzerklärung", "privacyAt": "Zugestimmt am {date}", "privacyNone": "Nicht erfasst",
+    "marketing": "Neuigkeiten und Angebote", "yes": "Stimmt zu", "no": "Lehnt ab",
+    "age": "Alter", "note": "Verwaltungsnotiz", "none": "—", "minutes": "{n} Min.",
+    "data": "Daten und Patientenrechte", "exportHint": "Eine JSON-Datei mit allem, was über den Patienten gespeichert ist (Art. 15 und 20 DSGVO). Der Export wird protokolliert.",
+    "export": "Daten exportieren", "eraseHint": "Anonymisiert den Patienten dauerhaft (Art. 17 DSGVO). Seine Termine bleiben ohne Namen im Kalender.",
+    "erase": "Patient löschen", "eraseConfirm": "Der Patient wird dauerhaft anonymisiert. Das kann nicht rückgängig gemacht werden. Fortfahren?",
+    "gaps": "In dieser Akte fehlt: {list}", "attendance": "Anwesenheit {p}"
+  },
+  "v": {
+    "lead": "Termine, deren Zeit vorbei ist: wer kam, wer nicht erschien und wer absagte.",
+    "period": { "label": "Zeitraum", "7": "Letzte 7 Tage", "30": "Letzte 30 Tage", "90": "Letzte 90 Tage" },
+    "doctor": "Arzt", "status": "Status", "any": "Alle", "anyDoctor": "Alle Ärzte",
+    "found": "Termine: {n}", "rate": "Anwesenheit {p}", "rateHint": "Erledigt geteilt durch erledigt plus nicht erschienen.",
+    "empty": "Keine vergangenen Termine in diesem Zeitraum.", "table": "Besuchsprotokoll",
+    "col": { "time": "Termin", "patient": "Patient", "service": "Leistung", "doctor": "Arzt", "state": "Status" }
+  }
+}

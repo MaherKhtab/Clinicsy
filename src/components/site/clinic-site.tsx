@@ -8,7 +8,10 @@ import { formatMoney } from "@/lib/time";
  * Renders a PUBLISHED snapshot. All content is plain text rendered through React (auto-escaped);
  * colours come from a fixed palette; links were validated to https/mailto/tel by the schema.
  */
-export function ClinicSite({ site, locale, basePath, preview }: { site: PublicSite; locale: Locale; basePath: string; preview?: boolean }) {
+/** In-app preview only: sections become clickable, links inert. Absent on the public site, whose markup stays unchanged. */
+export type SiteInteractive = { activeSectionId?: string; onSectionClick?: (id: string) => void };
+
+export function ClinicSite({ site, locale, basePath, preview, interactive }: { site: PublicSite; locale: Locale; basePath: string; preview?: boolean; interactive?: SiteInteractive }) {
   const snap = site.snapshot!;
   const cat = site.catalogue!;
   const theme = THEME_PRESETS[snap.theme.preset] ?? THEME_PRESETS.teal;
@@ -119,8 +122,26 @@ export function ClinicSite({ site, locale, basePath, preview }: { site: PublicSi
     }
   };
 
+  const wrap = (s: Section) => {
+    const active = s.id === interactive?.activeSectionId;
+    return (
+      <div key={s.id} data-section-id={s.id} data-active={active ? "true" : undefined}
+        className="cursor-pointer scroll-mt-4 outline-offset-[-3px] hover:outline-2 hover:outline-dashed hover:outline-slate-400"
+        style={active ? { outline: `3px solid ${theme.primary}` } : undefined}>
+        {renderSection(s)}
+      </div>
+    );
+  };
+  // Capture phase: cancel every link, then report the clicked section.
+  const onClickCapture = interactive ? (e: React.MouseEvent<HTMLElement>) => {
+    const el = e.target as HTMLElement;
+    if (el.closest("a")) e.preventDefault();
+    const id = el.closest<HTMLElement>("[data-section-id]")?.dataset.sectionId;
+    if (id) interactive.onSectionClick?.(id);
+  } : undefined;
+
   return (
-    <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={snap.theme.font === "serif" ? "font-serif" : ""} style={{ color: theme.text }}>
+    <div lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={snap.theme.font === "serif" ? "font-serif" : ""} style={{ color: theme.text }} onClickCapture={onClickCapture}>
       {preview && <div className="bg-amber-300 px-4 py-1 text-center text-sm">{t("site.preview")}</div>}
       <header className="flex items-center justify-between bg-white px-6 py-4 shadow-sm">
         <strong className="text-lg" style={{ color: theme.primary }}>{site.clinic.name}</strong>
@@ -131,7 +152,7 @@ export function ClinicSite({ site, locale, basePath, preview }: { site: PublicSi
           <Link href={bookHref} className="rounded-md px-3 py-1.5 font-medium text-white" style={{ background: theme.primary }}>{t("public.book")}</Link>
         </nav>
       </header>
-      <main>{snap.sections.filter((s) => s.visible).map(renderSection)}</main>
+      <main>{snap.sections.filter((s) => s.visible).map(interactive ? wrap : renderSection)}</main>
       <footer className="px-6 py-8 text-center text-xs text-slate-500">© {site.clinic.name} · {t("public.poweredBy")}</footer>
     </div>
   );

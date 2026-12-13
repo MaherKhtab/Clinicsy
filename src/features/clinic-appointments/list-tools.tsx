@@ -12,14 +12,18 @@ import { apHref, type ApQuery } from "./query";
 type Option = { id: string; name: string };
 
 /** Sent with the button or Enter and kept in a cookie, never in the URL: it is often a patient's name. */
-export function SearchBox({ slug, value, texts }: { slug: string; value: string; texts: { label: string; submit: string; clear: string } }) {
+export function SearchBox({ slug, value, texts, action, testId = "ap-search" }: {
+  slug: string; value: string; texts: { label: string; submit: string; clear: string };
+  /** Stores the text (a cookie, never the URL); the appointment search by default. */
+  action?: (text: string) => Promise<void>; testId?: string;
+}) {
   const router = useRouter();
   const [q, setQ] = useState(value);
   const [pending, start] = useTransition();
   const input = useRef<HTMLInputElement>(null);
-  const run = (text: string) => start(async () => { await apSearchAction(slug, text); router.refresh(); });
+  const run = (text: string) => start(async () => { await (action ? action(text) : apSearchAction(slug, text)); router.refresh(); });
   return (
-    <form role="search" data-testid="ap-search" aria-busy={pending} onSubmit={(e) => { e.preventDefault(); run(q); }} className="flex gap-2">
+    <form role="search" data-testid={testId} aria-busy={pending} onSubmit={(e) => { e.preventDefault(); run(q); }} className="flex gap-2">
       <label className="relative min-w-0 flex-1">
         <span className="sr-only">{texts.label}</span>
         <Search aria-hidden className="pointer-events-none absolute start-4 top-3 size-5 text-muted" strokeWidth={1.75} />
